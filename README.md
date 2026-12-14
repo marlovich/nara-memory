@@ -2,6 +2,8 @@
 
 Memory-augmented object search and navigation for the NARA autonomous wheelchair (GIPAR/IFBA), with ROS 2 Jazzy, Nav2 and Gazebo Harmonic.
 
+Repository: https://github.com/marlovich/nara-memory (private for now).
+
 This repository accompanies the paper *LLM-Empowered Embodied Agent for Memory-Augmented Object Search and Navigation in an Autonomous Wheelchair*. **All results here were obtained in simulation.** Nothing has been tested on the physical chair yet.
 
 ```

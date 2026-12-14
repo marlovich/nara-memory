@@ -3,10 +3,11 @@
 # Uso: patrol_day.sh <dia> [semente_da_ronda]
 set +u
 source "${VLA_HOME:-$HOME/vla_rag}/env.sh"
+_R="$(cd "$(dirname "$0")/.." && pwd)"; [ -f "$_R/install/setup.bash" ] && . "$_R/install/setup.bash"   # pacotes compilados com colcon na raiz do repositório
 export VLA_ROBOT=nara DISPLAY=:9
-D=$1; S=${2:-$1}; B="${NARA_SIM:-$(cd "$(dirname "$0")/.." && pwd)}"; OUT=$B/data/W1/day$D; mkdir -p $OUT $B/logs/patrol
+D=$1; S=${2:-$1}; R="$(cd "$(dirname "$0")/.." && pwd)"; B="${NARA_DATA:-$R/data}"; OUT=$B/W1/day$D; mkdir -p $OUT $B/logs/patrol
 pgrep -f "Xvfb :9" >/dev/null || (Xvfb :9 -screen 0 640x480x24 >/dev/null 2>&1 &)
-ros2 launch vla_rag_nav sim.launch.py engine:=ogre profile:=${PATROL_PROFILE:-v2} world:=$B/worlds/W1/day$D.sdf maps:=$B/worlds/W1/maps > $B/logs/patrol/launch_d$D.log 2>&1 &
+ros2 launch vla_rag_nav sim.launch.py engine:=ogre profile:=${PATROL_PROFILE:-v2} world:=$R/config/worlds/W1/day$D.sdf maps:=$R/config/worlds/W1/maps > $B/logs/patrol/launch_d$D.log 2>&1 &
 LP=$!; sleep 45
 ros2 topic pub --once /initialpose geometry_msgs/msg/PoseWithCovarianceStamped \
   "{header: {frame_id: map}, pose: {pose: {position: {x: -1.0, y: 0.0}, orientation: {w: 1.0}}, covariance: [0.05,0,0,0,0,0, 0,0.05,0,0,0,0, 0,0,0,0,0,0, 0,0,0,0,0,0, 0,0,0,0,0,0, 0,0,0,0,0,0.03]}}" > /dev/null

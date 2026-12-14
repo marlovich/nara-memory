@@ -5,5 +5,5 @@ build/
 install/
 log/
 logs/
-simulation/data/
+data/
 *.zip

@@ -1,0 +1,33 @@
+% Template of Fig. 1 (architecture). Generated into arch_en.tex and arch_pt.tex by make_figs.py; edit here.
+\begin{tikzpicture}[font=\footnotesize, >=Latex,
+  box/.style={draw, rounded corners=2pt, align=center, inner sep=2.5pt, minimum height=11mm, text width=25mm, fill=white},
+  ros/.style={box, fill=gray!12},
+  arr/.style={->, thick}, lab/.style={font=\scriptsize, fill=white, inner sep=1pt}]
+% simulation and ROS 2 (top row)
+\node[ros] (nav) at (0,0)    {Nav2\\AMCL\\BT Navigator\\Hybrid-A*, MPPI};
+\node[ros] (gz)  at (3.9,0) {Gazebo Harmonic\\casa + modelo da cadeira};
+\node[ros] (br)  at (7.3,0)  {ros\_gz\_bridge\\RGB-D, laser, odom, tf};
+\node[ros] (wr)  at (10.7,0){Gravação da memória\\quadro-chave a cada\\0,5 m ou 0,45 rad};
+\node[box] (mem) at (14.1,0) {Memória $\mathcal{M}$\\imagem, profundidade,\\pose, tempo, cômodo};
+% models (bottom row)
+\node[box] (ins) at (0,-2.2)    {Instrução\\(texto)};
+\node[box] (llm) at (3.9,-2.2) {Interpretação\\Qwen3-4B + inventário\\+ regras};
+\node[box] (ret) at (7.3,-2.2)  {Busca\\vetores e reordenação\\Qwen3-VL\\+ filtro dia/cômodo};
+\node[box] (grd) at (10.7,-2.2){Ancoragem 3D\\máscara (Molmo3)\\+ profundidade\\+ pose};
+\node[box] (app) at (14.1,-2.2) {Pose de aproximação\\contorno no\\costmap, custo (2)};
+\draw[arr] (nav) -- node[lab, above=1pt]{\texttt{/cmd\_vel}} (gz);
+\draw[arr] (gz) -- (br);
+\draw[arr] (br) -- (wr);
+\draw[arr] (wr) -- (mem);
+\draw[arr] (br.north) -- ++(0,0.35) -| node[lab, pos=0.25]{sensores} (nav.north);
+\draw[arr] (ins) -- (llm);
+\draw[arr] (llm) -- node[lab, above]{JSON} (ret);
+\draw[arr] (ret) -- node[lab, above]{top 10} (grd);
+\draw[arr] (grd) -- node[lab, above]{$\mathbf{x}$} (app);
+\draw[arr] (mem.south) -- ++(0,-0.45) -| (ret.north);
+\draw[arr] (mem.south) ++(0.3,0) -- ++(0,-0.45) -| ([xshift=3mm]grd.north);
+\draw[arr] (app.south) -- ++(0,-0.4) -| node[lab, pos=0.25]{ação \texttt{NavigateToPose}} ([xshift=-17mm]nav.west) -- (nav.west);
+\begin{scope}[on background layer]
+\node[draw, dashed, rounded corners, fit=(llm)(app), inner sep=4pt, label={[font=\scriptsize, anchor=south west]north west:modelos: GPU em nuvem, em lote}] {};
+\end{scope}
+\end{tikzpicture}

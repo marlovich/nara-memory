@@ -1,7 +1,8 @@
+import os
 """Revocação@1 e @10 por condição de recuperação (C1, C3, C4, C5), com e sem a verificação do parse.
 Acerto = algum dos k primeiros quadros vê o alvo na posição do dia de referência (campo de visão, até 4 m, sem parede)."""
 import json, sys, os, runpy, numpy as np, yaml, cv2
-W = 'simulation/worlds/W1'; S = yaml.safe_load(open(f'{W}/spots.yaml')); D = json.load(open(f'{W}/days.json'))
+W = 'config/worlds/W1'; S = yaml.safe_load(open(f'{W}/spots.yaml')); D = json.load(open(f'{W}/days.json'))
 m = yaml.safe_load(open(f'{W}/maps/map_lidar.yaml')); img = cv2.imread(f'{W}/maps/' + m['image'], 0); res, org = m['resolution'], np.array(m['origin'][:2]); H = img.shape[0]
 free = lambda p: img[H - 1 - int((p[1] - org[1]) / res), int((p[0] - org[0]) / res)] > 250
 def sees(f, xy):
@@ -11,8 +12,8 @@ def sees(f, xy):
 out = {}
 for G in (os.environ.get('GUARD', '2'),):   # configuração adotada: guard2 (+ PARSE_SRC=...:P2)
     os.environ['GUARD'] = G
-    sys.argv = ['d', W, 'simulation/data/W1/merged_d1-3', 'results/pilot/tasks.json', 'results/pilot/model_outputs.jsonl', f'/tmp/rc_{G}.json']
-    g = runpy.run_path('experiments/pilot/decide_w1.py'); FR = g['FR']; gt = g['gt']
+    sys.argv = ['d', W, os.environ.get('NARA_DATA', 'data') + '/W1/merged_d1-3', 'results/pilot/tasks.json', 'results/pilot/model_outputs.jsonl', f'/tmp/rc_{G}.json']
+    g = runpy.run_path('src/experiments/pilot/decide_w1.py'); FR = g['FR']; gt = g['gt']
     acc = {c: [0, 0, 0] for c in ('C1', 'C3', 'C4', 'C5')}; per = {c: {} for c in acc}
     for i in g['T']['instrucoes']:
         iid = i['id']; t = gt[iid]; d, _ = g['parsed'](iid); xy = S[D['days'][int(t['goal_day']) - 1][t['target']]]['xy'][:2]

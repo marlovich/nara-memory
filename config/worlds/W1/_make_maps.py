@@ -4,7 +4,7 @@ map_lidar: corte na altura do LiDAR (0,065 m), usado pelo AMCL. map_nav: projeca
 (altura da cadeira com a camera), usado no planejamento: o LiDAR baixo nao ve tampos de mesa."""
 import sys, os, re, numpy as np, cv2, trimesh, xml.etree.ElementTree as ET
 from scipy.ndimage import label
-R = os.environ.get('VLA_RAG_NAV', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'vla_rag_nav')); sys.path.insert(0, R)
+R = os.environ.get('VLA_RAG_NAV', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'src', 'vla_rag_nav')); sys.path.insert(0, R)
 from vla_rag_nav.truth import dae_unit
 H = os.path.expanduser(sys.argv[1]); RES, ORG, N = 0.05, -12.5, 500; ZL, ZN = 0.065, (0.05, 1.40)
 lid, nav = np.zeros((N, N), np.uint8), np.zeros((N, N), np.uint8)

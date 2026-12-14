@@ -3,7 +3,7 @@
   <name>nara_memory</name>
   <version>0.1.0</version>
   <description>Memória espaço-temporal com RAG e ancoragem 3D para a cadeira de rodas NARA (GIPAR/IFBA).</description>
-  <maintainer email="[PREENCHER]">Marlovich Vaz Dantas</maintainer>
+  <maintainer email="20262640020@ifba.edu.br">Marlovich Vaz Dantas</maintainer>
   <license>GPL-3.0-only</license>
   <exec_depend>rclpy</exec_depend>
   <exec_depend>nav2_msgs</exec_depend>

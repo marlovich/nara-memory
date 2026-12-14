@@ -2,8 +2,9 @@
 # Teste de fumaça: Gazebo sem interface + NARA + Nav2; envia uma meta e registra o resultado.
 set +u
 source "${VLA_HOME:-$HOME/vla_rag}/env.sh"
+_R="$(cd "$(dirname "$0")/.." && pwd)"; [ -f "$_R/install/setup.bash" ] && . "$_R/install/setup.bash"   # pacotes compilados com colcon na raiz do repositório
 export VLA_ROBOT=nara
-OUT=${1:-${NARA_SIM:-.}/logs/smoke}; mkdir -p "$OUT"
+OUT=${1:-${NARA_DATA:-$(cd "$(dirname "$0")/.." && pwd)/data}/logs/smoke}; mkdir -p "$OUT"
 pgrep -f "Xvfb :9" >/dev/null || (Xvfb :9 -screen 0 640x480x24 >/dev/null 2>&1 &)
 export DISPLAY=:9
 ros2 launch vla_rag_nav sim.launch.py engine:=ogre profile:=${PROF:-v2} ${WORLD:+world:=$WORLD} ${MAPS:+maps:=$MAPS} > "$OUT/launch.log" 2>&1 &

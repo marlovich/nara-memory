@@ -1,0 +1,33 @@
+% Template of Fig. 1 (architecture). Generated into arch_en.tex and arch_pt.tex by make_figs.py; edit here.
+\begin{tikzpicture}[font=\footnotesize, >=Latex,
+  box/.style={draw, rounded corners=2pt, align=center, inner sep=2.5pt, minimum height=11mm, text width=25mm, fill=white},
+  ros/.style={box, fill=gray!12},
+  arr/.style={->, thick}, lab/.style={font=\scriptsize, fill=white, inner sep=1pt}]
+% simulation and ROS 2 (top row)
+\node[ros] (nav) at (0,0)    {Nav2\\AMCL\\BT Navigator\\Hybrid-A*, MPPI};
+\node[ros] (gz)  at (3.9,0) {Gazebo Harmonic\\house + chair model};
+\node[ros] (br)  at (7.3,0)  {ros\_gz\_bridge\\RGB-D, scan, odom, tf};
+\node[ros] (wr)  at (10.7,0){Memory writer\\key frame every\\0.5 m or 0.45 rad};
+\node[box] (mem) at (14.1,0) {Memory $\mathcal{M}$\\image, depth, pose,\\time, room};
+% models (bottom row)
+\node[box] (ins) at (0,-2.2)    {Instruction\\(text)};
+\node[box] (llm) at (3.9,-2.2) {Interpretation\\Qwen3-4B + inventory\\+ rule check};
+\node[box] (ret) at (7.3,-2.2)  {Retrieval\\Qwen3-VL embedder\\and re-ranker\\+ day/room filter};
+\node[box] (grd) at (10.7,-2.2){3D grounding\\Molmo3 mask\\+ depth + pose};
+\node[box] (app) at (14.1,-2.2) {Approach pose\\footprint on\\costmap, cost (2)};
+\draw[arr] (nav) -- node[lab, above=1pt]{\texttt{/cmd\_vel}} (gz);
+\draw[arr] (gz) -- (br);
+\draw[arr] (br) -- (wr);
+\draw[arr] (wr) -- (mem);
+\draw[arr] (br.north) -- ++(0,0.35) -| node[lab, pos=0.25]{sensors} (nav.north);
+\draw[arr] (ins) -- (llm);
+\draw[arr] (llm) -- node[lab, above]{JSON} (ret);
+\draw[arr] (ret) -- node[lab, above]{top 10} (grd);
+\draw[arr] (grd) -- node[lab, above]{$\mathbf{x}$} (app);
+\draw[arr] (mem.south) -- ++(0,-0.45) -| (ret.north);
+\draw[arr] (mem.south) ++(0.3,0) -- ++(0,-0.45) -| ([xshift=3mm]grd.north);
+\draw[arr] (app.south) -- ++(0,-0.4) -| node[lab, pos=0.25]{\texttt{NavigateToPose} action} ([xshift=-17mm]nav.west) -- (nav.west);
+\begin{scope}[on background layer]
+\node[draw, dashed, rounded corners, fit=(llm)(app), inner sep=4pt, label={[font=\scriptsize, anchor=south west]north west:models: cloud GPU, batch}] {};
+\end{scope}
+\end{tikzpicture}

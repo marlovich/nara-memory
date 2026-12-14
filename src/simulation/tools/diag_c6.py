@@ -1,10 +1,11 @@
+import os
 """Onde o C6 falha: busca (nenhum dos 10 candidatos vê o alvo), ancoragem (Molmo3 não localiza ou localiza longe) ou aproximação."""
 import json, sys, runpy, numpy as np, collections
-sys.argv = ['decide_w1.py', 'simulation/worlds/W1', 'simulation/data/W1/merged_d1-3', 'results/pilot/tasks.json', 'results/pilot/model_outputs.jsonl', '/tmp/decide_diag.json']
-g = runpy.run_path('experiments/pilot/decide_w1.py')           # reaproveita ranked/locate/QUADS do decide (refaz as decisões em /tmp)
-vis = runpy.run_path('simulation/tools/vis_check.py', run_name='lib') if False else None
+sys.argv = ['decide_w1.py', 'config/worlds/W1', os.environ.get('NARA_DATA', 'data') + '/W1/merged_d1-3', 'results/pilot/tasks.json', 'results/pilot/model_outputs.jsonl', '/tmp/decide_diag.json']
+g = runpy.run_path('src/experiments/pilot/decide_w1.py')           # reaproveita ranked/locate/QUADS do decide (refaz as decisões em /tmp)
+vis = runpy.run_path('src/simulation/tools/vis_check.py', run_name='lib') if False else None
 import yaml, cv2
-W = 'simulation/worlds/W1'; S = yaml.safe_load(open(f'{W}/spots.yaml')); D = json.load(open(f'{W}/days.json'))
+W = 'config/worlds/W1'; S = yaml.safe_load(open(f'{W}/spots.yaml')); D = json.load(open(f'{W}/days.json'))
 m = yaml.safe_load(open(f'{W}/maps/map_lidar.yaml')); img = cv2.imread(f'{W}/maps/' + m['image'], 0); res, org = m['resolution'], np.array(m['origin'][:2]); H = img.shape[0]
 free = lambda p: img[H - 1 - int((p[1] - org[1]) / res), int((p[0] - org[0]) / res)] > 250
 def sees(f, xy):

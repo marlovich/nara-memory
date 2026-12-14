@@ -1,0 +1,185 @@
+% ESP004 (PPGESP-IFBA). Versão em português, equivalente à versão em inglês (artigo_en.tex).
+% Compilar com build.sh. Rascunho com apoio de IA (ver Agradecimentos); revisar todo o conteúdo antes de entregar.
+\documentclass[conference,a4paper]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazilian]{babel}
+\usepackage[nocompress]{cite}
+\usepackage{amsmath,amssymb,graphicx,booktabs,siunitx,url}
+\sisetup{separate-uncertainty=true, output-decimal-marker={,}}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\renewcommand{\IEEEkeywordsname}{Palavras-chave}
+\renewcommand{\abstractname}{Resumo}
+
+\begin{document}
+\bstctlcite{IEEEcontrol}
+
+\title{Agente Incorporado com LLM e Memória para Busca de Objetos e Navegação de uma Cadeira de Rodas Autônoma}
+
+\author{\IEEEauthorblockN{Marlovich Vaz Dantas, Jos\'e Alberto D\'iaz Amado e Jo\~ao Erivando Soares Marques}
+\IEEEauthorblockA{Programa de Pós-Graduação em Engenharia de Sistemas e Produtos (PPGESP)\\
+Instituto Federal da Bahia (IFBA), Vit\'oria da Conquista, BA, Brasil\\
+E-mail: 20262640020@ifba.edu.br}}
+
+\maketitle
+
+\begin{abstract}
+Cadeiras de rodas autônomas costumam aceitar destinos de uma lista fixa, enquanto seus usuários pedem objetos e se referem ao passado, como em ``me leve até onde deixei minha cesta ontem''. Estendemos um agente com modelo de linguagem de grande porte (LLM) e memória para robôs domésticos, trocando a memória de diálogo por uma memória de observações, cada uma com uma imagem RGB-D, a pose da cadeira, o instante e o cômodo, e o ligamos à pilha ROS~2 e Nav2 de uma cadeira de rodas autônoma. Um LLM interpreta o pedido, um modelo de embeddings multimodal e um reordenador recuperam quadros candidatos, um modelo visão-linguagem segmenta o alvo, e o alvo é retroprojetado no mapa para calcular uma pose de aproximação sem colisão para a cadeira. Num piloto em Gazebo com uma casa mobiliada, três dias simulados, 812 quadros na memória e 60 instruções, metas na pose do quadro recuperado nunca atenderam ao critério de sucesso, mesmo com a busca correta, enquanto a ancoragem 3D produziu 32 metas corretas e 31 ensaios com sucesso (IC 95\%: 0,39--0,64), contra 55 de 60 de um oráculo que recebe a posição real do objeto. Em 200 instruções de teste, exemplos resolvidos, um inventário de objetos e um modelo de raciocínio não melhoraram o prompt de referência quando cômodo e tempo foram lidos do pedido por regras, e o modelo de raciocínio foi pior e cerca de 135 vezes mais lento. O gargalo principal é a busca, não a navegação.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Robôs assistivos, cadeiras de rodas, ROS 2, modelos de linguagem de grande porte, geração aumentada por recuperação, modelos visão-linguagem
+\end{IEEEkeywords}
+
+% =====================================================================
+\section{Introdução}
+Cadeiras de rodas autônomas poupam o usuário de conduzir o tempo todo, mas suas interfaces ainda esperam um destino escolhido numa lista. Os usuários, ao contrário, se referem a objetos e ao passado: ``me leve até onde deixei minha bolsa ontem''. Atender a esse pedido exige que a cadeira lembre o que viu, onde e quando, e transforme essa memória numa meta que a pilha de navegação alcance com segurança, com uma pessoa a bordo.
+
+Modelos de linguagem de grande porte (LLMs) com geração aumentada por recuperação (RAG)~\cite{lewis2020retrieval} começaram a dar esse tipo de memória a robôs domésticos. Glocker \emph{et al.}~\cite{glocker2025empowered} coordenaram agentes LLM para roteamento, planejamento de tarefas e recuperação de conhecimento, e guardaram interações passadas como pares pergunta--resposta com data, recuperados por RAG. Essa memória guarda o que o usuário disse, não o que o robô observou, e a resposta nunca precisou virar uma meta de navegação. Sistemas que guardam observações com pose e tempo, como o ReMEmbR~\cite{anwar2024remembr}, enviam o robô à pose da observação recuperada. Numa cadeira de rodas, a meta importa tanto quanto a memória: a cadeira leva uma pessoa, tem um contorno grande e precisa parar numa pose voltada para o objeto, sem tocar no móvel que o sustenta.
+
+Este trabalho estende o agente de~\cite{glocker2025empowered} da memória de diálogo para uma memória de observações e o liga à pilha ROS~2~\cite{macenski2022ros2} e Nav2~\cite{macenski2020marathon} da NARA, cadeira de rodas autônoma desenvolvida pelo grupo GIPAR do IFBA~\cite{gipar_noblenara}. O objetivo é medir, em simulação, quanto cada camada de memória e de ancoragem contribui para levar a cadeira ao objeto pedido. As contribuições são:
+\begin{enumerate}
+\item um encadeamento em ROS~2, publicado com o artigo, que transforma um pedido em linguagem natural numa pose de aproximação segura, por meio de uma memória de quadros RGB-D com pose, tempo e cômodo, da ancoragem 3D do alvo e de uma meta que considera o contorno da cadeira (contribuição aplicada);
+\item uma comparação por camadas em Gazebo, com um oráculo que separa erros de navegação de erros de memória, mostrando que a meta deve vir do objeto ancorado e não da pose da câmera;
+\item um estudo controlado das técnicas de prompt usadas pelo agente de referência (exemplos resolvidos, raciocínio explícito, formato do prompt) em 200 instruções de teste.
+\end{enumerate}
+
+% =====================================================================
+\section{Trabalhos Relacionados}\label{sec:related}
+\textbf{Agentes LLM para robôs domésticos.} Os planejadores com LLM passaram de prompts únicos a arquiteturas com vários agentes e chamadas de ferramentas. Glocker \emph{et al.}~\cite{glocker2025empowered} separam agentes de roteamento, planejamento e recuperação, com aprendizado em contexto, e relatam que a recuperação piora com interações repetidas sobre o mesmo objeto, históricos longos e perguntas implícitas. O SayPlan~\cite{rana2023sayplan} ancora o planejamento em grafos de cena 3D, e o SAS~\cite{abaza2026semantic} resolve destinos em robôs com ROS~2 e Nav2 com uma cascata determinística antes de chamar um modelo visão-linguagem (VLM). Nesses sistemas, a memória, quando existe, é um registro da interação. \emph{Posicionamento:} mantemos a decomposição do agente de~\cite{glocker2025empowered} (interpretação, recuperação, decisão), mas trocamos a memória de diálogo por observações e testamos se suas técnicas de prompt ajudam neste cenário.
+
+\textbf{Memória incorporada.} O ReMEmbR~\cite{anwar2024remembr} gera legendas de trechos de vídeo e as indexa com posição e tempo para um agente LLM, o Embodied-RAG~\cite{xie2024embodied} constrói uma floresta semântica hierárquica e o STAR~\cite{chen2025searching} une a busca na memória e no espaço. Grafos de cena de vocabulário aberto~\cite{gu2023conceptgraphs,werby2024hierarchical} acrescentam estrutura 3D explícita, ao custo de um mapeamento denso. Para recuperar fatos simples, a busca vetorial comum iguala o RAG baseado em grafos por uma fração do custo~\cite{xiang2025when}, e modelos de embeddings multimodais põem imagens e textos num só espaço~\cite{li2026qwen3}. Por isso comparamos camadas leves sobre uma memória vetorial. Nenhum desses trabalhos trata de uma cadeira de rodas nem calcula uma pose de aproximação para um passageiro sentado; trabalhos com cadeiras de rodas e modelos de linguagem trataram de navegação social~\cite{zhang2026saatt}.
+
+\textbf{Prompt e raciocínio.} Um exemplo resolvido no prompt elevou o sucesso de um LLM mais fraco em tarefas de robôs de serviço, enquanto cadeia de pensamento e ReAct não foram melhores de forma consistente~\cite{bode2024comparison}; listar os objetos presentes ajuda o planejamento situado~\cite{singh2023progprompt}; o raciocínio explícito reduziu o cumprimento de instruções na maioria dos modelos testados~\cite{li2025when}; e mudanças de formato que preservam o sentido alteram muito a exatidão~\cite{sclar2023quantifying,lee2026format}. Tratamos o prompt de interpretação como variável experimental.
+
+% =====================================================================
+\section{Fundamentação e Metodologia}\label{sec:method}
+\textbf{Problema.} Dada uma instrução $q$ emitida no dia $d_q$ e uma memória $\mathcal{M}=\{m_i\}$ de observações $m_i=(I_i, D_i, \mathbf{p}_i, t_i, r_i)$, com imagem colorida $I_i$, imagem de profundidade $D_i$, pose da cadeira $\mathbf{p}_i=(x_i,y_i,\theta_i)$ no referencial do mapa, instante $t_i$ e cômodo $r_i$, o sistema produz uma pose de aproximação $\mathbf{g}=(x_g,y_g,\theta_g)$, livre de colisão para o contorno da cadeira, da qual a cadeira fica voltada para o objeto no lugar que ele ocupava no dia a que $q$ se refere.
+
+\begin{figure*}[!t]
+\centering
+\input{figs/arch_pt.tex}
+\caption{Arquitetura. Em cima: nós ROS~2 na simulação; a gravação da memória guarda quadros-chave durante uma ronda diária. Embaixo: encadeamento de decisão, cuja meta é enviada ao Nav2 pela ação \texttt{NavigateToPose}. As caixas cinzas são componentes existentes do ROS~2 e do Gazebo; as demais caixas de processamento foram desenvolvidas neste trabalho.}
+\label{fig:arch}
+\end{figure*}
+
+\textbf{Arquitetura.} A Fig.~\ref{fig:arch} mostra o sistema. O Gazebo Harmonic simula a casa e a cadeira; o \texttt{ros\_gz\_bridge} publica as imagens RGB-D, o laser, a odometria e o \texttt{tf}; o Nav2 localiza a cadeira com o AMCL e a conduz pelo BT Navigator, pelo planejador Smac Hybrid-A* e pelo controlador MPPI~\cite{macenski2020marathon}. Durante uma ronda diária, a gravação da memória guarda um quadro-chave sempre que a cadeira anda \SI{0.5}{\metre} ou gira \SI{0.45}{\radian}, com a pose da localização e o cômodo, obtido testando a posição contra polígonos de cômodos desenhados no mapa.
+
+\textbf{Interpretação.} O Qwen3-4B-Instruct~\cite{yang2025qwen3} converte o pedido em JSON com o objeto-alvo, um cômodo opcional e uma referência de tempo (\emph{agora}, \emph{ontem}, há $k$ dias ou \emph{habitual}). O prompt inclui um inventário dos objetos vistos na casa, extraído pelo mesmo LLM das legendas dos quadros da memória, como em~\cite{singh2023progprompt}. A saída é reparada contra desvios comuns do esquema e validada. Em seguida, regras leem o cômodo e o tempo do texto do pedido: um cômodo só vale quando é o local do objeto (``na cozinha''), não o do usuário, e expressões explícitas (``ontem'', ``há $k$ dias'', palavras de hábito) fixam o tempo. Assim, o LLM decide só o alvo.
+
+\textbf{Busca e reordenação.} Cada quadro-chave é codificado pelo Qwen3-VL-Embedding-2B, e o alvo é codificado como texto no mesmo espaço~\cite{li2026qwen3}. A referência de tempo escolhe os dias, o cômodo filtra os quadros, e os 200 quadros mais semelhantes são repontuados pelo Qwen3-VL-Reranker-2B~\cite{li2026qwen3}.
+
+\textbf{Ancoragem 3D.} O Molmo3-4B~\cite{kim2026molmo3}, um VLM, segmenta o alvo nos dez melhores quadros. Cada pixel $(u,v)$ da máscara, com profundidade $z$, é retroprojetado e levado ao referencial do mapa,
+\begin{equation}
+\mathbf{x} = \mathbf{T}_{\mathrm{map}\leftarrow\mathrm{cam}}(\mathbf{p}_i)\, z\, \mathbf{K}^{-1}[u\;\,v\;\,1]^{\top},\label{eq:back}
+\end{equation}
+em que $\mathbf{K}$ contém os parâmetros intrínsecos da câmera e $\mathbf{T}$ é a pose da câmera dada pela pose do quadro. O alvo é o centroide do quadro com maior confiança de máscara acima de 0,5. Em pedidos de lugar \emph{habitual}, o melhor quadro de cada dia é ancorado e vence a posição vista na maioria dos dias.
+
+\textbf{Pose de aproximação.} As poses candidatas $\mathbf{g}$ são células do costmap inflado, com orientação para o alvo; uma pose é admissível se o contorno girado está livre e a distância $d$ da frente da cadeira ao alvo fica entre \SI{0.1}{\metre} e \SI{1.4}{\metre}. Com $e=d-s$ para uma distância de parada $s$, a pose escolhida minimiza
+\begin{equation}
+J(\mathbf{g}) = \begin{cases} 3e, & e>0\\ -e, & e\le 0\end{cases} \;+\; 0{,}5\,(1-\cos\alpha),\label{eq:cost}
+\end{equation}
+em que $\alpha$ é o ângulo entre a direção de aproximação e o lado de onde o objeto foi observado. Parar mais longe que $s$ custa três vezes mais que parar mais perto, porque um tampo de mesa entre a cadeira e o objeto levava, de outro modo, a metas distantes. A pose é enviada ao Nav2.
+
+\textbf{Condições.} A Tabela~\ref{tab:cond} acrescenta uma camada por vez. A C2 reimplementa o desenho de legendas e agente do ReMEmbR~\cite{anwar2024remembr} com os mesmos modelos; o código original, sob licença não comercial, não foi usado. O oráculo (OR) recebe a posição real do objeto e limita o desempenho da navegação.
+
+\begin{table}[!t]
+\centering
+\caption{Condições Experimentais}\label{tab:cond}
+\footnotesize
+\begin{tabular}{@{}ll@{}}
+\toprule
+Cond. & Memória e meta \\
+\midrule
+C1 & Busca com CLIP; meta na pose do quadro (linha de base) \\
+C2 & Legendas + agente LLM (estilo ReMEmbR); meta na resposta \\
+C3 & Qwen3-VL-Embedding; meta na pose do quadro \\
+C4 & C3 + filtros de dia e cômodo da interpretação \\
+C5 & C4 + Qwen3-VL-Reranker \\
+C6 & C5 + ancoragem 3D com Molmo3 e pose de aproximação \\
+OR & Posição real do objeto + pose de aproximação (limite) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =====================================================================
+\section{Implementação e Experimentos}\label{sec:exp}
+\textbf{Plataforma.} ROS~2 Jazzy, Gazebo Harmonic e Nav2 no Ubuntu, com imagens renderizadas pelo OGRE na CPU. O modelo da cadeira e os parâmetros de navegação vêm da cadeira real~\cite{gipar_noblenara}: contorno de \SI{1.05}{\metre}~$\times$~\SI{0.60}{\metre}, MPPI a \SI{20}{\hertz}, monitor de colisão e tolerância de chegada de \SI{0.45}{\metre}. Só na simulação, o planejador usou o modelo de Reeds--Shepp e o controlador permitiu ré de até \SI{0.3}{\metre\per\second}; a cadeira física está configurada para andar só para a frente. A distância de parada foi $s=\SI{0.3}{\metre}$. Os modelos rodaram em lote numa GPU em nuvem (NVIDIA T4, meia precisão, Molmo3 fixado numa revisão); suas saídas foram congeladas e as metas foram depois executadas no Gazebo.
+
+\textbf{Cenário.} O mundo é uma casa mobiliada com cinco cômodos~\cite{awssmallhouse} (Fig.~\ref{fig:scene}). Quinze alvos (dez modelos domésticos e cinco primitivas coloridas) foram postos em 21 locais, 14 no chão e 7 sobre móveis, todos alcançáveis pelo contorno da cadeira. Ao longo de três dias simulados, os objetos mudam de lugar entre os dias, alguns voltam a um local habitual, e a iluminação alterna entre manhã e tarde. A cada dia, uma ronda autônoma por um percurso predefinido gravou a memória, com 812 quadros-chave no total.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figs/scene_pt.png}
+\caption{Quadros da memória gravados pela câmera da cadeira na casa simulada, com os objetos que contêm.}
+\label{fig:scene}
+\end{figure}
+
+\textbf{Instruções e métricas.} Sessenta instruções, 12 por família, foram geradas e congeladas antes de rodar qualquer modelo: classe (``the spice box''), atributo (``the orange basket''), espacial (``the vase in the kitchen''), indireta (``I need a ladle to serve the soup'') e espaço-temporal (ontem, há $k$ dias, lugar habitual); as instruções estão em inglês, idioma dos modelos. Um ensaio tem sucesso se, em até \SI{180}{\second}, a cadeira para com o contorno a no máximo \SI{0.80}{\metre} do contorno do alvo e com erro de orientação de no máximo \SI{35}{\degree}. Também relatamos a meta correta (a própria meta atende ao critério) e a recuperação@$k$, o número de instruções em que um dos $k$ melhores quadros mostra o alvo no dia de referência, pela visibilidade geométrica. Cada instrução é um ensaio, a partir de uma pose inicial sorteada a pelo menos \SI{3}{\metre} da meta; relatamos contagens com intervalos de Wilson de 95\%, médias $\pm$ desvios-padrão e testes exatos de McNemar sobre resultados pareados, com correção de Holm.
+
+\textbf{Estudo de interpretação.} Para isolar a etapa de linguagem, geramos mais 360 instruções (100 de desenvolvimento, 200 de teste com modelos de frase disjuntos, e as 60 acima), incluindo pedidos que dizem onde o usuário está e nomes de objetos que contêm um cômodo. Variantes: o prompt do piloto (P0, linha de base); P0 com seis exemplos resolvidos, com objetos que não existem no mundo (P1); P0 com o inventário (P2); uma variante em duas passadas, que analisa livremente e depois só formata (P3); o modelo de raciocínio Qwen3-4B-Thinking com limite de 2048 tokens (P4); e quatro reformatações do P0 com o mesmo conteúdo (P5). A métrica primária, fixada antes, é a interpretação completa (alvo, cômodo e tempo certos) após as regras; a melhor variante no desenvolvimento foi comparada com o P0 no teste.
+
+% =====================================================================
+\section{Resultados e Discussão}\label{sec:results}
+Todos os resultados foram obtidos em simulação.
+
+\textbf{Interpretação.} A Tabela~\ref{tab:interp} mostra que, com as regras, nenhuma variante de prompt superou o P0. Sem as regras, os exemplos resolvidos elevaram a interpretação completa de 50 para 116 de 200 (66 melhores, nenhuma pior; $p<0{,}001$), quase só pelos campos de cômodo e tempo, enquanto as regras sozinhas chegaram a 154. O modelo de raciocínio foi pior (110; 44 piores, nenhuma melhor), não terminou dentro de 2048 tokens em 63 instruções e levou \SI{33.9}{\second} por pedido, contra \SI{0.25}{\second} do P0. A reformatação mudou muito mais a validade do JSON que o conteúdo: a métrica primária variou de 29 a 153 de 200, enquanto o alvo sozinho variou de 147 a 154. O P2 foi o melhor no desenvolvimento e foi mantido.
+
+\begin{table}[!t]
+\centering
+\caption{Interpretação Completa nas 200 Instruções de Teste (Com Regras)}\label{tab:interp}
+\footnotesize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Variante & Corretas & Melhor/pior vs.\ P0 & $p$ (Holm) \\
+\midrule
+P0 prompt de referência & 154 & -- & -- \\
+P1 + 6 exemplos & 157 & 3/0 & 0,99 \\
+P2 + inventário & 159 & 7/2 & 0,90 \\
+P3 duas passadas & 155 & 5/4 & 1,00 \\
+P4 modelo de raciocínio & 110 & 0/44 & $<0{,}001$ \\
+P5 reformatações & 29--153 & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Piloto.} A Tabela~\ref{tab:pilot} traz os resultados com o P2 e as regras. A busca melhorou a cada camada: um dos dez melhores quadros mostrou o alvo em 13 instruções com CLIP (C1), 19 com Qwen3-VL-Embedding (C3), 28 com os filtros de dia e cômodo (C4; 9 melhores e nenhuma pior que a C3, $p=0{,}012$ ajustado por Holm) e 35 com a reordenação (C5). Mesmo assim, metas na pose do quadro quase nunca atenderam ao critério (C1--C4: 0; C5: 2 de 60): a câmera está a metros do objeto. A ancoragem transformou a maior parte das buscas corretas em metas corretas: a C6 produziu 32 metas corretas, perto das 35 buscas corretas da C5 (31 melhores e 1 pior que a C5; $p<0{,}001$), e 31 sucessos (0,39--0,64). O oráculo teve sucesso em 55 de 60 ensaios (0,82--0,96); suas cinco falhas foram quatro falhas do controlador em dois locais no chão e uma parada no limite do critério. Com a meta correta, a navegação raramente falhou: 30 das 32 metas corretas da C6 tiveram sucesso, e os ensaios com sucesso da C6 levaram \SI{29.1 \pm 25.2}{\second}, percorreram \SI{7.7 \pm 3.2}{\metre} e pararam a \SI{0.43 \pm 0.24}{\metre} do objeto (OR: \SI{30.9 \pm 24.7}{\second}, \SI{7.5 \pm 3.0}{\metre}, \SI{0.32 \pm 0.22}{\metre}).
+
+\begin{table}[!t]
+\centering
+\caption{Piloto (60 Instruções, Gazebo): Busca, Meta Correta e Sucesso na Navegação}\label{tab:pilot}
+\footnotesize
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Cond. & R@1 & R@10 & Meta correta & Sucesso (IC 95\%) \\
+\midrule
+C1 & 4 & 13 & 0 & n.e. \\
+C2 & -- & -- & 0 & n.e. \\
+C3 & 5 & 19 & 0 & n.e. \\
+C4 & 5 & 28 & 0 & n.e. \\
+C5 & 23 & 35 & 2 & n.e. \\
+C6 & 23 & 35 & 32 & 31 (0,39--0,64) \\
+OR & -- & -- & 60 & 55 (0,82--0,96) \\
+\bottomrule
+\end{tabular}\\[1mm]
+\parbox{\columnwidth}{\scriptsize R@$k$: instruções com o alvo num dos $k$ melhores quadros. A C6 usa a busca da C5. n.e.: não executado, pois metas na pose do quadro falham no critério por construção.}
+\end{table}
+
+\textbf{Discussão.} Numa cadeira de rodas, a meta deve vir de onde o objeto está, não de onde a câmera estava: todas as condições com meta na pose do quadro falharam mesmo com a busca certa, e a ancoragem fechou a maior parte dessa diferença. O gargalo restante é a busca: das 28 metas erradas da C6, 21 não tinham nenhum quadro com o alvo entre os dez candidatos, cinco falharam na ancoragem e duas no voto entre dias dos pedidos de hábito. Por família, a C6 teve sucesso em 10 de 12 pedidos por atributo, mas em só 3 de 12 indiretos, em que o LLM muitas vezes nomeia um objeto que não está na casa; o inventário (P2) ajudou nesses casos (3 contra 1 de 12 do P0), mas o ganho total não foi significativo (2 melhores, 0 piores; $p=0{,}5$). Em relação a~\cite{glocker2025empowered}, o estudo de interpretação relativiza o papel da engenharia de prompt: os exemplos corrigiram a maior parte dos erros de cômodo e tempo, como em~\cite{bode2024comparison}, mas poucas regras fizeram melhor sem custo, e o raciocínio explícito foi mais lento e menos exato nesta tarefa curta e estruturada, de acordo com~\cite{li2025when}.
+
+\textbf{Limitações.} Todos os resultados vêm de simulação numa só casa, com instruções sintéticas em inglês e uma ronda por percurso predefinido; as regras e o inventário foram escolhidos após examinar os dados do piloto, que por isso é exploratório; os modelos rodaram em meia precisão; a cadeira deu ré só na simulação; e cada condição teve um ensaio por instrução. As diferenças entre a simulação e a cadeira real (iluminação, ruído dos sensores, pessoas) seguem sem teste.
+
+% =====================================================================
+\section{Conclusão}\label{sec:conclusion}
+Estendemos um agente LLM com memória do diálogo para as observações e o ligamos à pilha Nav2 de uma cadeira de rodas autônoma. Em simulação, a ancoragem 3D do alvo e uma pose de aproximação que considera o contorno da cadeira foram necessárias para qualquer sucesso, e com elas a cadeira chegou ao objeto pedido em cerca de metade das instruções, contra 92\% do oráculo; a diferença está na busca. As técnicas de prompt acrescentaram pouco quando cômodo e tempo foram lidos por regras. Trabalhos futuros: um estudo maior, com novos mundos, sete dias e 200 instruções; uma busca que percorra toda a memória nos pedidos indiretos; um nó ROS~2 em tempo real com interface de ação; e testes com dados gravados da cadeira real, seguidos de ensaios com análise de risco, parada de emergência e área isolada.
+
+\section*{Disponibilidade do Código}
+Código, mundos, instruções congeladas, saídas brutas e scripts de análise: \url{https://github.com/marlovich/nara-memory}.
+
+\section*{Agradecimentos}
+Os autores utilizaram o Claude (Anthropic) para escrever e depurar o código de simulação, dos experimentos e das análises (Seções III e IV), para executar os ensaios simulados e as análises, e para redigir todas as seções do manuscrito e sua versão em inglês. Todo o conteúdo foi revisado pelos autores, que assumem total responsabilidade por ele.
+
+\bibliographystyle{IEEEtran}
+\bibliography{referencias}
+\end{document}

@@ -1,0 +1,219 @@
+% Rascunho gerado com apoio de IA (ver Acknowledgment). Revisar todo o conteúdo antes de submeter.
+% Classe de conferência IEEE genérica até o veículo ser definido; para ICRA/IROS, trocar pela ieeeconf do evento.
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[nocompress]{cite}
+\usepackage{amsmath,amssymb,graphicx,booktabs,siunitx,url,xcolor}
+\newcommand{\pend}[1]{\textcolor{red}{[#1]}}   % pendências visíveis no PDF
+\newcommand{\repourl}{\url{https://github.com/USUARIO/nara-memory}}   % \pend: trocar USUARIO e tornar público antes da submissão
+
+\begin{document}
+\bstctlcite{IEEEcontrol}
+
+\title{LLM-Empowered Embodied Agent for Memory-Augmented Object Search and Navigation in an Autonomous Wheelchair}
+
+\author{\IEEEauthorblockN{Marlovich Vaz Dantas and Jos\'e Alberto D\'iaz Amado}
+\IEEEauthorblockA{PPGESP, Instituto Federal da Bahia (IFBA), Brazil\\ \pend{VERIFICAR afiliação completa, GIPAR e e-mails}}}
+
+\maketitle
+
+\begin{abstract}
+\pend{INSERIR após os resultados: contexto (cadeira de rodas autônoma que aceita só destinos fixos), lacuna (memória espaço-temporal com meta de aproximação segura, comparada por camadas), método (agente LLM com memória de observações, ancoragem 3D com VLM, ablação pareada em simulação de 7 dias), resultado quantitativo principal e implicação; 150 a 250 palavras, sem citações.}
+\end{abstract}
+
+\begin{IEEEkeywords}
+Assistive robotics, wheelchairs, large language models, retrieval-augmented generation, robot navigation, vision-language models \pend{VERIFICAR termos no IEEE Thesaurus}
+\end{IEEEkeywords}
+
+% =====================================================================================================
+\section{Introduction}
+
+Autonomous wheelchairs can relieve their users of the continuous effort of steering, but their interfaces still expect a destination chosen from a fixed list. Users, in contrast, refer to the objects they need and to what happened in the past: ``take me to where I left my bag yesterday''. Answering such a request requires the chair to remember what it has seen, where and when, and to turn that memory into a goal that the navigation stack can reach safely with a person on board.
+
+Large language models (LLMs) combined with retrieval-augmented generation (RAG)~\cite{lewis2020retrieval} have begun to give household robots this kind of memory. Glocker \emph{et al.}~\cite{glocker2025empowered} coordinated three LLM agents for routing, task planning and knowledge retrieval, and stored past interactions as time-stamped question--answer pairs retrieved by RAG. Their memory, however, holds what the user said, not what the robot observed, and the robot acted from a fixed position, so the answer never had to become a navigation goal. The authors also reported that retrieval degraded with repeated interactions on the same object, long histories and implicit queries~\cite{glocker2025empowered}.
+
+A second line of work stores observations with pose and time. ReMEmbR~\cite{anwar2024remembr} captions short video segments, indexes the captions with position and time in a vector database, and lets an LLM agent query it to answer questions and produce navigation goals. Embodied-RAG~\cite{xie2024embodied} organizes observations into a hierarchical semantic forest, and STAR~\cite{chen2025searching} treats searching in memory and searching in space as a single decision loop. These systems were evaluated on general-purpose service robots, with the goal given by the position of the retrieved observation, and without comparing memory representations under the same protocol.
+
+In a wheelchair the goal matters as much as the memory. The chair carries a person, cannot rotate in place freely, and must stop at an approach pose that faces the object without colliding with the furniture that supports it. To the best of our knowledge, no study found in the databases and period searched \pend{VERIFICAR após a busca nas bases da seção 7 do projeto} has evaluated spatio-temporal memory on a wheelchair, where the goal is a safe approach pose, while comparing vector memory, room structure, re-ranking and 3D grounding of the target under a single protocol.
+
+This paper extends the agent of Glocker \emph{et al.}~\cite{glocker2025empowered} from dialogue memory to memory of observations and connects it to the ROS~2 and Nav2 stack of NARA, an autonomous wheelchair developed by the GIPAR group at IFBA. Each memory entry keeps an image, the pose of the chair, a time stamp and the room. An LLM interprets the request, a multimodal retriever and re-ranker select candidate observations, a vision-language model (VLM) grounds the target in 3D, and an approach pose is computed on the occupancy map and sent to Nav2.
+
+The contributions are:
+\begin{enumerate}
+\item \texttt{nara\_memory}, an open ROS~2 package that adds memory-based object search to the navigation stack of a real wheelchair (applied contribution);
+\item a paired ablation, with correction for multiple comparisons, that isolates the effect of each memory layer, from caption-based retrieval to 3D grounding, separated from navigation errors by an oracle condition (scientific contribution);
+\item a reusable benchmark of simulated days, with objects that move between days, and spatio-temporal instructions with ground truth;
+\item a protocol for transferring the evaluation to the physical chair \pend{a executar}.
+\end{enumerate}
+
+Section~\ref{sec:related} reviews related work, Section~\ref{sec:method} describes the system and the experimental protocol, Section~\ref{sec:results} reports the results, Section~\ref{sec:discussion} discusses them and Section~\ref{sec:conclusion} concludes.
+
+% =====================================================================================================
+\section{Related Work}\label{sec:related}
+
+\subsection{LLM agents for robot task planning}
+LLM-based planners for household and mobile robots have moved from single prompts towards multi-agent and tool-calling architectures. Glocker \emph{et al.}~\cite{glocker2025empowered} split routing, planning and knowledge retrieval into separate agents with in-context learning; SayPlan~\cite{rana2023sayplan} grounds planning in 3D scene graphs; ROSA~\cite{royce2024enabling} exposes the Robot Operating System to an LLM agent. In these systems memory, when present, is a text history of the interaction. The SAS framework~\cite{abaza2026semantic} is closer to deployment: on two ROS~2 Jazzy and Nav2 robots, a deterministic cascade resolves the destination before calling a VLM, and a memory promotes recurring instruction--destination associations; its authors note that promotion measures the stability of answers, not their correctness~\cite{abaza2026semantic}.
+
+\subsection{Non-parametric embodied memory}
+Embodied memories replace the text history with observations tagged with pose and time, and differ in how they structure and query them. ReMEmbR~\cite{anwar2024remembr} keeps a flat vector memory of captions queried by an agent; its authors report errors propagated from the quantized captioner and redundant entries that accumulate over time. Industrial ReMEmbR~\cite{yammine2026industrial} stores video embeddings and decodes only at query time, which reduces the cost of writing to memory. Embodied-RAG~\cite{xie2024embodied} builds a semantic forest and outperforms flat and graph-based RAG on explicit and implicit queries, but assumes a perfect local planner and does not handle objects that change place. STAR~\cite{chen2025searching} unifies retrieval over time with physical exploration and was evaluated on a real mobile manipulator. Related efforts address task-conditioned retrieval~\cite{yuan2026star}, retrospective open-vocabulary memory for object search~\cite{wang2026retrospective} and affordance-aware memory for mobile manipulation~\cite{korekata2025affordance}. None of them targets a wheelchair or computes an approach pose for a seated passenger.
+
+\subsection{Open-vocabulary 3D scene graphs}
+Scene graphs give the memory explicit spatial structure: ConceptGraphs~\cite{gu2023conceptgraphs}, the hierarchical floor--room--object graphs of HOV-SG~\cite{werby2024hierarchical} and the dynamic graphs of DovSG~\cite{yan2024dynamic}. They require dense mapping and are usually built from recorded sequences. Our design keeps a lighter structure, rooms as polygons on the Nav2 map, and leaves graph construction as an option.
+
+\subsection{Retrieval techniques}
+Graph-based RAG engines such as GraphRAG~\cite{edge2024from}, LightRAG~\cite{guo2024lightrag} and HippoRAG~2~\cite{gutierrez2025from} were designed for text corpora. The GraphRAG-Bench analysis~\cite{xiang2025when} found that plain vector retrieval matches or exceeds graph-based retrieval on simple fact retrieval, while graph methods pay off only for multi-step reasoning and summarization, at a much higher prompt cost. Multimodal embedding and re-ranking models now place images and text in a single space~\cite{li2026qwen3}, which allows indexing observations without captioning every frame. We therefore compare light layers (filters, re-ranking, grounding) over a vector memory rather than graph engines.
+
+\subsection{Prompt engineering and reasoning}
+The reference agent~\cite{glocker2025empowered} relies on in-context learning and on chain-of-thought prompting in its planning agent, but did not measure their effect. Controlled studies point to a more nuanced picture. In simulated service-robot tasks, adding a solved example to the prompt raised the success of GPT-3.5 from near zero to complete success on simple fetch tasks, while GPT-4 needed no such help, and neither chain-of-thought nor ReAct was consistently superior~\cite{bode2024comparison}. ProgPrompt showed that listing the objects present in the environment and structuring examples as programs matter for situated planning~\cite{singh2023progprompt}. Chain-of-thought gains in classical planning appeared only when examples closely matched the query~\cite{stechly2024chain}, and explicit reasoning lowered instruction-following accuracy in 13 of 14 models on IFEval~\cite{li2025when}. Meaning-preserving changes of prompt format shift accuracy by up to 76 points~\cite{sclar2023quantifying}, and requesting structured output reduces the accuracy of open-weight models~\cite{lee2026format}. We therefore treat the interpretation prompt as an experimental variable rather than a fixed component.
+
+\subsection{Language interfaces for assistive mobility}
+LLM- and VLM-based work on wheelchairs and assistive robots has addressed socially aware navigation~\cite{zhang2026saatt}, interpretable tuning of planner parameters~\cite{wang2025learning} and guidance of visually impaired people over a text-based topological map~\cite{song2024guide}. We found no work that gives such a platform a memory of objects.
+
+Table~\ref{tab:related} summarizes the positioning of this work.
+
+\begin{table}[!t]
+\centering
+\caption{Comparison with closely related systems}\label{tab:related}
+\footnotesize
+\begin{tabular}{@{}lllll@{}}
+\toprule
+System & Memory & Goal & Robot & Eval. \\
+\midrule
+Glocker \emph{et al.}~\cite{glocker2025empowered} & Dialogue (RAG) & None & Manip. & Real \\
+ReMEmbR~\cite{anwar2024remembr} & Captions + pose & Obs. pose & Wheeled & Real \\
+Embodied-RAG~\cite{xie2024embodied} & Semantic forest & Region & Various & Sim./real \\
+STAR~\cite{chen2025searching} & Memory--action loop & Search & Mob. manip. & Real \\
+This work & Images + pose + room & Approach pose & Wheelchair & Sim. \\
+\bottomrule
+\end{tabular}
+\vspace{1mm}\\ \pend{VERIFICAR cada célula contra o texto completo; ``Various'' e ``Sim./real'' do Embodied-RAG a confirmar}
+\end{table}
+
+% =====================================================================================================
+\section{Method}\label{sec:method}
+
+\subsection{Problem statement}
+Given a natural-language instruction $q$ issued on day $d_q$ and a memory $\mathcal{M}=\{m_i\}$ of observations $m_i=(I_i, D_i, \mathbf{p}_i, t_i, r_i)$, where $I_i$ and $D_i$ are the color and depth images, $\mathbf{p}_i=(x_i,y_i,\theta_i)$ is the pose of the chair in the map frame, $t_i$ the time stamp and $r_i$ the room, the system must output an approach pose $\mathbf{g}=(x_g,y_g,\theta_g)$ that is collision-free for the chair footprint and from which the chair faces the target object at the place it occupied on the day the instruction refers to.
+
+\subsection{System architecture}
+\textbf{Memory writing.} During a guided tour, a key frame is stored whenever the chair has moved \SI{0.5}{\metre} or turned \SI{0.45}{\radian} since the last one, with its pose from localization and its room, obtained by testing the position against room polygons drawn on the Nav2 map.
+
+\textbf{Interpretation.} An LLM (Qwen3-4B-Instruct-2507 \pend{VERIFICAR citação do relatório técnico do Qwen3}) converts the request into JSON with the target object, an optional room and a time reference (\emph{now}, \emph{yesterday}, $k$ days ago, or \emph{usual}). Its prompt includes an inventory of objects seen in the home, extracted by the same LLM from the captions of the memory frames, in the spirit of the object lists of~\cite{singh2023progprompt}. The output is repaired for common schema deviations (a time given as a string, a misnamed field) and validated against a schema, a failure mode reported in~\cite{glocker2025empowered}. A deterministic check then reads the room and the time from the text of the request: a room counts only when it is stated as the location of the object (``in/at/from the kitchen''), not as the location of the user or as part of an object name, and explicit time expressions (``yesterday'', ``the day before yesterday'', ``$k$ days ago'', habit words) determine the time reference. The LLM is thus responsible for the target only. Both the inventory and this check were selected in a separate interpretation study (Section~\ref{sec:interp}).
+
+\textbf{Retrieval and re-ranking.} Each key frame is embedded with Qwen3-VL-Embedding-2B~\cite{li2026qwen3}, and the target is embedded as text in the same space. The time reference selects the days to search and the room, when present, filters the frames. The 200 most similar frames are re-scored with Qwen3-VL-Reranker-2B~\cite{li2026qwen3}.
+
+\textbf{3D grounding.} Molmo3-4B~\cite{kim2026molmo3} segments the target in the ten best candidates. The mask pixels are back-projected with the depth image and the camera intrinsics and transformed by the frame pose into the map; the candidate with the highest mask confidence above 0.5 gives the target position. For \emph{usual} queries, the best frame of each day is grounded and the position observed on most days is chosen.
+
+\textbf{Approach pose.} Candidate poses are sampled on the inflated occupancy map. A pose is admissible if the rotated chair footprint is free, the front of the chair lies between \SI{0.1}{\metre} and \SI{1.4}{\metre} from the target, and the chair faces the target. Among admissible poses, the one closest to a stand-off distance $s$ from the front of the chair is chosen, with an asymmetric cost that penalizes overshooting three times more than undershooting, and a term that prefers poses on the side from which the object was observed. The pose is sent to Nav2 through \texttt{NavigateToPose}.
+
+\subsection{Experimental conditions}
+The conditions add one layer at a time (Table~\ref{tab:conditions}). C2 reproduces the caption-and-agent design of ReMEmbR~\cite{anwar2024remembr} with the same models as the other conditions; the original code, released under a non-commercial license, was not incorporated. The oracle condition (OR) receives the true object position and isolates navigation errors from memory errors.
+
+\begin{table}[!t]
+\centering
+\caption{Experimental conditions}\label{tab:conditions}
+\footnotesize
+\begin{tabular}{@{}ll@{}}
+\toprule
+Cond. & Memory and goal \\
+\midrule
+C0 & No memory \pend{definir: destino padrão do cômodo citado} \\
+C1 & CLIP retrieval, goal at frame pose \\
+C2 & Captions + LLM agent (ReMEmbR-style), goal at answer \\
+C3 & Qwen3-VL-Embedding, goal at frame pose \\
+C4 & C3 + day and room filters from the parse \\
+C5 & C4 + Qwen3-VL-Reranker \\
+C6 & C5 + 3D grounding with Molmo3 \\
+OR & True object position (navigation upper bound) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Simulation}
+The NARA model (GIPAR/noblenara \pend{VERIFICAR forma de citar o repositório}) was simulated in Gazebo Harmonic with ROS~2 Jazzy and Nav2. Evaluation runs used the navigation parameters of the real chair (footprint \SI{1.05}{\metre} $\times$ \SI{0.60}{\metre}, MPPI controller at \SI{20}{\hertz}, collision monitor with slow-down and stop zones, goal tolerance \SI{0.45}{\metre}), with one change approved for simulation only: the Hybrid-A* planner used a Reeds--Shepp motion model and the controller allowed reversing at up to \SI{0.3}{\metre\per\second}, whereas the physical chair is configured for forward motion only. The memory tour used the parameters of our previous simulation study, which correspond to a guided, teleoperated tour \pend{VERIFICAR como referir o estudo v2}. Images were rendered with the OGRE engine on CPU.
+
+The environment is a furnished house with five rooms \pend{VERIFICAR citação do AWS RoboMaker small house world}. Fifteen target objects (ten household models and five colored primitives) were placed on 21 locations: 14 on the floor and 7 on furniture tops. Locations were kept only if the chair footprint could reach within \SI{0.6}{\metre} of them; this excluded two dining tables surrounded by chairs, a desk and a nightstand in narrow gaps. Over seven simulated days, three to five objects change place each day, each object has a usual location occupied on at least four days, and at least one object returns to its usual place after a deviation. Lighting alternates between morning and afternoon.
+
+\subsection{Instructions and ground truth}
+Instructions are generated for the query day and frozen, with their hash recorded, before any model is run. They belong to five families, inspired by STARBench~\cite{chen2025searching}: class (``take me to the spice box''), attribute (``the orange basket''), spatial (``the vase in the kitchen''), indirect (``I need a ladle to serve the soup'') and spatio-temporal, with four sub-families (yesterday, $k$ days ago, usual place, and return to the usual place). The ground truth of each instruction is the object and the day whose position defines success.
+
+\subsection{Metrics and statistics}
+A trial succeeds if, within \SI{180}{\second}, the chair stops with its footprint contour at most \SI{0.80}{\metre} from the contour of the target and with a bearing error of at most \SI{35}{\degree}, as in our previous protocol. We also report whether the goal itself satisfies the criterion (goal correctness), the position error of the grounded target, recall@$k$ of retrieval against geometric visibility of the target, and latency. Conditions are compared on the same instructions and paired start poses, sampled at least \SI{3}{\metre} from the goal, with exact McNemar tests and permutation tests by target, and Holm correction. The sample size was set from the discordance observed in the pilot (Section~\ref{sec:pilot}) \pend{INSERIR n final e poder}.
+
+\subsection{Interpretation study}\label{sec:interp}
+Because the pilot (Section~\ref{sec:pilot}) located its main error in the interpretation step, we compared prompt variants on text alone before fixing the pipeline. A set of 360 instructions was generated: 100 for development, 200 for testing, written with templates disjoint from the development set and from the pilot, and the 60 pilot instructions. They include requests that mention where the user is, object names that contain a room word, and spelled-out numbers. The variants were the pilot prompt (P0); P0 with six solved examples using objects absent from the world (P1); P0 with the memory inventory (P2); P1 and P2 combined; a two-pass variant that first analyses the request freely and then only formats it (P3)~\cite{lee2026format}; the reasoning model Qwen3-4B-Thinking-2507 with the P0 prompt and a budget of 2048 tokens (P4); and four reformattings of P0 with the same content (P5)~\cite{sclar2023quantifying}. The primary metric, fixed before running the models, was complete interpretation (target, room and time correct) after the deterministic check; the target is counted as correct when the returned name is closest, in Qwen3-Embedding-0.6B space, to the label of the true object among the 15 targets. The best variant was chosen on the development set and compared with P0 on the test set with exact McNemar tests and Holm correction.
+
+\subsection{Pilot study}\label{sec:pilot}
+A pilot on one world and three days (812 key frames, 60 instructions, 12 per family) was used to tune the pipeline before the main experiment. The models ran in batch on a cloud GPU (NVIDIA T4), with Molmo3 pinned to a fixed revision and run in half precision; the answers were frozen and the navigation trials executed afterwards. The pilot led to four changes that are kept fixed in the main experiment: the deterministic check of the interpretation and the inventory prompt (selected in the interpretation study), a stand-off of \SI{0.3}{\metre} instead of \SI{0.5}{\metre}, compatible with the goal tolerance of the chair, and the reversing profile. Because these choices were informed by the pilot data, the pilot results below are reported as exploratory, and the main experiment uses new worlds, days and instructions.
+
+% =====================================================================================================
+\section{Results}\label{sec:results}
+All results were obtained in simulation.
+
+\subsection{Interpretation study}
+Table~\ref{tab:interp} shows that, once the deterministic check reads the room and the time, no prompt variant improved complete interpretation over the pilot prompt on the test set. Without the check, solved examples raised complete interpretation from 50 to 116 of 200 instructions (66 improved, none worsened; exact McNemar $p<0.001$), almost entirely through the room and time fields; the check alone reached 154. The reasoning model was worse (110 of 200; 44 instructions worsened, none improved), did not finish its reasoning within 2048 tokens in 63 instructions, and took \SI{33.9}{\second} per request against \SI{0.25}{\second} for P0 on the T4. Reformatting the prompt changed the validity of the JSON far more than its content: the primary metric ranged from 29 to 154 of 200, while the target alone ranged from 147 to 154. The inventory (P2) was the best variant on the development set and changed mainly indirect requests (17 to 23 of 40 on the test set), without a significant overall difference.
+
+\begin{table}[!t]
+\centering
+\caption{Interpretation study: complete interpretation on the 200 test instructions (with the deterministic check)}\label{tab:interp}
+\footnotesize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Variant & Correct & Better/worse vs.\ P0 & $p$ (Holm) \\
+\midrule
+P0 pilot prompt & 154 & -- & -- \\
+P1 + 6 examples & 157 & 3/0 & 0.99 \\
+P2 + inventory & 159 & 7/2 & 0.90 \\
+P1 + P2 & 158 & 4/0 & 0.75 \\
+P3 two-pass & 155 & 5/4 & 1.00 \\
+P4 thinking model & 110 & 0/44 & $<0.001$ \\
+P5 reformattings & 29--153 & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Pilot study}
+With the configuration retained for the main experiment (P2 with the deterministic check), the conditions without grounding produced goals at the pose from which a frame was taken, metres away from the object, and almost never satisfied the success criterion (C1--C4: 0 of 60; C5: 2 of 60). They differed, however, in retrieval: at least one of the ten best frames showed the target on the reference day in 13 instructions for C1, 19 for C3, 28 for C4 and 35 for C5. Table~\ref{tab:pilot} summarizes goal correctness and navigation. The navigation oracle succeeded in 55 of 60 trials (95\% CI 0.82--0.96); its five failures were four controller failures at two floor locations and one stop at the limit of the criterion. With grounding, 32 goals were correct and 31 trials succeeded (0.39--0.64). Of the 28 incorrect C6 goals, 21 had no frame showing the target among the ten candidates, five failed at grounding and two at the vote over days for habit queries. By family, C6 succeeded on 10 of 12 attribute requests but only 3 of 12 indirect ones.
+
+\begin{table}[!t]
+\centering
+\caption{Pilot study (60 instructions): goal correctness and navigation success}\label{tab:pilot}
+\footnotesize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Condition & Correct goal & Success & 95\% CI \\
+\midrule
+OR (true position) & 60 & 55 & 0.82--0.96 \\
+C5 (re-ranked frame pose) & 2 & n.r. & -- \\
+C6, P0 + check & 30 & 29 & 0.36--0.61 \\
+C6, P2 + check & 32 & 31 & 0.39--0.64 \\
+\bottomrule
+\end{tabular}
+\vspace{1mm}\\ n.r.: not run; C5 goals are frame poses and fail the criterion by construction.
+\end{table}
+
+\subsection{Main experiment}
+\pend{INSERIR RESULTADO do experimento principal (7 dias, 2 mundos, 200 instruções novas): sucesso por condição com contagens e IC 95\%, testes pareados com Holm, revocação@10 de C1 a C5, resultado por família, erro de posição da meta e latência.}
+
+% =====================================================================================================
+\section{Discussion}\label{sec:discussion}
+The pilot indicates that, for a wheelchair, the goal must come from where the object is, not from where the camera was. Every condition that sent the chair to the pose of a retrieved frame failed the criterion, even when retrieval was correct, while 3D grounding turned most correct retrievals into reachable goals: C6 produced a correct goal in 32 instructions, close to the 35 in which C5 retrieved a frame showing the target. Once a correct goal existed, navigation rarely failed: 30 of the 32 correct goals led to success, and one more trial succeeded from an incorrect goal. The remaining bottleneck is retrieval, especially for indirect requests, where the language model names an object that does not exist in the home.
+
+The interpretation study qualifies the role of prompt engineering. Examples in the prompt corrected most errors of the room and time fields, in line with~\cite{bode2024comparison}, but a few deterministic rules over the request did better at no cost, and left the language model with the one decision it is needed for: which object is meant. Explicit reasoning did not help this short structured task and was too slow for the chair, consistent with~\cite{li2025when}, and the sensitivity of the output structure to the prompt format~\cite{sclar2023quantifying,lee2026format} argues for repairing and validating the output in code rather than relying on the prompt.
+
+\textbf{Threats to validity.} All results come from simulation in a single house model with synthetic English instructions; the memory tour used a guided route; the deterministic check and the inventory were chosen after inspecting pilot data, which is why the pilot is reported as exploratory and the main experiment uses new worlds and instructions; models ran in half precision on a T4; the target in the interpretation study is matched by text embedding, not by the images. \pend{INSERIR comparação com \cite{anwar2024remembr} e \cite{glocker2025empowered} só onde as condições forem comparáveis, após o experimento principal; diferença simulação-realidade.}
+
+% =====================================================================================================
+\section{Conclusion}\label{sec:conclusion}
+\pend{INSERIR: resposta à pergunta, contribuição aplicada e científica, limites e próximos passos concretos (validação em rosbags da cadeira real e piloto com análise de risco, parada de emergência e área isolada; com ocupante, avaliação ética).}
+
+\section*{Code and Data Availability}
+The ROS~2 packages, simulation worlds, experiment pipelines, frozen instructions, raw model outputs and analysis scripts are available at \repourl. Memory images are not included in the repository because of their size \pend{INDICAR onde ficarão: Zenodo ou release do GitHub}.
+
+\section*{Acknowledgment}
+\pend{INSERIR fomento.} During the preparation of this work the authors used Claude (Anthropic) to write and debug the simulation, experiment and analysis code, to run the simulated trials and statistical analyses, and to draft all sections of the manuscript, which the authors reviewed and edited; they take full responsibility for the content. \pend{Rascunho da declaração exigida pelo IEEE: ajustar ao uso real e confirmar regras do IFBA e do veículo.}
+
+\bibliographystyle{IEEEtran}
+\bibliography{referencias}
+\end{document}

@@ -9,7 +9,7 @@ def sees(f, xy):
     if d > 4 or d < .3 or abs((np.arctan2(v[1], v[0]) - yaw + np.pi) % (2 * np.pi) - np.pi) > np.radians(50): return False
     return all(free(np.array([x, y]) + v * t) for t in np.linspace(.1, 1, int(d / .05)) if (1 - t) * d > .4)
 out = {}
-for G in ('0', '1'):
+for G in (os.environ.get('GUARD', '2'),):   # configuração adotada: guard2 (+ PARSE_SRC=...:P2)
     os.environ['GUARD'] = G
     sys.argv = ['d', W, 'simulation/data/W1/merged_d1-3', 'results/pilot/tasks.json', 'results/pilot/model_outputs.jsonl', f'/tmp/rc_{G}.json']
     g = runpy.run_path('experiments/pilot/decide_w1.py'); FR = g['FR']; gt = g['gt']
@@ -27,5 +27,5 @@ for G in ('0', '1'):
     out[G] = dict(acc=acc, per=per)
 for G, v in out.items():
     acc = v['acc']
-    print('verificação' if G == '1' else 'sem verificação', {c: f'@1 {a}/{n}  @10 {b}/{n}' for c, (a, b, n) in acc.items()})
+    print(f'GUARD={G}', {c: f'@1 {a}/{n}  @10 {b}/{n}' for c, (a, b, n) in acc.items()})
 json.dump(out, open('results/pilot/recall_conditions.json', 'w'))

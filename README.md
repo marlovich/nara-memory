@@ -124,10 +124,23 @@ nara-memory/
 ├── results/
 │   ├── pilot/                   raw model outputs, goals, navigation trials, recall, report (pt-BR)
 │   └── interpretation/          raw model outputs, scores, report (pt-BR)
-└── paper/                       LaTeX draft (IEEEtran) and references.bib
+├── paper/                       LaTeX draft (IEEEtran) and references.bib
+└── docs/                        research documents (pt-BR): proposals, review, protocol, project status
 ```
 
 The memory images (227 MB) are not included; they will be published separately.
+
+### Research documents (`docs/`, in Portuguese)
+
+| File | Content |
+|---|---|
+| `01_propostas_pd_gipar.md` | Three R&D proposals for GIPAR based on Glocker et al. (2025); Proposal A recommended |
+| `02_proposta_A_implementacoes_embodied_rag.md` | Survey of embodied-RAG implementations, licenses and the chosen stack |
+| `03_proposta_A_simulacao_real_e_dias.md` | Sim-to-real reuse and number of simulated days; sample size table |
+| `04_linha_de_argumento_artigo.md` | Argument outline of the paper |
+| `05_revisao_prompt_raciocinio.md` | Review of prompt engineering and reasoning for LLM robotics |
+| `06_protocolo_testes_interpretacao.md` | Pre-registered protocol of the interpretation study |
+| `07_estado_do_projeto.md` | Decisions, pilot results, paper status and open issues |
 
 ## 6. How to reproduce
 
@@ -215,4 +228,4 @@ O artigo compara as camadas da memória uma a uma, contra um oráculo de navega�
 
 **Próximo passo:** o experimento principal, com 7 dias, 2 mundos e 200 instruções novas.
 
-Os relatórios detalhados estão em `results/pilot/relatorio_piloto_w1.md` e em `results/interpretation/relatorio_testes_interp.md`.
+Os documentos da pesquisa (propostas, revisão, protocolo e estado do projeto) estão em `docs/`. Os relatórios detalhados estão em `results/pilot/relatorio_piloto_w1.md` e em `results/interpretation/relatorio_testes_interp.md`.

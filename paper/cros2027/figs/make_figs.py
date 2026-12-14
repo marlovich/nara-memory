@@ -16,6 +16,14 @@ L = {
             gzmsg='tópicos gz', sens='sensores', json='JSON', topk='top 10', xyz='$\\mathbf{x}$', action='ação \\texttt{NavigateToPose}',
             gpu='modelos: GPU em nuvem, em lote'),
 }
+BT = (H / 'bt_template.tex').read_text()
+LB = {'en': dict(sel='Fallback', notify='notify\\\\user', path='path to\\\\candidate', go='navigate to\\\\candidate'),
+      'pt': dict(sel='Fallback', notify='avisar o\\\\usuário', path='caminho até\\\\candidata', go='navegar até\\\\candidata')}
+for lang, d in LB.items():
+    s = BT
+    for k, v in d.items():
+        s = s.replace('@' + k + '@', v)
+    (H / f'bt_{lang}.tex').write_text(s)
 for lang, d in L.items():
     s = T
     for k, v in d.items():

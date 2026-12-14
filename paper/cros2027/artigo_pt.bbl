@@ -116,17 +116,6 @@ X.~Li, Z.~Yu, Z.~Zhang, X.~Chen, Z.~Zhang \emph{et~al.}, ``When thinking fails:
   The pitfalls of reasoning for instruction-following in {LLMs},''
   arXiv:2505.11423, 2025, doi: 10.48550/arXiv.2505.11423.
 
-\bibitem{sclar2023quantifying}
-M.~Sclar, Y.~Choi, Y.~Tsvetkov, and A.~Suhr, ``Quantifying language models'
-  sensitivity to spurious features in prompt design or: How {I} learned to
-  start worrying about prompt formatting,'' arXiv:2310.11324, 2023, doi:
-  10.48550/arXiv.2310.11324.
-
-\bibitem{lee2026format}
-I.~Y. Lee, L.~D'Antoni, and T.~Berg-Kirkpatrick, ``The format tax: Separating
-  the cost of requesting structure from the cost of enforcing it,''
-  arXiv:2604.03616, 2026, doi: 10.48550/arXiv.2604.03616.
-
 \bibitem{yang2025qwen3}
 A.~Yang \emph{et~al.}, ``Qwen3 technical report,'' arXiv:2505.09388, 2025, doi:
   10.48550/arXiv.2505.09388.

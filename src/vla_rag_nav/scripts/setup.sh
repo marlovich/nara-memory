@@ -11,6 +11,7 @@ export MAMBA_ROOT_PREFIX="$B/mamba"
 run() { ./micromamba run -n ros "$@"; }
 run pip install --no-deps ultralytics==8.4.230 open_clip_torch==4.2.2 ftfy wcwidth timm safetensors git+https://github.com/ultralytics/CLIP.git
 run pip install "huggingface_hub<1" "transformers==4.57.6" gguf accelerate
+run pip install --no-deps py_trees==2.3.0 && run pip install pydot   # árvore de recuperação (nara_memory.bt_executor)
 # mundo da casa (AWS, licenca MIT-0)
 if [ ! -d house_models ]; then
   git clone --depth 1 -b ros2 https://github.com/aws-robotics/aws-robomaker-small-house-world house_src

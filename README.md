@@ -6,7 +6,7 @@
 - **Affiliation:** Graduate Program in Systems and Products Engineering (PPGESP), Instituto Federal da Bahia (IFBA), Vitória da Conquista, BA, Brazil. Work done with the GIPAR group on the NARA wheelchair.
 - **Context:** final project of ESP004 Autonomous Robotic Systems (2026.2) and paper submitted to CROS 2027.
 - **Repository:** https://github.com/marlovich/nara-memory (private; the course professors have access)
-- **Demo video (59 s):** [`media/demo_w1.mp4`](media/demo_w1.mp4) · online copy: `[LINK DO VÍDEO]`
+- **Demo videos:** [`media/demo_real_bt.mp4`](media/demo_real_bt.mp4) (63 s, forward-only profile of the physical chair with the recovery tree) and [`media/demo_w1.mp4`](media/demo_w1.mp4) (59 s, pilot profile with reversing) · online copy: `[LINK DO VÍDEO]`
 
 > **All results come from simulation** (Gazebo Harmonic, ROS 2 Jazzy, Nav2). Nothing has been tested on the physical chair.
 
@@ -57,6 +57,31 @@ World W1: AWS small house, 5 rooms, 15 target objects on 21 locations; memory of
 
 Details: [`results/pilot/relatorio_piloto_w1.md`](results/pilot/relatorio_piloto_w1.md) and [`results/interpretation/relatorio_testes_interp.md`](results/interpretation/relatorio_testes_interp.md) (in Portuguese).
 
+## 3b. Towards the physical chair (in progress, Dec. 2026)
+
+- **Forward-only profile.** All new trials use the navigation parameters of the physical chair (`profile:=real`: DUBIN planner, no reversing). Results: `results/realprofile/`.
+- **Recovery behavior tree.** `nara_memory/bt_executor.py` (py_trees, node `bt_executor`) runs a Fallback over candidate approach poses: each candidate is first checked with Nav2's `ComputePathToPose`, then executed with `NavigateToPose`; if all fail, the user is notified. Candidates come from `decide_w1.py` (`NCANDS`, default 5): the best poses around the grounded target and the best pose of other position hypotheses.
+  ```
+  {o} Fallback
+      {-} candidate 1:  path exists? -> navigate
+      {-} candidate 2:  path exists? -> navigate
+      ...
+      --> notify the user
+  ```
+  Topics: input `/nara_memory/goal_candidates` (JSON list of `[x, y, yaw]`), output `/nara_memory/bt_status` (JSON events).
+- **Object memory and hybrid retrieval.** `src/simulation/tools/object_memory.py` (YOLOE, open vocabulary from the memory inventory) and `src/experiments/hybrid/` (grid of retrieval and grounding combinations; GPU package for LLM query expansion, caption retrieval and Molmo3 on more candidates).
+
+**Forward-only results (one run, 60 instructions, `results/realprofile/summary_rep1.json`):**
+
+| Cond. | With reversing (pilot) | Single goal | Recovery tree |
+|---|---|---|---|
+| OR | 55 | 44 (0.61–0.83) | 53 (0.78–0.94) |
+| C6 | 31 | 30 (0.38–0.62) | 29 (0.36–0.61) |
+
+With the tree the oracle gained 11 trials and lost 2 (exact McNemar p = 0.02); 6 of the gains used the path check or a later candidate, 5 were run-to-run variation. C6 is limited by retrieval, not by navigation. A second run is pending.
+
+**Retrieval grid on the development set (`results/hybrid/grid_dev_local.json`, CPU only):** the YOLOE object memory alone reached 11–20 correct goals of 60 and fusion with image retrieval did not improve on the current pipeline (32). The GPU package (`src/experiments/hybrid/`) tests a soft room filter, more Molmo3 candidates, caption retrieval and LLM query expansion.
+
 ## 4. Requirements
 
 | Item | Version |
@@ -65,7 +90,7 @@ Details: [`results/pilot/relatorio_piloto_w1.md`](results/pilot/relatorio_piloto
 | ROS 2 | Jazzy, from RoboStack (micromamba), installed by `setup.sh` without touching a system ROS |
 | Simulation | Gazebo Harmonic, `ros_gz`, OGRE renderer; RViz2 optional |
 | Navigation | Nav2 (`navigation2`, `nav2_bringup`, `nav2_simple_commander`) |
-| Python | 3.12 with numpy, opencv, pyyaml, imageio, pillow, pytest |
+| Python | 3.12 with numpy, opencv, pyyaml, imageio, pillow, pytest, py_trees 2.3 |
 | Models (optional) | GPU with ≥ 15 GB (Colab T4 is enough), `transformers`; only to regenerate the model outputs, which are stored in `results/` |
 
 ## 5. Installation and build
@@ -76,7 +101,7 @@ bash src/vla_rag_nav/scripts/setup.sh        # ~/vla_rag: ROS 2 Jazzy + Nav2 + G
 source ~/vla_rag/env.sh
 colcon build                                 # builds src/nara_memory and src/vla_rag_nav
 source install/setup.bash
-(cd src/nara_memory && python -m pytest -q test)   # 8 unit tests
+(cd src/nara_memory && python -m pytest -q test)   # 13 unit tests (memory, schema, recovery tree)
 ```
 
 If `~/vla_rag` is elsewhere, export `VLA_HOME` and `HOUSE_MODELS` (house models folder). Runtime data and logs go to `data/` (or `NARA_DATA`).
@@ -92,6 +117,13 @@ bash launch/smoke_test.sh
 ```bash
 bash launch/record_demo.sh media/demo_w1.mp4 d3_009 d3_028 d3_007
 ```
+
+**Demo with the recovery tree** (forward-only profile):
+```bash
+bash launch/record_demo_bt.sh media/demo_real_bt.mp4 d3_009:C6 d3_028:C6 d3_022:OR
+```
+
+**Forward-only trials:** `PROFILE=real CAMERA=false NOCACHE=1 REP=1 [BT=1] bash launch/run_pilot_nav.sh results/realprofile/goals_cands.json out.jsonl OR,C6`, then `python src/experiments/realprofile/analyze_realprofile.py ...`.
 
 **Experiments of the paper:**
 
@@ -159,12 +191,12 @@ Claude (Anthropic) was used to write and debug the simulation, experiment and an
 
 | Requisito | Onde está |
 |---|---|
-| **R1** conteúdos da disciplina | ROS 2 (nós, tópicos, ação `NavigateToPose`, tf2, modelo SDF/URDF), simulação Gazebo, percepção com redes neurais (embeddings multimodais e segmentação com Molmo3), navegação com Nav2 (AMCL, BT Navigator, Hybrid-A*, MPPI). Seção 2 e Fig. 1 do artigo |
+| **R1** conteúdos da disciplina | ROS 2 (nós, tópicos, ações `NavigateToPose` e `ComputePathToPose`, tf2, modelo SDF/URDF), simulação Gazebo, percepção com redes neurais (embeddings multimodais e segmentação com Molmo3), navegação com Nav2 (AMCL, BT Navigator, Hybrid-A*, MPPI) e tomada de decisão com árvore de comportamento (py_trees). Seção 2 e Fig. 1 do artigo |
 | **R2** artigo do seminário | [S8] Glocker et al., agente com LLM e memória para tarefas domésticas: **estendido** (memória de observações ligada à navegação) e **comparado** (técnicas de prompt). Seção II do artigo |
 | **R3** implementação reprodutível | Seções 5 e 6 deste README; vídeo em `media/demo_w1.mp4` |
 | **R4** avaliação quantitativa | Sucesso, meta correta e recuperação@10 contra a linha de base C1 e o oráculo; Tabelas II e III do artigo |
 | **R5** contribuição própria | Seção 8 deste README |
 
-**Resultado principal (simulação):** o sistema completo (C6) levou a cadeira ao objeto em 31 de 60 pedidos, contra 55 do oráculo; metas na pose da câmera (C1 a C5) não atenderam ao critério. O gargalo é a busca na memória.
+**Resultado principal (simulação):** o sistema completo (C6) levou a cadeira ao objeto em 31 de 60 pedidos, contra 55 do oráculo; metas na pose da câmera (C1 a C5) não atenderam ao critério. O gargalo é a busca na memória. No perfil da cadeira real (sem ré), o oráculo caiu para 44 de 60 e a árvore de recuperação (py_trees) o levou a 53.
 
 Documentos da pesquisa em `docs/`; artigo em `paper/cros2027/`.

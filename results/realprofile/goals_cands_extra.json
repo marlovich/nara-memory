@@ -1,0 +1,174 @@
+{
+ "faltam_seg": [],
+ "mudancas": {
+  "d3_000": [
+   "room:kitchen->None",
+   "time:usual->now"
+  ],
+  "d3_001": [
+   "time:usual->now"
+  ],
+  "d3_002": [],
+  "d3_003": [
+   "room:kitchen->None",
+   "time:usual->now"
+  ],
+  "d3_004": [],
+  "d3_005": [
+   "room:kitchen->None",
+   "time:now->now"
+  ],
+  "d3_006": [
+   "room:living room->None"
+  ],
+  "d3_007": [],
+  "d3_008": [
+   "time:usual->now"
+  ],
+  "d3_009": [
+   "time:yesterday->yesterday"
+  ],
+  "d3_010": [
+   "room:kitchen->None"
+  ],
+  "d3_011": [
+   "time:usual->now"
+  ],
+  "d3_012": [],
+  "d3_013": [
+   "time:usual->now"
+  ],
+  "d3_014": [],
+  "d3_015": [
+   "room:living room->None"
+  ],
+  "d3_016": [
+   "room:living room->None"
+  ],
+  "d3_017": [],
+  "d3_018": [
+   "room:living room->None",
+   "time:usual->now"
+  ],
+  "d3_019": [
+   "room:kitchen->None",
+   "time:usual->usual"
+  ],
+  "d3_020": [
+   "time:usual->now"
+  ],
+  "d3_021": [
+   "time:now->now"
+  ],
+  "d3_022": [],
+  "d3_023": [
+   "time:usual->now"
+  ],
+  "d3_024": [],
+  "d3_025": [
+   "room:living room->None"
+  ],
+  "d3_026": [
+   "time:usual->now"
+  ],
+  "d3_027": [],
+  "d3_028": [
+   "room:gym->None"
+  ],
+  "d3_029": [
+   "room:living room->None",
+   "time:usual->now"
+  ],
+  "d3_030": [
+   "room:gym->None"
+  ],
+  "d3_031": [
+   "time:usual->now"
+  ],
+  "d3_032": [],
+  "d3_033": [
+   "room:kitchen->None",
+   "time:usual->now"
+  ],
+  "d3_034": [
+   "room:living room->None",
+   "time:usual->usual"
+  ],
+  "d3_035": [
+   "room:kitchen->None"
+  ],
+  "d3_036": [
+   "time:now->now"
+  ],
+  "d3_037": [],
+  "d3_038": [
+   "room:living room->None",
+   "time:usual->now"
+  ],
+  "d3_039": [
+   "room:living room->None",
+   "time:yesterday->yesterday"
+  ],
+  "d3_040": [
+   "room:living room->None"
+  ],
+  "d3_041": [
+   "room:living room->None"
+  ],
+  "d3_042": [],
+  "d3_043": [
+   "room:living room->None"
+  ],
+  "d3_044": [
+   "room:kitchen->None",
+   "time:usual->now"
+  ],
+  "d3_045": [
+   "time:usual->now"
+  ],
+  "d3_046": [
+   "time:usual->now"
+  ],
+  "d3_047": [],
+  "d3_048": [
+   "room:kitchen->None",
+   "time:usual->now"
+  ],
+  "d3_049": [
+   "room:kitchen->None",
+   "time:usual->now"
+  ],
+  "d3_050": [
+   "time:None->now"
+  ],
+  "d3_051": [
+   "time:usual->now"
+  ],
+  "d3_052": [],
+  "d3_053": [
+   "room:closet->None"
+  ],
+  "d3_054": [
+   "room:living room->None",
+   "time:None->now"
+  ],
+  "d3_055": [
+   "time:None->now",
+   "room2:kitchen->None"
+  ],
+  "d3_056": [
+   "room:living room->None"
+  ],
+  "d3_057": [],
+  "d3_058": [
+   "room:kitchen->None",
+   "time:usual->now"
+  ],
+  "d3_059": [
+   "room:kitchen->None",
+   "time:usual->usual"
+  ]
+ },
+ "guard": true,
+ "standoff": 0.3
+}

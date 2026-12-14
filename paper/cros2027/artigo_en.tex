@@ -32,7 +32,7 @@ E-mail: 20262640020@ifba.edu.br}}
 \maketitle
 
 \begin{abstract}
-Autonomous wheelchairs usually accept destinations from a fixed list, whereas their users ask for objects and refer to the past, as in ``take me to where I left my basket yesterday''. We extend a memory-augmented large language model (LLM) agent for household robots from a memory of dialogue to a memory of observations, each holding an RGB-D image, the pose of the chair, a time stamp and the room, and connect it to the ROS~2 and Nav2 stack of an autonomous wheelchair. An LLM interprets the request, a multimodal embedding model and a re-ranker retrieve candidate frames, a vision-language model segments the target, and the target is back-projected into the map to compute a collision-free approach pose for the chair. In a Gazebo pilot with one furnished house, three simulated days, 812 memory frames and 60 instructions, goals placed at the pose of the retrieved frame never met the success criterion, even when retrieval was correct, whereas 3D grounding produced 32 correct goals and 31 successful trials (95\% CI 0.39--0.64), against 55 of 60 for an oracle given the true object position. On 200 test instructions, solved examples, an object inventory and a reasoning model did not improve on the baseline prompt once room and time were read from the request by rules, and the reasoning model was worse and about 135 times slower. Retrieval, not navigation, is the main bottleneck.
+Autonomous wheelchairs usually accept destinations from a fixed list, whereas their users ask for objects and refer to the past, as in ``take me to where I left my basket yesterday''. We extend a memory-augmented large language model (LLM) agent for household robots from a memory of dialogue to a memory of observations, each holding an RGB-D image, the pose of the chair, a time stamp and the room, and connect it to the ROS~2 and Nav2 stack of an autonomous wheelchair. An LLM interprets the request, a multimodal embedding model and a re-ranker retrieve candidate frames, a vision-language model segments the target, and the target is back-projected into the map to compute a collision-free approach pose for the chair. In a Gazebo pilot with one furnished house, three simulated days, 812 memory frames and 60 instructions, goals placed at the pose of the retrieved frame never met the success criterion, even when retrieval was correct, whereas 3D grounding produced 32 correct goals and 31 successful trials (95\% CI 0.39--0.64), against 55 of 60 for an oracle given the true object position. With the forward-only motion of the physical chair, the oracle fell to 44 of 60, and a recovery behavior tree over candidate approach poses raised it to 53. Once room and time were read from the request by rules, prompt techniques did not improve interpretation, and a reasoning model was worse and about 135 times slower. Retrieval, not navigation, is the main bottleneck.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -47,9 +47,8 @@ Large language models (LLMs) with retrieval-augmented generation (RAG)~\cite{lew
 
 This work extends the agent of~\cite{glocker2025empowered} from dialogue memory to a memory of observations and connects it to the ROS~2~\cite{macenski2022ros2} and Nav2~\cite{macenski2020marathon} stack of \chair, an autonomous wheelchair\ifanon\else{} developed by the GIPAR group at IFBA~\cite{gipar_noblenara}\fi. Our objective is to measure, in simulation, how much each layer of memory and grounding contributes to bringing the chair to the requested object. The contributions are:
 \begin{enumerate}
-\item a ROS~2 pipeline, released with the paper, that turns a natural-language request into a safe approach pose through a memory of RGB-D frames with pose, time and room, 3D grounding of the target and a footprint-aware goal (applied contribution);
+\item a ROS~2 pipeline, released with the paper, that turns a natural-language request into a safe approach pose through a memory of RGB-D frames with pose, time and room, 3D grounding of the target, footprint-aware candidate goals and a recovery behavior tree that executes them on the chair's forward-only profile (applied contribution);
 \item a layered comparison in Gazebo, with an oracle that separates navigation errors from memory errors, showing that goals must come from the grounded object rather than from the camera pose;
-\item a controlled study of the prompt techniques used by the reference agent (solved examples, explicit reasoning, prompt format) on 200 held-out instructions.
 \end{enumerate}
 
 % =====================================================================
@@ -58,7 +57,7 @@ This work extends the agent of~\cite{glocker2025empowered} from dialogue memory 
 
 \textbf{Embodied memory.} ReMEmbR~\cite{anwar2024remembr} captions video segments and indexes them with position and time for an LLM agent, Embodied-RAG~\cite{xie2024embodied} builds a hierarchical semantic forest, and STAR~\cite{chen2025searching} unifies search in memory and in space. Open-vocabulary scene graphs~\cite{gu2023conceptgraphs,werby2024hierarchical} add explicit 3D structure at the cost of dense mapping. For simple fact retrieval, plain vector retrieval matches graph-based RAG at a fraction of the cost~\cite{xiang2025when}, and multimodal embedding models place images and text in one space~\cite{li2026qwen3}. We therefore compare light layers over a vector memory. None of these works targets a wheelchair or computes an approach pose for a seated passenger; work on wheelchairs with language models has addressed social navigation instead~\cite{zhang2026saatt}.
 
-\textbf{Prompting and reasoning.} A solved example in the prompt raised the success of a weaker LLM in service-robot tasks, while chain-of-thought and ReAct were not consistently better~\cite{bode2024comparison}; listing the objects present helps situated planning~\cite{singh2023progprompt}; explicit reasoning lowered instruction following in most models tested~\cite{li2025when}; and meaning-preserving changes of format shift accuracy widely~\cite{sclar2023quantifying,lee2026format}. We treat the interpretation prompt as an experimental variable.
+\textbf{Prompting and reasoning.} The reference agent relies on in-context examples and chain-of-thought~\cite{glocker2025empowered}, but controlled studies found solved examples useful mainly for weaker models~\cite{bode2024comparison}, listing the objects present useful for situated planning~\cite{singh2023progprompt}, and explicit reasoning harmful to instruction following in most models~\cite{li2025when}.
 
 % =====================================================================
 \section{Background and Method}\label{sec:method}
@@ -73,7 +72,7 @@ This work extends the agent of~\cite{glocker2025empowered} from dialogue memory 
 
 \textbf{Architecture.} Fig.~\ref{fig:arch} shows the system. Gazebo Harmonic simulates the house and the chair; \texttt{ros\_gz\_bridge} publishes the RGB-D images, laser scan, odometry and \texttt{tf}; Nav2 localizes the chair with AMCL and drives it through the BT Navigator, the Smac Hybrid-A* planner and the MPPI controller~\cite{macenski2020marathon}. During a daily patrol, the memory writer stores a key frame whenever the chair has moved \SI{0.5}{\metre} or turned \SI{0.45}{\radian}, with the pose from localization and the room, obtained by testing the position against room polygons drawn on the map.
 
-\textbf{Interpretation.} Qwen3-4B-Instruct~\cite{yang2025qwen3} converts the request into JSON with the target object, an optional room and a time reference (\emph{now}, \emph{yesterday}, $k$ days ago or \emph{usual}). The prompt includes an inventory of objects seen in the home, extracted by the same LLM from captions of the memory frames, after~\cite{singh2023progprompt}. The output is repaired for common schema deviations and validated. Rules then read the room and the time from the request text: a room counts only when it is the location of the object (``in the kitchen''), not of the user, and explicit expressions (``yesterday'', ``$k$ days ago'', habit words) fix the time. The LLM thus decides only the target.
+\textbf{Interpretation.} Qwen3-4B-Instruct~\cite{yang2025qwen3} converts the request into JSON with the target object, an optional room and a time reference (\emph{now}, \emph{yesterday}, $k$ days ago or \emph{usual}). The prompt includes an inventory of objects seen in the home, extracted by the same LLM from captions of the memory frames, after~\cite{singh2023progprompt}. The output is repaired for common schema deviations and validated. Rules then read the room and the time from the request text: a room counts only when it is the location of the object (``in the kitchen''), not of the user, and explicit expressions (``yesterday'', ``$k$ days ago'', habit words) fix the time. The LLM thus decides only the target. These choices were made in a text-only comparison of prompt variants, summarized in Section~\ref{sec:results}; the full study is in the repository.
 
 \textbf{Retrieval and re-ranking.} Each key frame is embedded with Qwen3-VL-Embedding-2B and the target is embedded as text in the same space~\cite{li2026qwen3}. The time reference selects the days, the room filters the frames, and the 200 most similar frames are re-scored by Qwen3-VL-Reranker-2B~\cite{li2026qwen3}.
 
@@ -88,6 +87,15 @@ where $\mathbf{K}$ holds the camera intrinsics and $\mathbf{T}$ is the camera po
 J(\mathbf{g}) = \begin{cases} 3e, & e>0\\ -e, & e\le 0\end{cases} \;+\; 0.5\,(1-\cos\alpha),\label{eq:cost}
 \end{equation}
 where $\alpha$ is the angle between the approach direction and the side from which the object was observed. Stopping farther than $s$ costs three times more than stopping closer, because a table top between chair and object otherwise led to distant goals. The pose is sent to Nav2.
+
+\textbf{Recovery tree.} On the physical chair, which cannot reverse, a single goal can be unreachable from the current pose. The decider therefore returns up to five candidate approach poses: the best poses around the grounded target, at least \SI{0.4}{\metre} apart, and, for C6, the best pose of other position hypotheses at least \SI{1}{\metre} away. A behavior tree (py\_trees, Fig.~\ref{fig:bt}) tries them in order: each candidate is first checked with Nav2's \texttt{ComputePathToPose} action on the forward-only profile and then executed with \texttt{NavigateToPose}; if all fail within the \SI{180}{\second} budget, the user is notified.
+
+\begin{figure}[!t]
+\centering
+\input{figs/bt_en.tex}
+\caption{Recovery behavior tree. The Fallback node tries each candidate's Sequence in order; a Sequence fails if no forward-only path exists or if Nav2 fails.}
+\label{fig:bt}
+\end{figure}
 
 \textbf{Conditions.} Table~\ref{tab:cond} adds one layer at a time. C2 reimplements the caption-and-agent design of ReMEmbR~\cite{anwar2024remembr} with the same models; its code, under a non-commercial license, was not used. The oracle (OR) receives the true object position and bounds navigation performance.
 
@@ -125,33 +133,14 @@ OR & True object position + approach pose (upper bound) \\
 
 \textbf{Instructions and metrics.} Sixty instructions, 12 per family, were generated and frozen before running any model: class (``the spice box''), attribute (``the orange basket''), spatial (``the vase in the kitchen''), indirect (``I need a ladle to serve the soup'') and spatio-temporal (yesterday, $k$ days ago, usual place). A trial succeeds if, within \SI{180}{\second}, the chair stops with its footprint at most \SI{0.80}{\metre} from the target contour and a bearing error of at most \SI{35}{\degree}. We also report goal correctness (the goal itself meets the criterion) and recall@$k$, the number of instructions in which one of the $k$ best frames shows the target on the reference day, from geometric visibility. Each instruction is one trial from a start pose sampled at least \SI{3}{\metre} from the goal; we report counts with Wilson 95\% intervals, means $\pm$ standard deviations, and exact McNemar tests on paired outcomes with Holm correction.
 
-\textbf{Interpretation study.} To isolate the language step, 360 further instructions were generated (100 development, 200 test with disjoint templates, and the 60 above), including requests that mention where the user is and object names containing a room word. Variants: the pilot prompt (P0, baseline); P0 with six solved examples using objects absent from the world (P1); P0 with the inventory (P2); a two-pass variant that analyzes freely and then only formats (P3); the reasoning model Qwen3-4B-Thinking with a budget of 2048 tokens (P4); and four reformattings of P0 with the same content (P5). The primary metric, fixed beforehand, is complete interpretation (target, room and time correct) after the rules; the best variant on development was compared with P0 on test.
 
 % =====================================================================
 \section{Results and Discussion}\label{sec:results}
 All results were obtained in simulation.
 
-\textbf{Interpretation.} Table~\ref{tab:interp} shows that, with the rules in place, no prompt variant improved on P0. Without the rules, solved examples raised complete interpretation from 50 to 116 of 200 (66 better, none worse; $p<0.001$), almost entirely through the room and time fields, while the rules alone reached 154. The reasoning model was worse (110; 44 worse, none better), did not finish within 2048 tokens in 63 instructions and took \SI{33.9}{\second} per request against \SI{0.25}{\second} for P0. Reformatting changed the validity of the JSON far more than its content: the primary metric ranged from 29 to 153 of 200, while the target alone ranged from 147 to 154. P2 was best on development and was kept.
+\textbf{Interpretation.} On 200 held-out instructions, complete interpretation (target, room and time) after the rules was 154 for the baseline prompt and 159 with the inventory (7 better, 2 worse; not significant); solved examples and a two-pass prompt changed it by at most 3. The reasoning model Qwen3-4B-Thinking was worse (110 of 200) and took \SI{33.9}{\second} per request against \SI{0.25}{\second}, too slow for the chair. The inventory prompt was kept.
 
-\begin{table}[!t]
-\centering
-\caption{Complete Interpretation on 200 Test Instructions (With Rules)}\label{tab:interp}
-\footnotesize
-\begin{tabular}{@{}lrrr@{}}
-\toprule
-Variant & Correct & Better/worse vs.\ P0 & $p$ (Holm) \\
-\midrule
-P0 baseline prompt & 154 & -- & -- \\
-P1 + 6 examples & 157 & 3/0 & 0.99 \\
-P2 + inventory & 159 & 7/2 & 0.90 \\
-P3 two-pass & 155 & 5/4 & 1.00 \\
-P4 reasoning model & 110 & 0/44 & $<0.001$ \\
-P5 reformattings & 29--153 & -- & -- \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\textbf{Pilot.} Table~\ref{tab:pilot} gives the results with P2 and the rules. Retrieval improved with each layer: one of the ten best frames showed the target in 13 instructions with CLIP (C1), 19 with Qwen3-VL-Embedding (C3), 28 with the day and room filters (C4; 9 better, none worse than C3, Holm-adjusted $p=0.012$) and 35 with re-ranking (C5). Yet goals at the frame pose almost never met the criterion (C1--C4: 0; C5: 2 of 60): the camera is metres away from the object. Grounding turned most correct retrievals into correct goals: C6 produced 32 correct goals, close to the 35 retrievals of C5 (31 better, 1 worse than C5; $p<0.001$), and 31 successes (0.39--0.64). The oracle succeeded in 55 of 60 trials (0.82--0.96); its five failures were four controller failures at two floor locations and one stop at the limit of the criterion. Once a goal was correct, navigation rarely failed: 30 of 32 correct C6 goals succeeded, and successful C6 trials took \SI{29.1 \pm 25.2}{\second} over \SI{7.7 \pm 3.2}{\metre} and stopped \SI{0.43 \pm 0.24}{\metre} from the object (OR: \SI{30.9 \pm 24.7}{\second}, \SI{7.5 \pm 3.0}{\metre}, \SI{0.32 \pm 0.22}{\metre}).
+\textbf{Pilot.} Table~\ref{tab:pilot} gives the results with the inventory prompt and the rules. Retrieval improved with each layer: one of the ten best frames showed the target in 13 instructions with CLIP (C1), 19 with Qwen3-VL-Embedding (C3), 28 with the day and room filters (C4; 9 better, none worse than C3, Holm-adjusted $p=0.012$) and 35 with re-ranking (C5). Yet goals at the frame pose almost never met the criterion (C1--C4: 0; C5: 2 of 60): the camera is metres away from the object. Grounding turned most correct retrievals into correct goals: C6 produced 32 correct goals, close to the 35 retrievals of C5 (31 better, 1 worse than C5; $p<0.001$), and 31 successes (0.39--0.64). The oracle succeeded in 55 of 60 trials (0.82--0.96); its five failures were four controller failures at two floor locations and one stop exactly at the limit of the criterion, so they fall on 3 of the 17 target locations and the trials are not independent. Once a goal was correct, navigation rarely failed: 30 of 32 correct C6 goals succeeded, and successful C6 trials took \SI{29.1 \pm 25.2}{\second} over \SI{7.7 \pm 3.2}{\metre} and stopped \SI{0.43 \pm 0.24}{\metre} from the object (OR: \SI{30.9 \pm 24.7}{\second}, \SI{7.5 \pm 3.0}{\metre}, \SI{0.32 \pm 0.22}{\metre}).
 
 \begin{table}[!t]
 \centering
@@ -173,13 +162,30 @@ OR & -- & -- & 60 & 55 (0.82--0.96) \\
 \parbox{\columnwidth}{\scriptsize R@$k$: instructions with the target in one of the $k$ best frames. C6 shares the retrieval of C5. n.r.: not run, as frame-pose goals fail the criterion by construction.}
 \end{table}
 
-\textbf{Discussion.} For a wheelchair, the goal must come from where the object is, not from where the camera was: every frame-pose condition failed even when retrieval was right, and grounding closed most of that gap. The remaining bottleneck is retrieval: of the 28 incorrect C6 goals, 21 had no frame showing the target among the ten candidates, five failed at grounding and two at the vote over days for habit queries. By family, C6 succeeded in 10 of 12 attribute requests but in 3 of 12 indirect ones, where the LLM often names an object that is not in the home; the inventory (P2) helped there (3 against 1 of 12 for P0), but the overall gain was not significant (2 better, 0 worse; $p=0.5$). With respect to~\cite{glocker2025empowered}, the interpretation study qualifies the role of prompt engineering: examples fixed most room and time errors, in line with~\cite{bode2024comparison}, but a few rules did better at no cost, and explicit reasoning was slower and less accurate for this short structured task, consistent with~\cite{li2025when}.
+\textbf{Forward-only profile.} We then ran OR and C6 with the navigation parameters of the physical chair (DUBIN planner, no reversing), once per instruction, with a single goal and with the recovery tree (Table~\ref{tab:real}). Without reversing, the oracle fell from 55 to 44 of 60 (13 trials worse, 2 better than with reversing). The recovery tree raised it to 53 (11 better, 2 worse; exact McNemar $p=0.02$). Of the 11 gains, 6 involved the path check or a later candidate and 5 were the same first goal succeeding on a second run, which shows how much a single run varies. C6 was unchanged (30 and 29 of 60), because its failures come from wrong goals, not from navigation. The tree took longer on its successes (\SI{35 \pm 39}{\second} against \SI{25 \pm 22}{\second} for the oracle) and notified the user in 10 oracle trials.
 
-\textbf{Limitations.} All results come from simulation in one house, with synthetic English instructions and a patrol along a predefined route; the rules and the inventory were chosen after inspecting pilot data, so the pilot is exploratory; models ran in half precision; the chair reversed in simulation only; and each condition had a single trial per instruction. Differences between simulation and the real chair (lighting, sensor noise, people) remain untested.
+\begin{table}[!t]
+\centering
+\caption{Forward-Only Profile of the Physical Chair (60 Instructions, One Run)}\label{tab:real}
+\footnotesize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Cond. & With reversing & Single goal & Recovery tree \\
+\midrule
+OR & 55 & 44 (0.61--0.83) & 53 (0.78--0.94) \\
+C6 & 31 & 30 (0.38--0.62) & 29 (0.36--0.61) \\
+\bottomrule
+\end{tabular}\\[1mm]
+\parbox{\columnwidth}{\scriptsize Successes with Wilson 95\% CI. ``With reversing'': Table~\ref{tab:pilot}, simulation only.}
+\end{table}
+
+\textbf{Discussion.} For a wheelchair, the goal must come from where the object is, not from where the camera was: every frame-pose condition failed even when retrieval was right, and grounding closed most of that gap. The remaining bottleneck is retrieval: of the 28 incorrect C6 goals, 21 had no frame showing the target among the ten candidates, five failed at grounding and two at the vote over days for habit queries. By family, C6 succeeded in 10 of 12 attribute requests but in 3 of 12 indirect ones, where the LLM often names an object that is not in the home; the inventory helped there (3 against 1 of 12 without it), but the overall gain was not significant (2 better, 0 worse; $p=0.5$). Unlike~\cite{glocker2025empowered}, a few rules on the request served this short structured task better than prompt techniques, and explicit reasoning was slower and less accurate, consistent with~\cite{li2025when}.
+
+\textbf{Limitations.} All results come from simulation in one house, with synthetic English instructions and a patrol along a predefined route; the rules and the inventory were chosen after inspecting pilot data, so the pilot is exploratory; models ran in half precision; each condition had a single trial per instruction; and the forward-only runs were made once, so differences of a few trials are within run-to-run variation. Differences between simulation and the real chair (lighting, sensor noise, people) remain untested.
 
 % =====================================================================
 \section{Conclusion}\label{sec:conclusion}
-We extended a memory-augmented LLM agent from dialogue to observations and connected it to the Nav2 stack of an autonomous wheelchair. In simulation, 3D grounding of the target and a footprint-aware approach pose were necessary for any success, and with them the chair reached the requested object in about half of the instructions, against 92\% for an oracle; the gap is in retrieval. Prompt techniques added little once room and time were read by rules. Future work: a larger study with new worlds, seven days and 200 instructions; retrieval that searches the whole memory for indirect requests; an online ROS~2 node with an action interface; and tests on recorded data of the real chair, followed by trials with risk analysis, emergency stop and an isolated area.
+We extended a memory-augmented LLM agent from dialogue to observations and connected it to the Nav2 stack of an autonomous wheelchair. In simulation, 3D grounding of the target and a footprint-aware approach pose were necessary for any success, and with them the chair reached the requested object in 31 of 60 instructions, against 55 of 60 for an oracle; the gap is in retrieval. On the forward-only profile of the physical chair, a recovery tree over candidate goals recovered most of what the oracle lost without reversing. Prompt techniques added little once room and time were read by rules. Future work: a larger study with new worlds, seven days and 200 instructions; retrieval that searches the whole memory for indirect requests; repeated forward-only runs; an online ROS~2 node with an action interface; and tests on recorded data of the real chair, followed by trials with risk analysis, emergency stop and an isolated area.
 
 \section*{Code Availability}
 Code, worlds, frozen instructions, raw outputs and analysis scripts: \repo.

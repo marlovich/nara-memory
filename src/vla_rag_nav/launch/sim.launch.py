@@ -18,7 +18,10 @@ def setup(ctx):
     world = open(wpath).read()
     world = world.replace('<render_engine>ogre2</render_engine>', f'<render_engine>{engine}</render_engine>')
     r = tempfile.NamedTemporaryFile('w', suffix='.sdf', delete=False)
-    r.write(open(f"{sh}/models/{ROBOT['sdf']}").read().replace('MESHDIR', f'{sh}/models/nara_meshes')); r.close()
+    rsdf = open(f"{sh}/models/{ROBOT['sdf']}").read().replace('MESHDIR', f'{sh}/models/nara_meshes')
+    if LaunchConfiguration('camera').perform(ctx) == 'false':   # ensaios só de navegação: sem câmera RGB-D (menos renderização na CPU)
+        import re; rsdf = re.sub(r'<sensor name="rgbd".*?</sensor>', '', rsdf, flags=re.S)
+    r.write(rsdf); r.close()
     robot = f"<include><uri>file://{r.name}</uri><name>{ROBOT['model']}</name><pose>-1 0 0.02 0 0 0</pose></include>"
     f = tempfile.NamedTemporaryFile('w', suffix='.sdf', delete=False)
     f.write(world.replace('</world>', robot + '</world>')); f.close()
@@ -61,5 +64,5 @@ def setup(ctx):
 def generate_launch_description():
     return LaunchDescription([
         DeclareLaunchArgument('engine', default_value='ogre2', description='ogre2 (GPU) ou ogre (CPU, Ogre 1.x)'),
-        DeclareLaunchArgument('gui', default_value='false'), DeclareLaunchArgument('profile', default_value='v2', description='v2, real ou real_re (real com ré, só simulação)'), DeclareLaunchArgument('world', default_value=''), DeclareLaunchArgument('maps', default_value=''), DeclareLaunchArgument('rviz', default_value='false'),
+        DeclareLaunchArgument('gui', default_value='false'), DeclareLaunchArgument('profile', default_value='v2', description='v2, real ou real_re (real com ré, só simulação)'), DeclareLaunchArgument('world', default_value=''), DeclareLaunchArgument('maps', default_value=''), DeclareLaunchArgument('rviz', default_value='false'), DeclareLaunchArgument('camera', default_value='true', description='false remove a câmera RGB-D (ensaios só de navegação)'),
         OpaqueFunction(function=setup)])

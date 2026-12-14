@@ -23,25 +23,34 @@ gt = {i['id']: i for i in map(json.loads, open(f'{W}/instructions_day{T["instruc
 class Free(G.FreePoses):
     """approach do v2 com custo assimétrico: passar do standoff (ficar longe) custa 3x mais que ficar perto.
     Com o tampo de um móvel entre a cadeira e o alvo, o custo simétrico empatava perto/longe e escolhia longe."""
-    def approach(self, target_xy, seen_from, standoff=0.5, max_gap=1.4):
+    def approach(self, target_xy, seen_from, standoff=0.5, max_gap=1.4, k=None, sep=0.4):
         xy = self.cells_xy(); v = np.asarray(target_xy) - xy; d = np.linalg.norm(v, axis=1); sel = (d - self.front <= max_gap) & (d - self.front >= 0.1)
         xy, v, d = xy[sel], v[sel], d[sel]
         if not len(xy):
-            return None
+            return None if k is None else []
         yaw = np.arctan2(v[:, 1], v[:, 0]); r, c = self.cell(xy); free = self.F[self.bin(yaw), r, c]
         if not free.any():
-            return None
+            return None if k is None else []
         xy, v, d, yaw = xy[free], v[free], d[free], yaw[free]
         a = np.asarray(seen_from) - target_xy; a = a / (np.linalg.norm(a) + 1e-9); cosang = (-v @ a) / d
         e = d - self.front - standoff
-        i = np.argmin(np.where(e > 0, 3 * e, -e) + 0.5 * (1 - cosang))
-        return float(xy[i, 0]), float(xy[i, 1]), float(yaw[i])
+        J = np.where(e > 0, 3 * e, -e) + 0.5 * (1 - cosang)
+        if k is None:
+            i = np.argmin(J); return float(xy[i, 0]), float(xy[i, 1]), float(yaw[i])
+        out = []                                      # k melhores poses, a pelo menos `sep` m entre si (candidatas para a BT)
+        for i in np.argsort(J):
+            if all(np.hypot(xy[i, 0] - o[0], xy[i, 1] - o[1]) >= sep for o in out):
+                out.append((float(xy[i, 0]), float(xy[i, 1]), float(yaw[i])))
+            if len(out) == k:
+                break
+        return out
 
 
 FREE = Free(f'{W}/maps/map_nav.yaml', G.ROBOT['footprint'])
 frames = json.load(open(f'{MEM}/frames.json')); K = frames[0]['K']
 QUADS = {d: target_quads(f'{W}/day{d}.sdf', H) for d in sorted({g['goal_day'] for g in gt.values()} | {g['query_day'] for g in gt.values()})}
 MOLMO_MIN, CRIT = 0.5, dict(max_dist_m=0.8, max_bearing_deg=35)   # mesmos valores do protocolo do v2
+NC = int(os.environ.get('NCANDS', 5))   # poses candidatas por instrução para a BT de recuperação
 STANDOFF = float(os.environ.get('STANDOFF', 0.3))   # 0,3 m na simulação com o perfil real (tolerância de chegada 0,45 m); o v2 usava 0,5 m
 MISSING = set()
 
@@ -125,13 +134,15 @@ for i in T['instrucoes']:
     room = d['room'] if d else None; usual = bool(d) and d['time']['kind'] == 'usual'
     st = start_for(iid, g['goal_xy'])
 
-    def add(cond, goal, info=None):
+    def add(cond, goal, info=None, cands=None):
         dd, aa, ok = judge(goal, tgt, gday)
+        cands = cands if cands is not None else ([goal] if goal else [])
         rows.append(dict(id=iid, family=g['family'], sub=g['sub'], target=tgt, query_day=qday, goal_day=gday, cond=cond,
-                         start=st, metas=[goal] if goal else [], meta_ok=ok, dist=dd, ang=aa, llm_target=o, parse_err=err, info=info))
+                         start=st, metas=[goal] if goal else [], meta_ok=ok, dist=dd, ang=aa, llm_target=o, parse_err=err, info=info,
+                         cands=cands, cands_ok=[judge(c, tgt, gday)[2] for c in cands]))
 
     # OR: posição real do alvo no dia de referência -> pose de aproximação (isola a navegação)
-    q = QUADS[gday][tgt]; add('OR', FREE.approach(q.mean(0), st[:2], STANDOFF))
+    q = QUADS[gday][tgt]; add('OR', FREE.approach(q.mean(0), st[:2], STANDOFF), cands=FREE.approach(q.mean(0), st[:2], STANDOFF, k=NC))
     # C1 e C3: quadro mais similar em toda a memória, pose do quadro
     for cond, key in (('C1', 'clip'), ('C3', 'vlemb')):
         r = ranked(o, None, None, key) if o else []
@@ -168,15 +179,24 @@ for i in T['instrucoes']:
                     hits[dd] = [max(L, key=lambda x: x[0])[1]]
             p, _ = vote_location(hits)
             goal = FREE.approach(np.asarray(p), np.asarray(p) + 1e-3, STANDOFF) if p is not None else None
-            add('C6', goal, dict(days=days, voted=list(map(float, p)) if p is not None else None))
+            cc = FREE.approach(np.asarray(p), np.asarray(p) + 1e-3, STANDOFF, k=NC) if p is not None else []
+            add('C6', goal, dict(days=days, voted=list(map(float, p)) if p is not None else None), cands=cc)
         else:
             cand = ranked(o, days, room, 'rr')[:T['top_rerank']]
             L = [x for x in (locate(fi, o) for fi in cand) if x]
+            cc = []
             if L:
                 c, xy, seen = max(L, key=lambda x: x[0]); goal = FREE.approach(xy, seen[:2], STANDOFF)
+                # candidatas: as melhores poses da hipótese principal e a melhor de outras hipóteses (>= 1 m dela)
+                cc = FREE.approach(xy, seen[:2], STANDOFF, k=max(1, NC - 2))
+                hyp = [xy]
+                for c2, xy2, seen2 in sorted(L, key=lambda x: -x[0]):
+                    if len(cc) >= NC: break
+                    if all(np.linalg.norm(xy2 - h) >= 1.0 for h in hyp):
+                        hyp.append(xy2); cc += FREE.approach(xy2, seen2[:2], STANDOFF, k=1)
             else:
                 goal = pose_goal(cand[0]) if cand else None
-            add('C6', goal, dict(n_located=len(L)))
+            add('C6', goal, dict(n_located=len(L)), cands=cc if L else None)
 json.dump(rows, open(OUT, 'w'), default=float)
 import collections
 c = collections.Counter((r['cond'], r['meta_ok']) for r in rows)

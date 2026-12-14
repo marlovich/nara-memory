@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<!-- Cadeira de rodas NARA (GIPAR/noblenara, commit bc4a602, GPL-3.0). Origem do modelo: eixo das rodas motrizes (robot_footprint).
+Mantidos do original: malhas, massas do corpo e das rodas, cinematica, posicao do LiDAR e da camera, FOV e resolucao da ZED 2i.
+Adaptacoes: colisao por caixas em vez de malhas; rodizios dianteiros como esferas sem atrito; atrito padrao nas rodas motrizes;
+LiDAR sem a montagem invertida (mesmo plano e cobertura), 10 Hz em vez de 20 Hz; camera a 2 Hz em vez de 15 Hz (renderizacao em CPU);
+sem a camera de usuario; odometria de referencia para avaliacao. -->
+<sdf version="1.9"><model name="nara">
+  <link name="base_link">
+    <inertial><pose>0.12925 0.0016 0.3467 0 0 0</pose><mass>556.94</mass><inertia><ixx>37.878676</ixx><ixy>0.043194</ixy><ixz>0.816109</ixz><iyy>51.604731</iyy><iyz>0.127941</iyz><izz>29.510251</izz></inertia></inertial>
+    <visual name="base_link"><pose>0.25395 0 0 0 0 0</pose><geometry><mesh><uri>file://MESHDIR/base_link.stl</uri><scale>0.001 0.001 0.001</scale></mesh></geometry><material><ambient>0.55 0.56 0.6 1</ambient><diffuse>0.55 0.56 0.6 1</diffuse></material></visual>
+    <visual name="LeftFwheel_1"><pose>0.25395 0 0 0 0 0</pose><geometry><mesh><uri>file://MESHDIR/LeftFwheel_1.stl</uri><scale>0.001 0.001 0.001</scale></mesh></geometry><material><ambient>0.15 0.15 0.15 1</ambient><diffuse>0.15 0.15 0.15 1</diffuse></material></visual><visual name="RightFwheel_1"><pose>0.25395 0 0 0 0 0</pose><geometry><mesh><uri>file://MESHDIR/RightFwheel_1.stl</uri><scale>0.001 0.001 0.001</scale></mesh></geometry><material><ambient>0.15 0.15 0.15 1</ambient><diffuse>0.15 0.15 0.15 1</diffuse></material></visual><visual name="LeftCaster_1"><pose>0.25395 0 0 0 0 0</pose><geometry><mesh><uri>file://MESHDIR/LeftCaster_1.stl</uri><scale>0.001 0.001 0.001</scale></mesh></geometry><material><ambient>0.55 0.56 0.6 1</ambient><diffuse>0.55 0.56 0.6 1</diffuse></material></visual><visual name="RightCaster_1"><pose>0.25395 0 0 0 0 0</pose><geometry><mesh><uri>file://MESHDIR/RightCaster_1.stl</uri><scale>0.001 0.001 0.001</scale></mesh></geometry><material><ambient>0.55 0.56 0.6 1</ambient><diffuse>0.55 0.56 0.6 1</diffuse></material></visual>
+    <collision name="pes"><pose>0.575 0 0.188 0 0 0</pose><geometry><box><size>0.650 0.46 0.225</size></box></geometry></collision>
+    <collision name="corpo"><pose>0.310 0 0.430 0 0 0</pose><geometry><box><size>0.980 0.4 0.140</size></box></geometry></collision>
+    <collision name="bracos"><pose>0.210 0 0.750 0 0 0</pose><geometry><box><size>0.780 0.66 0.500</size></box></geometry></collision>
+    <collision name="encosto"><pose>-0.020 0 1.160 0 0 0</pose><geometry><box><size>0.340 0.42 0.320</size></box></geometry></collision>
+    <collision name="rodizio_e"><pose>0.508 0.1854 0.114 0 0 0</pose><geometry><sphere><radius>0.114</radius></sphere></geometry><surface><friction><ode><mu>0</mu><mu2>0</mu2></ode></friction></surface></collision>
+    <collision name="rodizio_d"><pose>0.508 -0.1800 0.114 0 0 0</pose><geometry><sphere><radius>0.114</radius></sphere></geometry><surface><friction><ode><mu>0</mu><mu2>0</mu2></ode></friction></surface></collision>
+    <sensor name="lidar" type="gpu_lidar"><pose>0.84395 0 0.065 0 0 0</pose><topic>scan</topic><update_rate>10</update_rate><gz_frame_id>hokuyo_link</gz_frame_id>
+      <lidar><scan><horizontal><samples>720</samples><min_angle>-3.14</min_angle><max_angle>3.14</max_angle></horizontal></scan>
+        <range><min>0.10</min><max>30.0</max></range><noise><type>gaussian</type><mean>0</mean><stddev>0.01</stddev></noise></lidar></sensor>
+    <sensor name="rgbd" type="rgbd_camera"><pose>-0.15605 0 1.34 0 0 0</pose><topic>rgbd</topic><update_rate>2</update_rate><gz_frame_id>camera_optical_frame</gz_frame_id>
+      <camera><horizontal_fov>1.91986</horizontal_fov><image><width>640</width><height>480</height><format>R8G8B8</format></image><clip><near>0.2</near><far>20.0</far></clip></camera></sensor>
+  </link>
+  <link name="wheel_l"><pose>0 0.25952 0.1778 0 0 0</pose>
+      <inertial><mass>38.725</mass><inertia><ixx>0.371681</ixx><iyy>0.708374</iyy><izz>0.371681</izz></inertia></inertial>
+      <collision name="c"><pose>0 0 0 1.5708 0 0</pose><geometry><cylinder><radius>0.1776</radius><length>0.05</length></cylinder></geometry></collision>
+      <visual name="LeftBwheel_1"><pose>0.25395 -0.25952 -0.1778 0 0 0</pose><geometry><mesh><uri>file://MESHDIR/LeftBwheel_1.stl</uri><scale>0.001 0.001 0.001</scale></mesh></geometry><material><ambient>0.15 0.15 0.15 1</ambient><diffuse>0.15 0.15 0.15 1</diffuse></material></visual></link>
+  <link name="wheel_r"><pose>0 -0.25952 0.1778 0 0 0</pose>
+      <inertial><mass>38.725</mass><inertia><ixx>0.371681</ixx><iyy>0.708374</iyy><izz>0.371681</izz></inertia></inertial>
+      <collision name="c"><pose>0 0 0 1.5708 0 0</pose><geometry><cylinder><radius>0.1776</radius><length>0.05</length></cylinder></geometry></collision>
+      <visual name="RightBwheel_1"><pose>0.25395 0.25952 -0.1778 0 0 0</pose><geometry><mesh><uri>file://MESHDIR/RightBwheel_1.stl</uri><scale>0.001 0.001 0.001</scale></mesh></geometry><material><ambient>0.15 0.15 0.15 1</ambient><diffuse>0.15 0.15 0.15 1</diffuse></material></visual></link>
+  <joint name="left_wheel_joint" type="revolute"><parent>base_link</parent><child>wheel_l</child><axis><xyz>0 1 0</xyz></axis></joint>
+  <joint name="right_wheel_joint" type="revolute"><parent>base_link</parent><child>wheel_r</child><axis><xyz>0 1 0</xyz></axis></joint>
+  <plugin filename="gz-sim-diff-drive-system" name="gz::sim::systems::DiffDrive">
+    <left_joint>left_wheel_joint</left_joint><right_joint>right_wheel_joint</right_joint>
+    <wheel_separation>0.519</wheel_separation><wheel_radius>0.1776</wheel_radius>
+    <topic>cmd_vel</topic><odom_topic>odom</odom_topic><tf_topic>tf</tf_topic><frame_id>odom</frame_id><child_frame_id>robot_footprint</child_frame_id>
+    <odom_publish_frequency>20</odom_publish_frequency></plugin>
+  <plugin filename="gz-sim-odometry-publisher-system" name="gz::sim::systems::OdometryPublisher">
+    <odom_topic>ground_truth</odom_topic><odom_frame>world</odom_frame><robot_base_frame>gt_base</robot_base_frame><odom_publish_frequency>10</odom_publish_frequency><tf_topic>gt_tf</tf_topic></plugin>
+</model></sdf>

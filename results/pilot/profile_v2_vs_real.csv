@@ -1,0 +1,21 @@
+ensaio,alvo,perfil,status,sucesso,dist_m,tempo_s
+1|refrigerator|explicit,refrigerator,v2,SUCCEEDED,True,0.372,14.7
+1|refrigerator|explicit,refrigerator,real,SUCCEEDED,True,0.414,14.6
+1|bed|explicit,bed,v2,SUCCEEDED,True,0.169,16.2
+1|bed|explicit,bed,real,SUCCEEDED,True,0.277,117.5
+1|television|explicit,television,v2,SUCCEEDED,True,0.332,15.4
+1|television|explicit,television,real,SUCCEEDED,True,0.455,50.6
+1|dining table|explicit,dining table,v2,SUCCEEDED,True,0.486,10.6
+1|dining table|explicit,dining table,real,SUCCEEDED,True,0.641,12.8
+1|trash can|explicit,trash can,v2,SUCCEEDED,True,0.618,11.2
+1|trash can|explicit,trash can,real,SUCCEEDED,True,0.698,15.2
+1|exercise ball|explicit,exercise ball,v2,SUCCEEDED,True,0.333,19.9
+1|exercise ball|explicit,exercise ball,real,FAILED,False,0.965,55.9
+1|barbell|explicit,barbell,v2,SUCCEEDED,True,0.492,7.5
+1|barbell|explicit,barbell,real,SUCCEEDED,True,0.644,6.8
+1|wardrobe|explicit,wardrobe,v2,SUCCEEDED,True,0.349,26.1
+1|wardrobe|explicit,wardrobe,real,SUCCEEDED,True,0.526,32.0
+1|desk|explicit,desk,v2,SUCCEEDED,True,0.714,179.0
+1|desk|explicit,desk,real,FAILED,False,1.782,88.0
+1|stove|explicit,stove,v2,SUCCEEDED,True,0.576,25.9
+1|stove|explicit,stove,real,SUCCEEDED,True,0.778,42.0

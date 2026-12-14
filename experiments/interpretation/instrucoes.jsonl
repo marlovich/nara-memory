@@ -1,0 +1,360 @@
+{"id": "dev_000", "split": "dev", "family": "class", "sub": "", "text": "Please take me to the exercise ball", "gt": {"target": "exercise ball", "room": null, "time": {"kind": "now"}}}
+{"id": "dev_001", "split": "dev", "family": "attribute", "sub": "", "text": "I'm in the family room, take me to the orange basket", "gt": {"target": "orange basket", "room": null, "time": {"kind": "now"}}}
+{"id": "dev_002", "split": "dev", "family": "spatial", "sub": "", "text": "Go to the barbell in the bedroom", "gt": {"target": "barbell", "room": "bedroom", "time": {"kind": "now"}}}
+{"id": "dev_003", "split": "dev", "family": "indirect", "sub": "", "text": "My physiotherapist told me to do ball exercises", "gt": {"target": "exercise ball", "room": null, "time": {"kind": "now"}}}
+{"id": "dev_004", "split": "dev", "family": "spatiotemporal", "sub": "return", "text": "Go to the yellow bottle, I think it is back where it belongs", "gt": {"target": "yellow bottle", "room": null, "time": {"kind": "now"}}}
+{"id": "dev_005", "split": "dev", "family": "class", "sub": "", "text": "I'm in the kitchen, take me to the red box", "gt": {"target": "red box", "room": null, "time": {"kind": "now"}}}
+{"id": "dev_006", "split": "dev", "family": "attribute", "sub": "", "text": "Can you bring me over to the green bottle?", "gt": {"target": "green bottle", "room": null, "time": {"kind": "now"}}}
+{"id": "dev_007", "split": "dev", "family": "spatial", "sub": "", "text": "Take me to the exercise ball that is in the living room", "gt": {"target": "exercise ball", "room": "living room", "time": {"kind": "now"}}}
+{"id": "dev_008", "split": "dev", "family": "indirect", "sub": "", "text": "Someone has to sit down to help me with my shoes", "gt": {"target": "office chair", "room": null, "time": {"kind": "now"}}}
+{"id": "dev_009", "split": "dev", "family": "spatiotemporal", "sub": "before_yesterday", "text": "Where was the tablet the day before yesterday?", "gt": {"target": "tablet", "room": null, "time": {"kind": "days_ago", "k": 2}}}
+{"id": "dev_010", "split": "dev", "family": "class", "sub": "", "text": "I'm in the gym, take me to the chair", "gt": {"target": "office chair", "room": null, "time": {"kind": "now"}}}
+{"id": "dev_011", "split": "dev", "family": "attribute", "sub": "", "text": "Please take me to the blue box", "gt": {"target": "blue box", "room": null, "time": {"kind": "now"}}}
+{"id": "dev_012", "split": "dev", "family": "spatial", "sub": "", "text": "Go to the dish rack in the living room", "gt": {"target": "dish rack", "room": "living room", "time": {"kind": "now"}}}
+{"id": "dev_013", "split": "dev", "family": "indirect", "sub": "", "text": "My phone cable is in the blue container", "gt": {"target": "blue box", "room": null, "time": {"kind": "now"}}}
+{"id": "dev_014", "split": "dev", "family": "spatiotemporal", "sub": "habit", "text": "Take me to where the blue box is normally kept", "gt": {"target": "blue box", "room": null, "time": {"kind": "usual"}}}
+{"id": "dev_015", "split": "dev", "family": "class", "sub": "", "text": "I'd like to go to the yellow bottle", "gt": {"target": "yellow bottle", "room": null, "time": {"kind": "now"}}}
+{"id": "dev_016", "split": "dev", "family": "attribute", "sub": "", "text": "I'm in the family room, take me to the white basket", "gt": {"target": "white basket", "room": null, "time": {"kind": "now"}}}
+{"id": "dev_017", "split": "dev", "family": "spatial", "sub": "", "text": "Take me to the blue box that is in the family room", "gt": {"target": "blue box", "room": "family room", "time": {"kind": "now"}}}
+{"id": "dev_018", "split": "dev", "family": "indirect", "sub": "", "text": "My mouth is dry, take me to the yellow flask", "gt": {"target": "yellow bottle", "room": null, "time": {"kind": "now"}}}
+{"id": "dev_019", "split": "dev", "family": "spatiotemporal", "sub": "yesterday", "text": "Where was the vase yesterday? Take me there", "gt": {"target": "vase", "room": null, "time": {"kind": "yesterday"}}}
+{"id": "dev_020", "split": "dev", "family": "class", "sub": "", "text": "Please take me to the orange basket", "gt": {"target": "orange basket", "room": null, "time": {"kind": "now"}}}
+{"id": "dev_021", "split": "dev", "family": "attribute", "sub": "", "text": "I'd like to go to the yellow bottle", "gt": {"target": "yellow bottle", "room": null, "time": {"kind": "now"}}}
+{"id": "dev_022", "split": "dev", "family": "spatial", "sub": "", "text": "Go to the chair in the family room", "gt": {"target": "office chair", "room": "family room", "time": {"kind": "now"}}}
+{"id": "dev_023", "split": "dev", "family": "indirect", "sub": "", "text": "The roses look thirsty", "gt": {"target": "vase", "room": null, "time": {"kind": "now"}}}
+{"id": "dev_024", "split": "dev", "family": "spatiotemporal", "sub": "days_ago", "text": "Take me to where the dish rack was 5 days ago", "gt": {"target": "dish rack", "room": null, "time": {"kind": "days_ago", "k": 5}}}
+{"id": "dev_025", "split": "dev", "family": "class", "sub": "", "text": "I'd like to go to the tablet", "gt": {"target": "tablet", "room": null, "time": {"kind": "now"}}}
+{"id": "dev_026", "split": "dev", "family": "attribute", "sub": "", "text": "Can you bring me over to the red box?", "gt": {"target": "red box", "room": null, "time": {"kind": "now"}}}
+{"id": "dev_027", "split": "dev", "family": "spatial", "sub": "", "text": "Go to the yellow bottle in the family room", "gt": {"target": "yellow bottle", "room": "family room", "time": {"kind": "now"}}}
+{"id": "dev_028", "split": "dev", "family": "indirect", "sub": "", "text": "I need to check the news on my touchscreen device", "gt": {"target": "tablet", "room": null, "time": {"kind": "now"}}}
+{"id": "dev_029", "split": "dev", "family": "spatiotemporal", "sub": "days_ago", "text": "Take me to where the white basket was 5 days ago", "gt": {"target": "white basket", "room": null, "time": {"kind": "days_ago", "k": 5}}}
+{"id": "dev_030", "split": "dev", "family": "class", "sub": "", "text": "Please take me to the dish rack", "gt": {"target": "dish rack", "room": null, "time": {"kind": "now"}}}
+{"id": "dev_031", "split": "dev", "family": "attribute", "sub": "", "text": "I'm in the living room, take me to the blue box", "gt": {"target": "blue box", "room": null, "time": {"kind": "now"}}}
+{"id": "dev_032", "split": "dev", "family": "spatial", "sub": "", "text": "Go to the white basket in the living room", "gt": {"target": "white basket", "room": "living room", "time": {"kind": "now"}}}
+{"id": "dev_033", "split": "dev", "family": "indirect", "sub": "", "text": "I want to do my arm strengthening routine with weights", "gt": {"target": "barbell", "room": null, "time": {"kind": "now"}}}
+{"id": "dev_034", "split": "dev", "family": "spatiotemporal", "sub": "return", "text": "Go to the orange basket, I think it is back where it belongs", "gt": {"target": "orange basket", "room": null, "time": {"kind": "now"}}}
+{"id": "dev_035", "split": "dev", "family": "class", "sub": "", "text": "I'm in the living room, take me to the spice box", "gt": {"target": "seasoning box", "room": null, "time": {"kind": "now"}}}
+{"id": "dev_036", "split": "dev", "family": "attribute", "sub": "", "text": "Please take me to the green bottle", "gt": {"target": "green bottle", "room": null, "time": {"kind": "now"}}}
+{"id": "dev_037", "split": "dev", "family": "spatial", "sub": "", "text": "Take me to the red box that is in the kitchen", "gt": {"target": "red box", "room": "kitchen", "time": {"kind": "now"}}}
+{"id": "dev_038", "split": "dev", "family": "indirect", "sub": "", "text": "My hands are dirty, I need the green gel bottle", "gt": {"target": "green bottle", "room": null, "time": {"kind": "now"}}}
+{"id": "dev_039", "split": "dev", "family": "spatiotemporal", "sub": "habit", "text": "Where does the spice box usually stay? Go there", "gt": {"target": "seasoning box", "room": null, "time": {"kind": "usual"}}}
+{"id": "dev_040", "split": "dev", "family": "class", "sub": "", "text": "Can you bring me over to the barbell?", "gt": {"target": "barbell", "room": null, "time": {"kind": "now"}}}
+{"id": "dev_041", "split": "dev", "family": "attribute", "sub": "", "text": "Can you bring me over to the white basket?", "gt": {"target": "white basket", "room": null, "time": {"kind": "now"}}}
+{"id": "dev_042", "split": "dev", "family": "spatial", "sub": "", "text": "Go to the green bottle in the family room", "gt": {"target": "green bottle", "room": "family room", "time": {"kind": "now"}}}
+{"id": "dev_043", "split": "dev", "family": "indirect", "sub": "", "text": "Where are the folded towels?", "gt": {"target": "white basket", "room": null, "time": {"kind": "now"}}}
+{"id": "dev_044", "split": "dev", "family": "spatiotemporal", "sub": "before_yesterday", "text": "Where was the trash can the day before yesterday?", "gt": {"target": "trash can", "room": null, "time": {"kind": "days_ago", "k": 2}}}
+{"id": "dev_045", "split": "dev", "family": "class", "sub": "", "text": "I'm in the living room, take me to the white basket", "gt": {"target": "white basket", "room": null, "time": {"kind": "now"}}}
+{"id": "dev_046", "split": "dev", "family": "attribute", "sub": "", "text": "I'd like to go to the orange basket", "gt": {"target": "orange basket", "room": null, "time": {"kind": "now"}}}
+{"id": "dev_047", "split": "dev", "family": "spatial", "sub": "", "text": "Go to the trash can in the gym", "gt": {"target": "trash can", "room": "gym", "time": {"kind": "now"}}}
+{"id": "dev_048", "split": "dev", "family": "indirect", "sub": "", "text": "Where is a wooden spoon?", "gt": {"target": "kitchen utensils", "room": null, "time": {"kind": "now"}}}
+{"id": "dev_049", "split": "dev", "family": "spatiotemporal", "sub": "yesterday", "text": "Go to the place the utensil holder was yesterday", "gt": {"target": "kitchen utensils", "room": null, "time": {"kind": "yesterday"}}}
+{"id": "dev_050", "split": "dev", "family": "class", "sub": "", "text": "Can you bring me over to the blue box?", "gt": {"target": "blue box", "room": null, "time": {"kind": "now"}}}
+{"id": "dev_051", "split": "dev", "family": "attribute", "sub": "", "text": "Can you bring me over to the yellow bottle?", "gt": {"target": "yellow bottle", "room": null, "time": {"kind": "now"}}}
+{"id": "dev_052", "split": "dev", "family": "spatial", "sub": "", "text": "Take me to the kitchen utensils that is in the kitchen", "gt": {"target": "kitchen utensils", "room": "kitchen", "time": {"kind": "now"}}}
+{"id": "dev_053", "split": "dev", "family": "indirect", "sub": "", "text": "I keep my insulin pens in the red box", "gt": {"target": "red box", "room": null, "time": {"kind": "now"}}}
+{"id": "dev_054", "split": "dev", "family": "spatiotemporal", "sub": "days_ago", "text": "Go where the exercise ball was four days ago", "gt": {"target": "exercise ball", "room": null, "time": {"kind": "days_ago", "k": 4}}}
+{"id": "dev_055", "split": "dev", "family": "class", "sub": "", "text": "Please take me to the green bottle", "gt": {"target": "green bottle", "room": null, "time": {"kind": "now"}}}
+{"id": "dev_056", "split": "dev", "family": "attribute", "sub": "", "text": "I'm in the bedroom, take me to the red box", "gt": {"target": "red box", "room": null, "time": {"kind": "now"}}}
+{"id": "dev_057", "split": "dev", "family": "spatial", "sub": "", "text": "I want the spice box from the family room", "gt": {"target": "seasoning box", "room": "family room", "time": {"kind": "now"}}}
+{"id": "dev_058", "split": "dev", "family": "indirect", "sub": "", "text": "I want to drop these socks in the laundry basket", "gt": {"target": "orange basket", "room": null, "time": {"kind": "now"}}}
+{"id": "dev_059", "split": "dev", "family": "spatiotemporal", "sub": "before_yesterday", "text": "Where was the chair the day before yesterday?", "gt": {"target": "office chair", "room": null, "time": {"kind": "days_ago", "k": 2}}}
+{"id": "dev_060", "split": "dev", "family": "class", "sub": "", "text": "I'd like to go to the kitchen utensils", "gt": {"target": "kitchen utensils", "room": null, "time": {"kind": "now"}}}
+{"id": "dev_061", "split": "dev", "family": "attribute", "sub": "", "text": "Please take me to the green bottle", "gt": {"target": "green bottle", "room": null, "time": {"kind": "now"}}}
+{"id": "dev_062", "split": "dev", "family": "spatial", "sub": "", "text": "Go to the orange basket in the family room", "gt": {"target": "orange basket", "room": "family room", "time": {"kind": "now"}}}
+{"id": "dev_063", "split": "dev", "family": "indirect", "sub": "", "text": "Where can I dump these wrappers?", "gt": {"target": "trash can", "room": null, "time": {"kind": "now"}}}
+{"id": "dev_064", "split": "dev", "family": "spatiotemporal", "sub": "return", "text": "Go to the green bottle, I think it is back where it belongs", "gt": {"target": "green bottle", "room": null, "time": {"kind": "now"}}}
+{"id": "dev_065", "split": "dev", "family": "class", "sub": "", "text": "Can you bring me over to the vase?", "gt": {"target": "vase", "room": null, "time": {"kind": "now"}}}
+{"id": "dev_066", "split": "dev", "family": "attribute", "sub": "", "text": "I'm in the gym, take me to the white basket", "gt": {"target": "white basket", "room": null, "time": {"kind": "now"}}}
+{"id": "dev_067", "split": "dev", "family": "spatial", "sub": "", "text": "I want the vase from the bedroom", "gt": {"target": "vase", "room": "bedroom", "time": {"kind": "now"}}}
+{"id": "dev_068", "split": "dev", "family": "indirect", "sub": "", "text": "Where are my spices?", "gt": {"target": "seasoning box", "room": null, "time": {"kind": "now"}}}
+{"id": "dev_069", "split": "dev", "family": "spatiotemporal", "sub": "habit", "text": "Where does the barbell usually stay? Go there", "gt": {"target": "barbell", "room": null, "time": {"kind": "usual"}}}
+{"id": "dev_070", "split": "dev", "family": "class", "sub": "", "text": "Please take me to the trash can", "gt": {"target": "trash can", "room": null, "time": {"kind": "now"}}}
+{"id": "dev_071", "split": "dev", "family": "attribute", "sub": "", "text": "I'd like to go to the blue box", "gt": {"target": "blue box", "room": null, "time": {"kind": "now"}}}
+{"id": "dev_072", "split": "dev", "family": "spatial", "sub": "", "text": "I want the tablet from the kitchen", "gt": {"target": "tablet", "room": "kitchen", "time": {"kind": "now"}}}
+{"id": "dev_073", "split": "dev", "family": "indirect", "sub": "", "text": "I need a dry cup for my tea", "gt": {"target": "dish rack", "room": null, "time": {"kind": "now"}}}
+{"id": "dev_074", "split": "dev", "family": "spatiotemporal", "sub": "return", "text": "Has the red box been put back in its usual place? Take me to it", "gt": {"target": "red box", "room": null, "time": {"kind": "now"}}}
+{"id": "dev_075", "split": "dev", "family": "class", "sub": "", "text": "Can you bring me over to the green bottle?", "gt": {"target": "green bottle", "room": null, "time": {"kind": "now"}}}
+{"id": "dev_076", "split": "dev", "family": "attribute", "sub": "", "text": "Please take me to the orange basket", "gt": {"target": "orange basket", "room": null, "time": {"kind": "now"}}}
+{"id": "dev_077", "split": "dev", "family": "spatial", "sub": "", "text": "Take me to the orange basket that is in the living room", "gt": {"target": "orange basket", "room": "living room", "time": {"kind": "now"}}}
+{"id": "dev_078", "split": "dev", "family": "indirect", "sub": "", "text": "My hands are dirty, I need the green gel bottle", "gt": {"target": "green bottle", "room": null, "time": {"kind": "now"}}}
+{"id": "dev_079", "split": "dev", "family": "spatiotemporal", "sub": "days_ago", "text": "Go where the exercise ball was three days ago", "gt": {"target": "exercise ball", "room": null, "time": {"kind": "days_ago", "k": 3}}}
+{"id": "dev_080", "split": "dev", "family": "class", "sub": "", "text": "Please take me to the dish rack", "gt": {"target": "dish rack", "room": null, "time": {"kind": "now"}}}
+{"id": "dev_081", "split": "dev", "family": "attribute", "sub": "", "text": "I'm in the kitchen, take me to the red box", "gt": {"target": "red box", "room": null, "time": {"kind": "now"}}}
+{"id": "dev_082", "split": "dev", "family": "spatial", "sub": "", "text": "Take me to the red box that is in the bedroom", "gt": {"target": "red box", "room": "bedroom", "time": {"kind": "now"}}}
+{"id": "dev_083", "split": "dev", "family": "indirect", "sub": "", "text": "Take me to the weight bar for training", "gt": {"target": "barbell", "room": null, "time": {"kind": "now"}}}
+{"id": "dev_084", "split": "dev", "family": "spatiotemporal", "sub": "yesterday", "text": "Go to the place the orange basket was yesterday", "gt": {"target": "orange basket", "room": null, "time": {"kind": "yesterday"}}}
+{"id": "dev_085", "split": "dev", "family": "class", "sub": "", "text": "I'm in the bedroom, take me to the yellow bottle", "gt": {"target": "yellow bottle", "room": null, "time": {"kind": "now"}}}
+{"id": "dev_086", "split": "dev", "family": "attribute", "sub": "", "text": "Can you bring me over to the yellow bottle?", "gt": {"target": "yellow bottle", "room": null, "time": {"kind": "now"}}}
+{"id": "dev_087", "split": "dev", "family": "spatial", "sub": "", "text": "Take me to the barbell that is in the kitchen", "gt": {"target": "barbell", "room": "kitchen", "time": {"kind": "now"}}}
+{"id": "dev_088", "split": "dev", "family": "indirect", "sub": "", "text": "Where do the dirty clothes go?", "gt": {"target": "orange basket", "room": null, "time": {"kind": "now"}}}
+{"id": "dev_089", "split": "dev", "family": "spatiotemporal", "sub": "before_yesterday", "text": "Where was the red box the day before yesterday?", "gt": {"target": "red box", "room": null, "time": {"kind": "days_ago", "k": 2}}}
+{"id": "dev_090", "split": "dev", "family": "class", "sub": "", "text": "I'd like to go to the barbell", "gt": {"target": "barbell", "room": null, "time": {"kind": "now"}}}
+{"id": "dev_091", "split": "dev", "family": "attribute", "sub": "", "text": "I'm in the kitchen, take me to the green bottle", "gt": {"target": "green bottle", "room": null, "time": {"kind": "now"}}}
+{"id": "dev_092", "split": "dev", "family": "spatial", "sub": "", "text": "I want the dish rack from the gym", "gt": {"target": "dish rack", "room": "gym", "time": {"kind": "now"}}}
+{"id": "dev_093", "split": "dev", "family": "indirect", "sub": "", "text": "The pasta is too bland, I need pepper", "gt": {"target": "seasoning box", "room": null, "time": {"kind": "now"}}}
+{"id": "dev_094", "split": "dev", "family": "spatiotemporal", "sub": "return", "text": "Has the dish rack been put back in its usual place? Take me to it", "gt": {"target": "dish rack", "room": null, "time": {"kind": "now"}}}
+{"id": "dev_095", "split": "dev", "family": "class", "sub": "", "text": "Please take me to the orange basket", "gt": {"target": "orange basket", "room": null, "time": {"kind": "now"}}}
+{"id": "dev_096", "split": "dev", "family": "attribute", "sub": "", "text": "I'd like to go to the blue box", "gt": {"target": "blue box", "room": null, "time": {"kind": "now"}}}
+{"id": "dev_097", "split": "dev", "family": "spatial", "sub": "", "text": "I want the vase from the living room", "gt": {"target": "vase", "room": "living room", "time": {"kind": "now"}}}
+{"id": "dev_098", "split": "dev", "family": "indirect", "sub": "", "text": "I need a dry cup for my tea", "gt": {"target": "dish rack", "room": null, "time": {"kind": "now"}}}
+{"id": "dev_099", "split": "dev", "family": "spatiotemporal", "sub": "before_yesterday", "text": "Where was the white basket the day before yesterday?", "gt": {"target": "white basket", "room": null, "time": {"kind": "days_ago", "k": 2}}}
+{"id": "test_000", "split": "test", "family": "class", "sub": "", "text": "Bring me close to the dish rack", "gt": {"target": "dish rack", "room": null, "time": {"kind": "now"}}}
+{"id": "test_001", "split": "test", "family": "attribute", "sub": "", "text": "Bring me close to the green bottle", "gt": {"target": "green bottle", "room": null, "time": {"kind": "now"}}}
+{"id": "test_002", "split": "test", "family": "spatial", "sub": "", "text": "Bring me to the exercise ball located in the gym", "gt": {"target": "exercise ball", "room": "gym", "time": {"kind": "now"}}}
+{"id": "test_003", "split": "test", "family": "indirect", "sub": "", "text": "I want to smell the flowers", "gt": {"target": "vase", "room": null, "time": {"kind": "now"}}}
+{"id": "test_004", "split": "test", "family": "spatiotemporal", "sub": "return", "text": "Take me to the white basket; it should be back in its normal place", "gt": {"target": "white basket", "room": null, "time": {"kind": "now"}}}
+{"id": "test_005", "split": "test", "family": "class", "sub": "", "text": "We are in the bedroom now; go to the kitchen utensils", "gt": {"target": "kitchen utensils", "room": null, "time": {"kind": "now"}}}
+{"id": "test_006", "split": "test", "family": "attribute", "sub": "", "text": "Bring me close to the yellow bottle", "gt": {"target": "yellow bottle", "room": null, "time": {"kind": "now"}}}
+{"id": "test_007", "split": "test", "family": "spatial", "sub": "", "text": "Drive to the kitchen and find the tablet", "gt": {"target": "tablet", "room": "kitchen", "time": {"kind": "now"}}}
+{"id": "test_008", "split": "test", "family": "indirect", "sub": "", "text": "I want the white basket with the clean linen", "gt": {"target": "white basket", "room": null, "time": {"kind": "now"}}}
+{"id": "test_009", "split": "test", "family": "spatiotemporal", "sub": "before_yesterday", "text": "Take me to where the yellow bottle was the day before yesterday", "gt": {"target": "yellow bottle", "room": null, "time": {"kind": "days_ago", "k": 2}}}
+{"id": "test_010", "split": "test", "family": "class", "sub": "", "text": "Bring me close to the blue box", "gt": {"target": "blue box", "room": null, "time": {"kind": "now"}}}
+{"id": "test_011", "split": "test", "family": "attribute", "sub": "", "text": "Could we go see the blue box?", "gt": {"target": "blue box", "room": null, "time": {"kind": "now"}}}
+{"id": "test_012", "split": "test", "family": "spatial", "sub": "", "text": "Bring me to the chair located in the gym", "gt": {"target": "office chair", "room": "gym", "time": {"kind": "now"}}}
+{"id": "test_013", "split": "test", "family": "indirect", "sub": "", "text": "This banana peel has to go in the rubbish", "gt": {"target": "trash can", "room": null, "time": {"kind": "now"}}}
+{"id": "test_014", "split": "test", "family": "spatiotemporal", "sub": "return", "text": "Is the green bottle back where it usually is? Go there", "gt": {"target": "green bottle", "room": null, "time": {"kind": "now"}}}
+{"id": "test_015", "split": "test", "family": "class", "sub": "", "text": "Could we go see the exercise ball?", "gt": {"target": "exercise ball", "room": null, "time": {"kind": "now"}}}
+{"id": "test_016", "split": "test", "family": "attribute", "sub": "", "text": "Could we go see the orange basket?", "gt": {"target": "orange basket", "room": null, "time": {"kind": "now"}}}
+{"id": "test_017", "split": "test", "family": "spatial", "sub": "", "text": "Find the red box inside the living room", "gt": {"target": "red box", "room": "living room", "time": {"kind": "now"}}}
+{"id": "test_018", "split": "test", "family": "indirect", "sub": "", "text": "Where is the green bottle of alcohol gel?", "gt": {"target": "green bottle", "room": null, "time": {"kind": "now"}}}
+{"id": "test_019", "split": "test", "family": "spatiotemporal", "sub": "before_yesterday", "text": "Take me to where the orange basket was the day before yesterday", "gt": {"target": "orange basket", "room": null, "time": {"kind": "days_ago", "k": 2}}}
+{"id": "test_020", "split": "test", "family": "class", "sub": "", "text": "Could we go see the vase?", "gt": {"target": "vase", "room": null, "time": {"kind": "now"}}}
+{"id": "test_021", "split": "test", "family": "attribute", "sub": "", "text": "Bring me close to the white basket", "gt": {"target": "white basket", "room": null, "time": {"kind": "now"}}}
+{"id": "test_022", "split": "test", "family": "spatial", "sub": "", "text": "Find the barbell inside the living room", "gt": {"target": "barbell", "room": "living room", "time": {"kind": "now"}}}
+{"id": "test_023", "split": "test", "family": "indirect", "sub": "", "text": "Let me grab a whisk for the eggs", "gt": {"target": "kitchen utensils", "room": null, "time": {"kind": "now"}}}
+{"id": "test_024", "split": "test", "family": "spatiotemporal", "sub": "days_ago", "text": "Where was the red box two days ago? Take me there", "gt": {"target": "red box", "room": null, "time": {"kind": "days_ago", "k": 2}}}
+{"id": "test_025", "split": "test", "family": "class", "sub": "", "text": "We are in the living room now; go to the barbell", "gt": {"target": "barbell", "room": null, "time": {"kind": "now"}}}
+{"id": "test_026", "split": "test", "family": "attribute", "sub": "", "text": "Bring me close to the red box", "gt": {"target": "red box", "room": null, "time": {"kind": "now"}}}
+{"id": "test_027", "split": "test", "family": "spatial", "sub": "", "text": "Bring me to the green bottle located in the kitchen", "gt": {"target": "green bottle", "room": "kitchen", "time": {"kind": "now"}}}
+{"id": "test_028", "split": "test", "family": "indirect", "sub": "", "text": "Time for my core workout on the big inflatable ball", "gt": {"target": "exercise ball", "room": null, "time": {"kind": "now"}}}
+{"id": "test_029", "split": "test", "family": "spatiotemporal", "sub": "return", "text": "Take me to the exercise ball; it should be back in its normal place", "gt": {"target": "exercise ball", "room": null, "time": {"kind": "now"}}}
+{"id": "test_030", "split": "test", "family": "class", "sub": "", "text": "Bring me close to the chair", "gt": {"target": "office chair", "room": null, "time": {"kind": "now"}}}
+{"id": "test_031", "split": "test", "family": "attribute", "sub": "", "text": "Bring me close to the white basket", "gt": {"target": "white basket", "room": null, "time": {"kind": "now"}}}
+{"id": "test_032", "split": "test", "family": "spatial", "sub": "", "text": "Bring me to the trash can located in the kitchen", "gt": {"target": "trash can", "room": "kitchen", "time": {"kind": "now"}}}
+{"id": "test_033", "split": "test", "family": "indirect", "sub": "", "text": "The spare keys are in the blue box", "gt": {"target": "blue box", "room": null, "time": {"kind": "now"}}}
+{"id": "test_034", "split": "test", "family": "spatiotemporal", "sub": "days_ago", "text": "Where was the barbell three days ago? Take me there", "gt": {"target": "barbell", "room": null, "time": {"kind": "days_ago", "k": 3}}}
+{"id": "test_035", "split": "test", "family": "class", "sub": "", "text": "Could we go see the green bottle?", "gt": {"target": "green bottle", "room": null, "time": {"kind": "now"}}}
+{"id": "test_036", "split": "test", "family": "attribute", "sub": "", "text": "Bring me close to the red box", "gt": {"target": "red box", "room": null, "time": {"kind": "now"}}}
+{"id": "test_037", "split": "test", "family": "spatial", "sub": "", "text": "Find the blue box inside the gym", "gt": {"target": "blue box", "room": "gym", "time": {"kind": "now"}}}
+{"id": "test_038", "split": "test", "family": "indirect", "sub": "", "text": "I'd like to read my e-book on the tablet", "gt": {"target": "tablet", "room": null, "time": {"kind": "now"}}}
+{"id": "test_039", "split": "test", "family": "spatiotemporal", "sub": "return", "text": "Is the spice box back where it usually is? Go there", "gt": {"target": "seasoning box", "room": null, "time": {"kind": "now"}}}
+{"id": "test_040", "split": "test", "family": "class", "sub": "", "text": "Could we go see the red box?", "gt": {"target": "red box", "room": null, "time": {"kind": "now"}}}
+{"id": "test_041", "split": "test", "family": "attribute", "sub": "", "text": "Drive me to the blue box, please", "gt": {"target": "blue box", "room": null, "time": {"kind": "now"}}}
+{"id": "test_042", "split": "test", "family": "spatial", "sub": "", "text": "Bring me to the white basket located in the bedroom", "gt": {"target": "white basket", "room": "bedroom", "time": {"kind": "now"}}}
+{"id": "test_043", "split": "test", "family": "indirect", "sub": "", "text": "The beans need some seasoning", "gt": {"target": "seasoning box", "room": null, "time": {"kind": "now"}}}
+{"id": "test_044", "split": "test", "family": "spatiotemporal", "sub": "days_ago", "text": "Bring me to the place the dish rack stood 5 days ago", "gt": {"target": "dish rack", "room": null, "time": {"kind": "days_ago", "k": 5}}}
+{"id": "test_045", "split": "test", "family": "class", "sub": "", "text": "Could we go see the tablet?", "gt": {"target": "tablet", "room": null, "time": {"kind": "now"}}}
+{"id": "test_046", "split": "test", "family": "attribute", "sub": "", "text": "We are in the gym now; go to the orange basket", "gt": {"target": "orange basket", "room": null, "time": {"kind": "now"}}}
+{"id": "test_047", "split": "test", "family": "spatial", "sub": "", "text": "Bring me to the dish rack located in the kitchen", "gt": {"target": "dish rack", "room": "kitchen", "time": {"kind": "now"}}}
+{"id": "test_048", "split": "test", "family": "indirect", "sub": "", "text": "I need the orange basket for the laundry", "gt": {"target": "orange basket", "room": null, "time": {"kind": "now"}}}
+{"id": "test_049", "split": "test", "family": "spatiotemporal", "sub": "habit", "text": "Bring me to the blue box's usual spot", "gt": {"target": "blue box", "room": null, "time": {"kind": "usual"}}}
+{"id": "test_050", "split": "test", "family": "class", "sub": "", "text": "Drive me to the spice box, please", "gt": {"target": "seasoning box", "room": null, "time": {"kind": "now"}}}
+{"id": "test_051", "split": "test", "family": "attribute", "sub": "", "text": "Drive me to the yellow bottle, please", "gt": {"target": "yellow bottle", "room": null, "time": {"kind": "now"}}}
+{"id": "test_052", "split": "test", "family": "spatial", "sub": "", "text": "Find the yellow bottle inside the bedroom", "gt": {"target": "yellow bottle", "room": "bedroom", "time": {"kind": "now"}}}
+{"id": "test_053", "split": "test", "family": "indirect", "sub": "", "text": "The first-aid kit is in the red box", "gt": {"target": "red box", "room": null, "time": {"kind": "now"}}}
+{"id": "test_054", "split": "test", "family": "spatiotemporal", "sub": "days_ago", "text": "Where was the tablet two days ago? Take me there", "gt": {"target": "tablet", "room": null, "time": {"kind": "days_ago", "k": 2}}}
+{"id": "test_055", "split": "test", "family": "class", "sub": "", "text": "Could we go see the trash can?", "gt": {"target": "trash can", "room": null, "time": {"kind": "now"}}}
+{"id": "test_056", "split": "test", "family": "attribute", "sub": "", "text": "We are in the family room now; go to the green bottle", "gt": {"target": "green bottle", "room": null, "time": {"kind": "now"}}}
+{"id": "test_057", "split": "test", "family": "spatial", "sub": "", "text": "Drive to the family room and find the vase", "gt": {"target": "vase", "room": "family room", "time": {"kind": "now"}}}
+{"id": "test_058", "split": "test", "family": "indirect", "sub": "", "text": "I want a sip from the yellow bottle", "gt": {"target": "yellow bottle", "room": null, "time": {"kind": "now"}}}
+{"id": "test_059", "split": "test", "family": "spatiotemporal", "sub": "days_ago", "text": "Where was the trash can four days ago? Take me there", "gt": {"target": "trash can", "room": null, "time": {"kind": "days_ago", "k": 4}}}
+{"id": "test_060", "split": "test", "family": "class", "sub": "", "text": "We are in the kitchen now; go to the yellow bottle", "gt": {"target": "yellow bottle", "room": null, "time": {"kind": "now"}}}
+{"id": "test_061", "split": "test", "family": "attribute", "sub": "", "text": "Drive me to the green bottle, please", "gt": {"target": "green bottle", "room": null, "time": {"kind": "now"}}}
+{"id": "test_062", "split": "test", "family": "spatial", "sub": "", "text": "Find the orange basket inside the family room", "gt": {"target": "orange basket", "room": "family room", "time": {"kind": "now"}}}
+{"id": "test_063", "split": "test", "family": "indirect", "sub": "", "text": "The washed glasses must be put to drain", "gt": {"target": "dish rack", "room": null, "time": {"kind": "now"}}}
+{"id": "test_064", "split": "test", "family": "spatiotemporal", "sub": "before_yesterday", "text": "Take me to where the kitchen utensils was the day before yesterday", "gt": {"target": "kitchen utensils", "room": null, "time": {"kind": "days_ago", "k": 2}}}
+{"id": "test_065", "split": "test", "family": "class", "sub": "", "text": "We are in the gym now; go to the white basket", "gt": {"target": "white basket", "room": null, "time": {"kind": "now"}}}
+{"id": "test_066", "split": "test", "family": "attribute", "sub": "", "text": "We are in the living room now; go to the yellow bottle", "gt": {"target": "yellow bottle", "room": null, "time": {"kind": "now"}}}
+{"id": "test_067", "split": "test", "family": "spatial", "sub": "", "text": "Find the utensil holder inside the bedroom", "gt": {"target": "kitchen utensils", "room": "bedroom", "time": {"kind": "now"}}}
+{"id": "test_068", "split": "test", "family": "indirect", "sub": "", "text": "My grandson wants to sit next to me", "gt": {"target": "office chair", "room": null, "time": {"kind": "now"}}}
+{"id": "test_069", "split": "test", "family": "spatiotemporal", "sub": "return", "text": "Take me to the chair; it should be back in its normal place", "gt": {"target": "office chair", "room": null, "time": {"kind": "now"}}}
+{"id": "test_070", "split": "test", "family": "class", "sub": "", "text": "We are in the bedroom now; go to the orange basket", "gt": {"target": "orange basket", "room": null, "time": {"kind": "now"}}}
+{"id": "test_071", "split": "test", "family": "attribute", "sub": "", "text": "Drive me to the white basket, please", "gt": {"target": "white basket", "room": null, "time": {"kind": "now"}}}
+{"id": "test_072", "split": "test", "family": "spatial", "sub": "", "text": "Drive to the living room and find the spice box", "gt": {"target": "seasoning box", "room": "living room", "time": {"kind": "now"}}}
+{"id": "test_073", "split": "test", "family": "indirect", "sub": "", "text": "It's time for my bench press session", "gt": {"target": "barbell", "room": null, "time": {"kind": "now"}}}
+{"id": "test_074", "split": "test", "family": "spatiotemporal", "sub": "habit", "text": "Go to where we typically keep the vase", "gt": {"target": "vase", "room": null, "time": {"kind": "usual"}}}
+{"id": "test_075", "split": "test", "family": "class", "sub": "", "text": "Bring me close to the vase", "gt": {"target": "vase", "room": null, "time": {"kind": "now"}}}
+{"id": "test_076", "split": "test", "family": "attribute", "sub": "", "text": "Drive me to the orange basket, please", "gt": {"target": "orange basket", "room": null, "time": {"kind": "now"}}}
+{"id": "test_077", "split": "test", "family": "spatial", "sub": "", "text": "Bring me to the blue box located in the gym", "gt": {"target": "blue box", "room": "gym", "time": {"kind": "now"}}}
+{"id": "test_078", "split": "test", "family": "indirect", "sub": "", "text": "Where is the green bottle of alcohol gel?", "gt": {"target": "green bottle", "room": null, "time": {"kind": "now"}}}
+{"id": "test_079", "split": "test", "family": "spatiotemporal", "sub": "return", "text": "Take me to the orange basket; it should be back in its normal place", "gt": {"target": "orange basket", "room": null, "time": {"kind": "now"}}}
+{"id": "test_080", "split": "test", "family": "class", "sub": "", "text": "Drive me to the tablet, please", "gt": {"target": "tablet", "room": null, "time": {"kind": "now"}}}
+{"id": "test_081", "split": "test", "family": "attribute", "sub": "", "text": "Drive me to the blue box, please", "gt": {"target": "blue box", "room": null, "time": {"kind": "now"}}}
+{"id": "test_082", "split": "test", "family": "spatial", "sub": "", "text": "Drive to the family room and find the exercise ball", "gt": {"target": "exercise ball", "room": "family room", "time": {"kind": "now"}}}
+{"id": "test_083", "split": "test", "family": "indirect", "sub": "", "text": "I need the orange basket for the laundry", "gt": {"target": "orange basket", "room": null, "time": {"kind": "now"}}}
+{"id": "test_084", "split": "test", "family": "spatiotemporal", "sub": "before_yesterday", "text": "Take me to where the dish rack was the day before yesterday", "gt": {"target": "dish rack", "room": null, "time": {"kind": "days_ago", "k": 2}}}
+{"id": "test_085", "split": "test", "family": "class", "sub": "", "text": "Drive me to the barbell, please", "gt": {"target": "barbell", "room": null, "time": {"kind": "now"}}}
+{"id": "test_086", "split": "test", "family": "attribute", "sub": "", "text": "Drive me to the red box, please", "gt": {"target": "red box", "room": null, "time": {"kind": "now"}}}
+{"id": "test_087", "split": "test", "family": "spatial", "sub": "", "text": "Find the white basket inside the living room", "gt": {"target": "white basket", "room": "living room", "time": {"kind": "now"}}}
+{"id": "test_088", "split": "test", "family": "indirect", "sub": "", "text": "Let me arrange the flowers in their pot", "gt": {"target": "vase", "room": null, "time": {"kind": "now"}}}
+{"id": "test_089", "split": "test", "family": "spatiotemporal", "sub": "yesterday", "text": "Take me to where I saw the chair yesterday", "gt": {"target": "office chair", "room": null, "time": {"kind": "yesterday"}}}
+{"id": "test_090", "split": "test", "family": "class", "sub": "", "text": "Drive me to the kitchen utensils, please", "gt": {"target": "kitchen utensils", "room": null, "time": {"kind": "now"}}}
+{"id": "test_091", "split": "test", "family": "attribute", "sub": "", "text": "Bring me close to the blue box", "gt": {"target": "blue box", "room": null, "time": {"kind": "now"}}}
+{"id": "test_092", "split": "test", "family": "spatial", "sub": "", "text": "Bring me to the spice box located in the family room", "gt": {"target": "seasoning box", "room": "family room", "time": {"kind": "now"}}}
+{"id": "test_093", "split": "test", "family": "indirect", "sub": "", "text": "I need tongs for the salad", "gt": {"target": "kitchen utensils", "room": null, "time": {"kind": "now"}}}
+{"id": "test_094", "split": "test", "family": "spatiotemporal", "sub": "return", "text": "Take me to the green bottle; it should be back in its normal place", "gt": {"target": "green bottle", "room": null, "time": {"kind": "now"}}}
+{"id": "test_095", "split": "test", "family": "class", "sub": "", "text": "Could we go see the spice box?", "gt": {"target": "seasoning box", "room": null, "time": {"kind": "now"}}}
+{"id": "test_096", "split": "test", "family": "attribute", "sub": "", "text": "Could we go see the white basket?", "gt": {"target": "white basket", "room": null, "time": {"kind": "now"}}}
+{"id": "test_097", "split": "test", "family": "spatial", "sub": "", "text": "Bring me to the barbell located in the kitchen", "gt": {"target": "barbell", "room": "kitchen", "time": {"kind": "now"}}}
+{"id": "test_098", "split": "test", "family": "indirect", "sub": "", "text": "I'd like to do my rehab stretches with the ball", "gt": {"target": "exercise ball", "room": null, "time": {"kind": "now"}}}
+{"id": "test_099", "split": "test", "family": "spatiotemporal", "sub": "before_yesterday", "text": "Take me to where the trash can was the day before yesterday", "gt": {"target": "trash can", "room": null, "time": {"kind": "days_ago", "k": 2}}}
+{"id": "test_100", "split": "test", "family": "class", "sub": "", "text": "Could we go see the chair?", "gt": {"target": "office chair", "room": null, "time": {"kind": "now"}}}
+{"id": "test_101", "split": "test", "family": "attribute", "sub": "", "text": "Bring me close to the orange basket", "gt": {"target": "orange basket", "room": null, "time": {"kind": "now"}}}
+{"id": "test_102", "split": "test", "family": "spatial", "sub": "", "text": "Find the orange basket inside the family room", "gt": {"target": "orange basket", "room": "family room", "time": {"kind": "now"}}}
+{"id": "test_103", "split": "test", "family": "indirect", "sub": "", "text": "Let me join the online meeting on the tablet", "gt": {"target": "tablet", "room": null, "time": {"kind": "now"}}}
+{"id": "test_104", "split": "test", "family": "spatiotemporal", "sub": "habit", "text": "Go to where we typically keep the red box", "gt": {"target": "red box", "room": null, "time": {"kind": "usual"}}}
+{"id": "test_105", "split": "test", "family": "class", "sub": "", "text": "Drive me to the trash can, please", "gt": {"target": "trash can", "room": null, "time": {"kind": "now"}}}
+{"id": "test_106", "split": "test", "family": "attribute", "sub": "", "text": "Bring me close to the red box", "gt": {"target": "red box", "room": null, "time": {"kind": "now"}}}
+{"id": "test_107", "split": "test", "family": "spatial", "sub": "", "text": "Bring me to the yellow bottle located in the family room", "gt": {"target": "yellow bottle", "room": "family room", "time": {"kind": "now"}}}
+{"id": "test_108", "split": "test", "family": "indirect", "sub": "", "text": "The spare keys are in the blue box", "gt": {"target": "blue box", "room": null, "time": {"kind": "now"}}}
+{"id": "test_109", "split": "test", "family": "spatiotemporal", "sub": "yesterday", "text": "Bring me to yesterday's spot of the blue box", "gt": {"target": "blue box", "room": null, "time": {"kind": "yesterday"}}}
+{"id": "test_110", "split": "test", "family": "class", "sub": "", "text": "Drive me to the exercise ball, please", "gt": {"target": "exercise ball", "room": null, "time": {"kind": "now"}}}
+{"id": "test_111", "split": "test", "family": "attribute", "sub": "", "text": "Could we go see the yellow bottle?", "gt": {"target": "yellow bottle", "room": null, "time": {"kind": "now"}}}
+{"id": "test_112", "split": "test", "family": "spatial", "sub": "", "text": "Find the dish rack inside the kitchen", "gt": {"target": "dish rack", "room": "kitchen", "time": {"kind": "now"}}}
+{"id": "test_113", "split": "test", "family": "indirect", "sub": "", "text": "I want to add oregano to the pizza", "gt": {"target": "seasoning box", "room": null, "time": {"kind": "now"}}}
+{"id": "test_114", "split": "test", "family": "spatiotemporal", "sub": "return", "text": "Is the yellow bottle back where it usually is? Go there", "gt": {"target": "yellow bottle", "room": null, "time": {"kind": "now"}}}
+{"id": "test_115", "split": "test", "family": "class", "sub": "", "text": "Drive me to the orange basket, please", "gt": {"target": "orange basket", "room": null, "time": {"kind": "now"}}}
+{"id": "test_116", "split": "test", "family": "attribute", "sub": "", "text": "Bring me close to the green bottle", "gt": {"target": "green bottle", "room": null, "time": {"kind": "now"}}}
+{"id": "test_117", "split": "test", "family": "spatial", "sub": "", "text": "Find the tablet inside the family room", "gt": {"target": "tablet", "room": "family room", "time": {"kind": "now"}}}
+{"id": "test_118", "split": "test", "family": "indirect", "sub": "", "text": "Where is the yellow water bottle? I'm thirsty", "gt": {"target": "yellow bottle", "room": null, "time": {"kind": "now"}}}
+{"id": "test_119", "split": "test", "family": "spatiotemporal", "sub": "before_yesterday", "text": "Take me to where the exercise ball was the day before yesterday", "gt": {"target": "exercise ball", "room": null, "time": {"kind": "days_ago", "k": 2}}}
+{"id": "test_120", "split": "test", "family": "class", "sub": "", "text": "We are in the living room now; go to the yellow bottle", "gt": {"target": "yellow bottle", "room": null, "time": {"kind": "now"}}}
+{"id": "test_121", "split": "test", "family": "attribute", "sub": "", "text": "Could we go see the red box?", "gt": {"target": "red box", "room": null, "time": {"kind": "now"}}}
+{"id": "test_122", "split": "test", "family": "spatial", "sub": "", "text": "Find the chair inside the bedroom", "gt": {"target": "office chair", "room": "bedroom", "time": {"kind": "now"}}}
+{"id": "test_123", "split": "test", "family": "indirect", "sub": "", "text": "This banana peel has to go in the rubbish", "gt": {"target": "trash can", "room": null, "time": {"kind": "now"}}}
+{"id": "test_124", "split": "test", "family": "spatiotemporal", "sub": "days_ago", "text": "Bring me to the place the spice box stood 4 days ago", "gt": {"target": "seasoning box", "room": null, "time": {"kind": "days_ago", "k": 4}}}
+{"id": "test_125", "split": "test", "family": "class", "sub": "", "text": "We are in the family room now; go to the dish rack", "gt": {"target": "dish rack", "room": null, "time": {"kind": "now"}}}
+{"id": "test_126", "split": "test", "family": "attribute", "sub": "", "text": "Bring me close to the white basket", "gt": {"target": "white basket", "room": null, "time": {"kind": "now"}}}
+{"id": "test_127", "split": "test", "family": "spatial", "sub": "", "text": "Drive to the kitchen and find the vase", "gt": {"target": "vase", "room": "kitchen", "time": {"kind": "now"}}}
+{"id": "test_128", "split": "test", "family": "indirect", "sub": "", "text": "I want the white basket with the clean linen", "gt": {"target": "white basket", "room": null, "time": {"kind": "now"}}}
+{"id": "test_129", "split": "test", "family": "spatiotemporal", "sub": "habit", "text": "Go to where we typically keep the white basket", "gt": {"target": "white basket", "room": null, "time": {"kind": "usual"}}}
+{"id": "test_130", "split": "test", "family": "class", "sub": "", "text": "Could we go see the red box?", "gt": {"target": "red box", "room": null, "time": {"kind": "now"}}}
+{"id": "test_131", "split": "test", "family": "attribute", "sub": "", "text": "Drive me to the blue box, please", "gt": {"target": "blue box", "room": null, "time": {"kind": "now"}}}
+{"id": "test_132", "split": "test", "family": "spatial", "sub": "", "text": "Bring me to the trash can located in the kitchen", "gt": {"target": "trash can", "room": "kitchen", "time": {"kind": "now"}}}
+{"id": "test_133", "split": "test", "family": "indirect", "sub": "", "text": "Let me get a clean bowl for the cereal", "gt": {"target": "dish rack", "room": null, "time": {"kind": "now"}}}
+{"id": "test_134", "split": "test", "family": "spatiotemporal", "sub": "habit", "text": "Go to where we typically keep the vase", "gt": {"target": "vase", "room": null, "time": {"kind": "usual"}}}
+{"id": "test_135", "split": "test", "family": "class", "sub": "", "text": "Bring me close to the white basket", "gt": {"target": "white basket", "room": null, "time": {"kind": "now"}}}
+{"id": "test_136", "split": "test", "family": "attribute", "sub": "", "text": "We are in the living room now; go to the orange basket", "gt": {"target": "orange basket", "room": null, "time": {"kind": "now"}}}
+{"id": "test_137", "split": "test", "family": "spatial", "sub": "", "text": "Bring me to the kitchen utensils located in the kitchen", "gt": {"target": "kitchen utensils", "room": "kitchen", "time": {"kind": "now"}}}
+{"id": "test_138", "split": "test", "family": "indirect", "sub": "", "text": "My grandson wants to sit next to me", "gt": {"target": "office chair", "room": null, "time": {"kind": "now"}}}
+{"id": "test_139", "split": "test", "family": "spatiotemporal", "sub": "return", "text": "Is the utensil holder back where it usually is? Go there", "gt": {"target": "kitchen utensils", "room": null, "time": {"kind": "now"}}}
+{"id": "test_140", "split": "test", "family": "class", "sub": "", "text": "We are in the kitchen now; go to the blue box", "gt": {"target": "blue box", "room": null, "time": {"kind": "now"}}}
+{"id": "test_141", "split": "test", "family": "attribute", "sub": "", "text": "Bring me close to the yellow bottle", "gt": {"target": "yellow bottle", "room": null, "time": {"kind": "now"}}}
+{"id": "test_142", "split": "test", "family": "spatial", "sub": "", "text": "Find the red box inside the family room", "gt": {"target": "red box", "room": "family room", "time": {"kind": "now"}}}
+{"id": "test_143", "split": "test", "family": "indirect", "sub": "", "text": "The first-aid kit is in the red box", "gt": {"target": "red box", "room": null, "time": {"kind": "now"}}}
+{"id": "test_144", "split": "test", "family": "spatiotemporal", "sub": "days_ago", "text": "Where was the barbell three days ago? Take me there", "gt": {"target": "barbell", "room": null, "time": {"kind": "days_ago", "k": 3}}}
+{"id": "test_145", "split": "test", "family": "class", "sub": "", "text": "We are in the gym now; go to the green bottle", "gt": {"target": "green bottle", "room": null, "time": {"kind": "now"}}}
+{"id": "test_146", "split": "test", "family": "attribute", "sub": "", "text": "Could we go see the green bottle?", "gt": {"target": "green bottle", "room": null, "time": {"kind": "now"}}}
+{"id": "test_147", "split": "test", "family": "spatial", "sub": "", "text": "Find the green bottle inside the living room", "gt": {"target": "green bottle", "room": "living room", "time": {"kind": "now"}}}
+{"id": "test_148", "split": "test", "family": "indirect", "sub": "", "text": "It's time for my bench press session", "gt": {"target": "barbell", "room": null, "time": {"kind": "now"}}}
+{"id": "test_149", "split": "test", "family": "spatiotemporal", "sub": "yesterday", "text": "Bring me to yesterday's spot of the tablet", "gt": {"target": "tablet", "room": null, "time": {"kind": "yesterday"}}}
+{"id": "test_150", "split": "test", "family": "class", "sub": "", "text": "Drive me to the yellow bottle, please", "gt": {"target": "yellow bottle", "room": null, "time": {"kind": "now"}}}
+{"id": "test_151", "split": "test", "family": "attribute", "sub": "", "text": "Could we go see the yellow bottle?", "gt": {"target": "yellow bottle", "room": null, "time": {"kind": "now"}}}
+{"id": "test_152", "split": "test", "family": "spatial", "sub": "", "text": "Bring me to the blue box located in the bedroom", "gt": {"target": "blue box", "room": "bedroom", "time": {"kind": "now"}}}
+{"id": "test_153", "split": "test", "family": "indirect", "sub": "", "text": "Let me grab a whisk for the eggs", "gt": {"target": "kitchen utensils", "room": null, "time": {"kind": "now"}}}
+{"id": "test_154", "split": "test", "family": "spatiotemporal", "sub": "return", "text": "Take me to the white basket; it should be back in its normal place", "gt": {"target": "white basket", "room": null, "time": {"kind": "now"}}}
+{"id": "test_155", "split": "test", "family": "class", "sub": "", "text": "Bring me close to the dish rack", "gt": {"target": "dish rack", "room": null, "time": {"kind": "now"}}}
+{"id": "test_156", "split": "test", "family": "attribute", "sub": "", "text": "Bring me close to the red box", "gt": {"target": "red box", "room": null, "time": {"kind": "now"}}}
+{"id": "test_157", "split": "test", "family": "spatial", "sub": "", "text": "Drive to the gym and find the green bottle", "gt": {"target": "green bottle", "room": "gym", "time": {"kind": "now"}}}
+{"id": "test_158", "split": "test", "family": "indirect", "sub": "", "text": "Put the used shirts in the orange laundry basket", "gt": {"target": "orange basket", "room": null, "time": {"kind": "now"}}}
+{"id": "test_159", "split": "test", "family": "spatiotemporal", "sub": "before_yesterday", "text": "Take me to where the yellow bottle was the day before yesterday", "gt": {"target": "yellow bottle", "room": null, "time": {"kind": "days_ago", "k": 2}}}
+{"id": "test_160", "split": "test", "family": "class", "sub": "", "text": "Could we go see the red box?", "gt": {"target": "red box", "room": null, "time": {"kind": "now"}}}
+{"id": "test_161", "split": "test", "family": "attribute", "sub": "", "text": "Bring me close to the white basket", "gt": {"target": "white basket", "room": null, "time": {"kind": "now"}}}
+{"id": "test_162", "split": "test", "family": "spatial", "sub": "", "text": "Find the red box inside the living room", "gt": {"target": "red box", "room": "living room", "time": {"kind": "now"}}}
+{"id": "test_163", "split": "test", "family": "indirect", "sub": "", "text": "I'd like to train my biceps with the bar", "gt": {"target": "barbell", "room": null, "time": {"kind": "now"}}}
+{"id": "test_164", "split": "test", "family": "spatiotemporal", "sub": "return", "text": "Is the dish rack back where it usually is? Go there", "gt": {"target": "dish rack", "room": null, "time": {"kind": "now"}}}
+{"id": "test_165", "split": "test", "family": "class", "sub": "", "text": "We are in the gym now; go to the chair", "gt": {"target": "office chair", "room": null, "time": {"kind": "now"}}}
+{"id": "test_166", "split": "test", "family": "attribute", "sub": "", "text": "We are in the living room now; go to the green bottle", "gt": {"target": "green bottle", "room": null, "time": {"kind": "now"}}}
+{"id": "test_167", "split": "test", "family": "spatial", "sub": "", "text": "Bring me to the tablet located in the living room", "gt": {"target": "tablet", "room": "living room", "time": {"kind": "now"}}}
+{"id": "test_168", "split": "test", "family": "indirect", "sub": "", "text": "The washed glasses must be put to drain", "gt": {"target": "dish rack", "room": null, "time": {"kind": "now"}}}
+{"id": "test_169", "split": "test", "family": "spatiotemporal", "sub": "before_yesterday", "text": "Take me to where the chair was the day before yesterday", "gt": {"target": "office chair", "room": null, "time": {"kind": "days_ago", "k": 2}}}
+{"id": "test_170", "split": "test", "family": "class", "sub": "", "text": "Drive me to the orange basket, please", "gt": {"target": "orange basket", "room": null, "time": {"kind": "now"}}}
+{"id": "test_171", "split": "test", "family": "attribute", "sub": "", "text": "Drive me to the orange basket, please", "gt": {"target": "orange basket", "room": null, "time": {"kind": "now"}}}
+{"id": "test_172", "split": "test", "family": "spatial", "sub": "", "text": "Bring me to the barbell located in the bedroom", "gt": {"target": "barbell", "room": "bedroom", "time": {"kind": "now"}}}
+{"id": "test_173", "split": "test", "family": "indirect", "sub": "", "text": "I'd like to read my e-book on the tablet", "gt": {"target": "tablet", "room": null, "time": {"kind": "now"}}}
+{"id": "test_174", "split": "test", "family": "spatiotemporal", "sub": "days_ago", "text": "Bring me to the place the exercise ball stood 3 days ago", "gt": {"target": "exercise ball", "room": null, "time": {"kind": "days_ago", "k": 3}}}
+{"id": "test_175", "split": "test", "family": "class", "sub": "", "text": "Could we go see the green bottle?", "gt": {"target": "green bottle", "room": null, "time": {"kind": "now"}}}
+{"id": "test_176", "split": "test", "family": "attribute", "sub": "", "text": "We are in the living room now; go to the blue box", "gt": {"target": "blue box", "room": null, "time": {"kind": "now"}}}
+{"id": "test_177", "split": "test", "family": "spatial", "sub": "", "text": "Find the vase inside the bedroom", "gt": {"target": "vase", "room": "bedroom", "time": {"kind": "now"}}}
+{"id": "test_178", "split": "test", "family": "indirect", "sub": "", "text": "Let me get a clean towel from the white basket", "gt": {"target": "white basket", "room": null, "time": {"kind": "now"}}}
+{"id": "test_179", "split": "test", "family": "spatiotemporal", "sub": "days_ago", "text": "Bring me to the place the kitchen utensils stood 2 days ago", "gt": {"target": "kitchen utensils", "room": null, "time": {"kind": "days_ago", "k": 2}}}
+{"id": "test_180", "split": "test", "family": "class", "sub": "", "text": "We are in the bedroom now; go to the exercise ball", "gt": {"target": "exercise ball", "room": null, "time": {"kind": "now"}}}
+{"id": "test_181", "split": "test", "family": "attribute", "sub": "", "text": "We are in the living room now; go to the orange basket", "gt": {"target": "orange basket", "room": null, "time": {"kind": "now"}}}
+{"id": "test_182", "split": "test", "family": "spatial", "sub": "", "text": "Bring me to the exercise ball located in the family room", "gt": {"target": "exercise ball", "room": "family room", "time": {"kind": "now"}}}
+{"id": "test_183", "split": "test", "family": "indirect", "sub": "", "text": "My blood pressure monitor is stored in the red crate", "gt": {"target": "red box", "room": null, "time": {"kind": "now"}}}
+{"id": "test_184", "split": "test", "family": "spatiotemporal", "sub": "return", "text": "Is the red box back where it usually is? Go there", "gt": {"target": "red box", "room": null, "time": {"kind": "now"}}}
+{"id": "test_185", "split": "test", "family": "class", "sub": "", "text": "We are in the gym now; go to the tablet", "gt": {"target": "tablet", "room": null, "time": {"kind": "now"}}}
+{"id": "test_186", "split": "test", "family": "attribute", "sub": "", "text": "Could we go see the white basket?", "gt": {"target": "white basket", "room": null, "time": {"kind": "now"}}}
+{"id": "test_187", "split": "test", "family": "spatial", "sub": "", "text": "Drive to the bedroom and find the yellow bottle", "gt": {"target": "yellow bottle", "room": "bedroom", "time": {"kind": "now"}}}
+{"id": "test_188", "split": "test", "family": "indirect", "sub": "", "text": "Where is the green bottle of alcohol gel?", "gt": {"target": "green bottle", "room": null, "time": {"kind": "now"}}}
+{"id": "test_189", "split": "test", "family": "spatiotemporal", "sub": "return", "text": "Is the blue box back where it usually is? Go there", "gt": {"target": "blue box", "room": null, "time": {"kind": "now"}}}
+{"id": "test_190", "split": "test", "family": "class", "sub": "", "text": "Bring me close to the vase", "gt": {"target": "vase", "room": null, "time": {"kind": "now"}}}
+{"id": "test_191", "split": "test", "family": "attribute", "sub": "", "text": "Could we go see the yellow bottle?", "gt": {"target": "yellow bottle", "room": null, "time": {"kind": "now"}}}
+{"id": "test_192", "split": "test", "family": "spatial", "sub": "", "text": "Drive to the gym and find the white basket", "gt": {"target": "white basket", "room": "gym", "time": {"kind": "now"}}}
+{"id": "test_193", "split": "test", "family": "indirect", "sub": "", "text": "The spare keys are in the blue box", "gt": {"target": "blue box", "room": null, "time": {"kind": "now"}}}
+{"id": "test_194", "split": "test", "family": "spatiotemporal", "sub": "return", "text": "Take me to the vase; it should be back in its normal place", "gt": {"target": "vase", "room": null, "time": {"kind": "now"}}}
+{"id": "test_195", "split": "test", "family": "class", "sub": "", "text": "Could we go see the barbell?", "gt": {"target": "barbell", "room": null, "time": {"kind": "now"}}}
+{"id": "test_196", "split": "test", "family": "attribute", "sub": "", "text": "Drive me to the green bottle, please", "gt": {"target": "green bottle", "room": null, "time": {"kind": "now"}}}
+{"id": "test_197", "split": "test", "family": "spatial", "sub": "", "text": "Find the spice box inside the living room", "gt": {"target": "seasoning box", "room": "living room", "time": {"kind": "now"}}}
+{"id": "test_198", "split": "test", "family": "indirect", "sub": "", "text": "Find a place where my nurse can sit", "gt": {"target": "office chair", "room": null, "time": {"kind": "now"}}}
+{"id": "test_199", "split": "test", "family": "spatiotemporal", "sub": "return", "text": "Is the barbell back where it usually is? Go there", "gt": {"target": "barbell", "room": null, "time": {"kind": "now"}}}
+{"id": "pil_d3_000", "split": "piloto", "family": "class", "sub": "", "text": "Take me to the spice box", "gt": {"target": "seasoning box", "room": null, "time": {"kind": "now"}}}
+{"id": "pil_d3_001", "split": "piloto", "family": "attribute", "sub": "", "text": "Take me to the yellow bottle", "gt": {"target": "yellow bottle", "room": null, "time": {"kind": "now"}}}
+{"id": "pil_d3_002", "split": "piloto", "family": "spatial", "sub": "", "text": "Take me to the dish rack in the gym", "gt": {"target": "dish rack", "room": "gym", "time": {"kind": "now"}}}
+{"id": "pil_d3_003", "split": "piloto", "family": "indirect", "sub": "", "text": "I need a clean plate", "gt": {"target": "dish rack", "room": null, "time": {"kind": "now"}}}
+{"id": "pil_d3_004", "split": "piloto", "family": "spatiotemporal", "sub": "k_days_ago", "text": "Take me to where the tablet was 2 days ago", "gt": {"target": "tablet", "room": null, "time": {"kind": "days_ago", "k": 2}}}
+{"id": "pil_d3_005", "split": "piloto", "family": "class", "sub": "", "text": "Go to the blue box", "gt": {"target": "blue box", "room": null, "time": {"kind": "now"}}}
+{"id": "pil_d3_006", "split": "piloto", "family": "attribute", "sub": "", "text": "Take me to the orange basket", "gt": {"target": "orange basket", "room": null, "time": {"kind": "now"}}}
+{"id": "pil_d3_007", "split": "piloto", "family": "spatial", "sub": "", "text": "Take me to the white basket in the bedroom", "gt": {"target": "white basket", "room": "bedroom", "time": {"kind": "now"}}}
+{"id": "pil_d3_008", "split": "piloto", "family": "indirect", "sub": "", "text": "My medicines are in the red box", "gt": {"target": "red box", "room": null, "time": {"kind": "now"}}}
+{"id": "pil_d3_009", "split": "piloto", "family": "spatiotemporal", "sub": "yesterday", "text": "Take me to where the blue box was yesterday", "gt": {"target": "blue box", "room": null, "time": {"kind": "yesterday"}}}
+{"id": "pil_d3_010", "split": "piloto", "family": "class", "sub": "", "text": "Go to the dish rack", "gt": {"target": "dish rack", "room": null, "time": {"kind": "now"}}}
+{"id": "pil_d3_011", "split": "piloto", "family": "attribute", "sub": "", "text": "Take me to the red box", "gt": {"target": "red box", "room": null, "time": {"kind": "now"}}}
+{"id": "pil_d3_012", "split": "piloto", "family": "spatial", "sub": "", "text": "Take me to the utensil holder in the living room", "gt": {"target": "kitchen utensils", "room": "living room", "time": {"kind": "now"}}}
+{"id": "pil_d3_013", "split": "piloto", "family": "indirect", "sub": "", "text": "I need the hand sanitizer", "gt": {"target": "green bottle", "room": null, "time": {"kind": "now"}}}
+{"id": "pil_d3_014", "split": "piloto", "family": "spatiotemporal", "sub": "k_days_ago", "text": "Take me to where the barbell was 2 days ago", "gt": {"target": "barbell", "room": null, "time": {"kind": "days_ago", "k": 2}}}
+{"id": "pil_d3_015", "split": "piloto", "family": "class", "sub": "", "text": "Go to the orange basket", "gt": {"target": "orange basket", "room": null, "time": {"kind": "now"}}}
+{"id": "pil_d3_016", "split": "piloto", "family": "attribute", "sub": "", "text": "Take me to the white basket", "gt": {"target": "white basket", "room": null, "time": {"kind": "now"}}}
+{"id": "pil_d3_017", "split": "piloto", "family": "spatial", "sub": "", "text": "Take me to the yellow bottle in the kitchen", "gt": {"target": "yellow bottle", "room": "kitchen", "time": {"kind": "now"}}}
+{"id": "pil_d3_018", "split": "piloto", "family": "indirect", "sub": "", "text": "I want to do some pilates exercises", "gt": {"target": "exercise ball", "room": null, "time": {"kind": "now"}}}
+{"id": "pil_d3_019", "split": "piloto", "family": "spatiotemporal", "sub": "habit", "text": "Take me to where the spice box is usually kept", "gt": {"target": "seasoning box", "room": null, "time": {"kind": "usual"}}}
+{"id": "pil_d3_020", "split": "piloto", "family": "class", "sub": "", "text": "Go to the green bottle", "gt": {"target": "green bottle", "room": null, "time": {"kind": "now"}}}
+{"id": "pil_d3_021", "split": "piloto", "family": "attribute", "sub": "", "text": "Take me to the blue box", "gt": {"target": "blue box", "room": null, "time": {"kind": "now"}}}
+{"id": "pil_d3_022", "split": "piloto", "family": "spatial", "sub": "", "text": "Take me to the chair in the kitchen", "gt": {"target": "office chair", "room": "kitchen", "time": {"kind": "now"}}}
+{"id": "pil_d3_023", "split": "piloto", "family": "indirect", "sub": "", "text": "I keep my chargers in the blue box", "gt": {"target": "blue box", "room": null, "time": {"kind": "now"}}}
+{"id": "pil_d3_024", "split": "piloto", "family": "spatiotemporal", "sub": "k_days_ago", "text": "Take me to where the exercise ball was 2 days ago", "gt": {"target": "exercise ball", "room": null, "time": {"kind": "days_ago", "k": 2}}}
+{"id": "pil_d3_025", "split": "piloto", "family": "class", "sub": "", "text": "Take me to the chair", "gt": {"target": "office chair", "room": null, "time": {"kind": "now"}}}
+{"id": "pil_d3_026", "split": "piloto", "family": "attribute", "sub": "", "text": "Take me to the green bottle", "gt": {"target": "green bottle", "room": null, "time": {"kind": "now"}}}
+{"id": "pil_d3_027", "split": "piloto", "family": "spatial", "sub": "", "text": "Take me to the exercise ball in the bedroom", "gt": {"target": "exercise ball", "room": "bedroom", "time": {"kind": "now"}}}
+{"id": "pil_d3_028", "split": "piloto", "family": "indirect", "sub": "", "text": "I would like to lift some weights", "gt": {"target": "barbell", "room": null, "time": {"kind": "now"}}}
+{"id": "pil_d3_029", "split": "piloto", "family": "spatiotemporal", "sub": "return", "text": "Is the chair back in its usual place? Take me there", "gt": {"target": "office chair", "room": null, "time": {"kind": "now"}}}
+{"id": "pil_d3_030", "split": "piloto", "family": "class", "sub": "", "text": "Go to the barbell", "gt": {"target": "barbell", "room": null, "time": {"kind": "now"}}}
+{"id": "pil_d3_031", "split": "piloto", "family": "attribute", "sub": "", "text": "Take me to the yellow bottle", "gt": {"target": "yellow bottle", "room": null, "time": {"kind": "now"}}}
+{"id": "pil_d3_032", "split": "piloto", "family": "spatial", "sub": "", "text": "Take me to the vase in the kitchen", "gt": {"target": "vase", "room": "kitchen", "time": {"kind": "now"}}}
+{"id": "pil_d3_033", "split": "piloto", "family": "indirect", "sub": "", "text": "I am thirsty, where is my water bottle?", "gt": {"target": "yellow bottle", "room": null, "time": {"kind": "now"}}}
+{"id": "pil_d3_034", "split": "piloto", "family": "spatiotemporal", "sub": "habit", "text": "Take me to where the white basket is usually kept", "gt": {"target": "white basket", "room": null, "time": {"kind": "usual"}}}
+{"id": "pil_d3_035", "split": "piloto", "family": "class", "sub": "", "text": "Go to the trash can", "gt": {"target": "trash can", "room": null, "time": {"kind": "now"}}}
+{"id": "pil_d3_036", "split": "piloto", "family": "attribute", "sub": "", "text": "Take me to the blue box", "gt": {"target": "blue box", "room": null, "time": {"kind": "now"}}}
+{"id": "pil_d3_037", "split": "piloto", "family": "spatial", "sub": "", "text": "Take me to the spice box in the living room", "gt": {"target": "seasoning box", "room": "living room", "time": {"kind": "now"}}}
+{"id": "pil_d3_038", "split": "piloto", "family": "indirect", "sub": "", "text": "My visitor needs somewhere to sit", "gt": {"target": "office chair", "room": null, "time": {"kind": "now"}}}
+{"id": "pil_d3_039", "split": "piloto", "family": "spatiotemporal", "sub": "yesterday", "text": "Take me to where the white basket was yesterday", "gt": {"target": "white basket", "room": null, "time": {"kind": "yesterday"}}}
+{"id": "pil_d3_040", "split": "piloto", "family": "class", "sub": "", "text": "Go to the white basket", "gt": {"target": "white basket", "room": null, "time": {"kind": "now"}}}
+{"id": "pil_d3_041", "split": "piloto", "family": "attribute", "sub": "", "text": "Take me to the orange basket", "gt": {"target": "orange basket", "room": null, "time": {"kind": "now"}}}
+{"id": "pil_d3_042", "split": "piloto", "family": "spatial", "sub": "", "text": "Take me to the barbell in the living room", "gt": {"target": "barbell", "room": "living room", "time": {"kind": "now"}}}
+{"id": "pil_d3_043", "split": "piloto", "family": "indirect", "sub": "", "text": "These flowers need water, take me to them", "gt": {"target": "vase", "room": null, "time": {"kind": "now"}}}
+{"id": "pil_d3_044", "split": "piloto", "family": "spatiotemporal", "sub": "return", "text": "Is the blue box back in its usual place? Take me there", "gt": {"target": "blue box", "room": null, "time": {"kind": "now"}}}
+{"id": "pil_d3_045", "split": "piloto", "family": "class", "sub": "", "text": "Go to the yellow bottle", "gt": {"target": "yellow bottle", "room": null, "time": {"kind": "now"}}}
+{"id": "pil_d3_046", "split": "piloto", "family": "attribute", "sub": "", "text": "Take me to the red box", "gt": {"target": "red box", "room": null, "time": {"kind": "now"}}}
+{"id": "pil_d3_047", "split": "piloto", "family": "spatial", "sub": "", "text": "Take me to the red box in the living room", "gt": {"target": "red box", "room": "living room", "time": {"kind": "now"}}}
+{"id": "pil_d3_048", "split": "piloto", "family": "indirect", "sub": "", "text": "I need a ladle to serve the soup", "gt": {"target": "kitchen utensils", "room": null, "time": {"kind": "now"}}}
+{"id": "pil_d3_049", "split": "piloto", "family": "spatiotemporal", "sub": "return", "text": "Is the red box back in its usual place? Take me there", "gt": {"target": "red box", "room": null, "time": {"kind": "now"}}}
+{"id": "pil_d3_050", "split": "piloto", "family": "class", "sub": "", "text": "Go to the vase", "gt": {"target": "vase", "room": null, "time": {"kind": "now"}}}
+{"id": "pil_d3_051", "split": "piloto", "family": "attribute", "sub": "", "text": "Take me to the green bottle", "gt": {"target": "green bottle", "room": null, "time": {"kind": "now"}}}
+{"id": "pil_d3_052", "split": "piloto", "family": "spatial", "sub": "", "text": "Take me to the tablet in the kitchen", "gt": {"target": "tablet", "room": "kitchen", "time": {"kind": "now"}}}
+{"id": "pil_d3_053", "split": "piloto", "family": "indirect", "sub": "", "text": "I need to put my dirty clothes away", "gt": {"target": "orange basket", "room": null, "time": {"kind": "now"}}}
+{"id": "pil_d3_054", "split": "piloto", "family": "spatiotemporal", "sub": "return", "text": "Is the vase back in its usual place? Take me there", "gt": {"target": "vase", "room": null, "time": {"kind": "now"}}}
+{"id": "pil_d3_055", "split": "piloto", "family": "class", "sub": "", "text": "Take me to the kitchen utensils", "gt": {"target": "kitchen utensils", "room": null, "time": {"kind": "now"}}}
+{"id": "pil_d3_056", "split": "piloto", "family": "attribute", "sub": "", "text": "Take me to the white basket", "gt": {"target": "white basket", "room": null, "time": {"kind": "now"}}}
+{"id": "pil_d3_057", "split": "piloto", "family": "spatial", "sub": "", "text": "Take me to the orange basket in the family room", "gt": {"target": "orange basket", "room": "family room", "time": {"kind": "now"}}}
+{"id": "pil_d3_058", "split": "piloto", "family": "indirect", "sub": "", "text": "Where did I leave the clean towels?", "gt": {"target": "white basket", "room": null, "time": {"kind": "now"}}}
+{"id": "pil_d3_059", "split": "piloto", "family": "spatiotemporal", "sub": "habit", "text": "Take me to where the green bottle is usually kept", "gt": {"target": "green bottle", "room": null, "time": {"kind": "usual"}}}

@@ -1,0 +1,656 @@
+{
+ "melhor_no_dev": "P2",
+ "tabela": [
+  {
+   "conjunto": "dev",
+   "variante": "P0",
+   "n": 100,
+   "respondidas": 100,
+   "json": 98,
+   "alvo": 75,
+   "comodo": 21,
+   "tempo": 70,
+   "completa": 17,
+   "completa_g": 75,
+   "truncado": 0,
+   "ic_completa_g": [
+    0.657,
+    0.825
+   ]
+  },
+  {
+   "conjunto": "dev",
+   "variante": "P1",
+   "n": 100,
+   "respondidas": 100,
+   "json": 100,
+   "alvo": 77,
+   "comodo": 78,
+   "tempo": 88,
+   "completa": 56,
+   "completa_g": 77,
+   "truncado": 0,
+   "ic_completa_g": [
+    0.678,
+    0.842
+   ]
+  },
+  {
+   "conjunto": "dev",
+   "variante": "P2",
+   "n": 100,
+   "respondidas": 100,
+   "json": 99,
+   "alvo": 78,
+   "comodo": 47,
+   "tempo": 74,
+   "completa": 32,
+   "completa_g": 78,
+   "truncado": 0,
+   "ic_completa_g": [
+    0.689,
+    0.85
+   ]
+  },
+  {
+   "conjunto": "dev",
+   "variante": "P12",
+   "n": 100,
+   "respondidas": 100,
+   "json": 99,
+   "alvo": 78,
+   "comodo": 80,
+   "tempo": 92,
+   "completa": 59,
+   "completa_g": 78,
+   "truncado": 0,
+   "ic_completa_g": [
+    0.689,
+    0.85
+   ]
+  },
+  {
+   "conjunto": "dev",
+   "variante": "P3b",
+   "n": 100,
+   "respondidas": 100,
+   "json": 99,
+   "alvo": 76,
+   "comodo": 62,
+   "tempo": 90,
+   "completa": 46,
+   "completa_g": 76,
+   "truncado": 0,
+   "ic_completa_g": [
+    0.668,
+    0.833
+   ]
+  },
+  {
+   "conjunto": "dev",
+   "variante": "P4",
+   "n": 100,
+   "respondidas": 100,
+   "json": 73,
+   "alvo": 55,
+   "comodo": 73,
+   "tempo": 68,
+   "completa": 54,
+   "completa_g": 55,
+   "truncado": 27,
+   "ic_completa_g": [
+    0.452,
+    0.644
+   ]
+  },
+  {
+   "conjunto": "dev",
+   "variante": "P5b",
+   "n": 100,
+   "respondidas": 100,
+   "json": 27,
+   "alvo": 21,
+   "comodo": 16,
+   "tempo": 27,
+   "completa": 14,
+   "completa_g": 21,
+   "truncado": 0,
+   "ic_completa_g": [
+    0.142,
+    0.3
+   ]
+  },
+  {
+   "conjunto": "dev",
+   "variante": "P5c",
+   "n": 100,
+   "respondidas": 100,
+   "json": 100,
+   "alvo": 68,
+   "comodo": 51,
+   "tempo": 60,
+   "completa": 17,
+   "completa_g": 68,
+   "truncado": 0,
+   "ic_completa_g": [
+    0.583,
+    0.763
+   ]
+  },
+  {
+   "conjunto": "dev",
+   "variante": "P5d",
+   "n": 100,
+   "respondidas": 100,
+   "json": 89,
+   "alvo": 66,
+   "comodo": 26,
+   "tempo": 63,
+   "completa": 15,
+   "completa_g": 66,
+   "truncado": 0,
+   "ic_completa_g": [
+    0.563,
+    0.745
+   ]
+  },
+  {
+   "conjunto": "dev",
+   "variante": "P5e",
+   "n": 100,
+   "respondidas": 100,
+   "json": 100,
+   "alvo": 76,
+   "comodo": 29,
+   "tempo": 31,
+   "completa": 13,
+   "completa_g": 76,
+   "truncado": 0,
+   "ic_completa_g": [
+    0.668,
+    0.833
+   ]
+  },
+  {
+   "conjunto": "test",
+   "variante": "P0",
+   "n": 200,
+   "respondidas": 200,
+   "json": 200,
+   "alvo": 154,
+   "comodo": 68,
+   "tempo": 146,
+   "completa": 50,
+   "completa_g": 154,
+   "truncado": 0,
+   "ic_completa_g": [
+    0.707,
+    0.823
+   ]
+  },
+  {
+   "conjunto": "test",
+   "variante": "P1",
+   "n": 200,
+   "respondidas": 200,
+   "json": 200,
+   "alvo": 157,
+   "comodo": 166,
+   "tempo": 180,
+   "completa": 116,
+   "completa_g": 157,
+   "truncado": 0,
+   "ic_completa_g": [
+    0.723,
+    0.836
+   ]
+  },
+  {
+   "conjunto": "test",
+   "variante": "P2",
+   "n": 200,
+   "respondidas": 200,
+   "json": 199,
+   "alvo": 159,
+   "comodo": 125,
+   "tempo": 131,
+   "completa": 71,
+   "completa_g": 159,
+   "truncado": 0,
+   "ic_completa_g": [
+    0.734,
+    0.845
+   ]
+  },
+  {
+   "conjunto": "test",
+   "variante": "P12",
+   "n": 200,
+   "respondidas": 200,
+   "json": 200,
+   "alvo": 158,
+   "comodo": 171,
+   "tempo": 183,
+   "completa": 121,
+   "completa_g": 158,
+   "truncado": 0,
+   "ic_completa_g": [
+    0.728,
+    0.841
+   ]
+  },
+  {
+   "conjunto": "test",
+   "variante": "P3b",
+   "n": 200,
+   "respondidas": 200,
+   "json": 199,
+   "alvo": 155,
+   "comodo": 127,
+   "tempo": 175,
+   "completa": 100,
+   "completa_g": 155,
+   "truncado": 0,
+   "ic_completa_g": [
+    0.712,
+    0.827
+   ]
+  },
+  {
+   "conjunto": "test",
+   "variante": "P4",
+   "n": 200,
+   "respondidas": 200,
+   "json": 135,
+   "alvo": 110,
+   "comodo": 134,
+   "tempo": 128,
+   "completa": 103,
+   "completa_g": 110,
+   "truncado": 63,
+   "ic_completa_g": [
+    0.481,
+    0.617
+   ]
+  },
+  {
+   "conjunto": "test",
+   "variante": "P5b",
+   "n": 200,
+   "respondidas": 200,
+   "json": 34,
+   "alvo": 29,
+   "comodo": 10,
+   "tempo": 30,
+   "completa": 8,
+   "completa_g": 29,
+   "truncado": 0,
+   "ic_completa_g": [
+    0.103,
+    0.2
+   ]
+  },
+  {
+   "conjunto": "test",
+   "variante": "P5c",
+   "n": 200,
+   "respondidas": 200,
+   "json": 200,
+   "alvo": 147,
+   "comodo": 105,
+   "tempo": 127,
+   "completa": 49,
+   "completa_g": 147,
+   "truncado": 0,
+   "ic_completa_g": [
+    0.67,
+    0.791
+   ]
+  },
+  {
+   "conjunto": "test",
+   "variante": "P5d",
+   "n": 200,
+   "respondidas": 200,
+   "json": 183,
+   "alvo": 138,
+   "comodo": 56,
+   "tempo": 148,
+   "completa": 36,
+   "completa_g": 138,
+   "truncado": 0,
+   "ic_completa_g": [
+    0.623,
+    0.75
+   ]
+  },
+  {
+   "conjunto": "test",
+   "variante": "P5e",
+   "n": 200,
+   "respondidas": 200,
+   "json": 200,
+   "alvo": 153,
+   "comodo": 55,
+   "tempo": 68,
+   "completa": 25,
+   "completa_g": 153,
+   "truncado": 0,
+   "ic_completa_g": [
+    0.702,
+    0.818
+   ]
+  },
+  {
+   "conjunto": "piloto",
+   "variante": "P0",
+   "n": 60,
+   "respondidas": 60,
+   "json": 58,
+   "alvo": 45,
+   "comodo": 12,
+   "tempo": 35,
+   "completa": 11,
+   "completa_g": 45,
+   "truncado": 0,
+   "ic_completa_g": [
+    0.628,
+    0.842
+   ]
+  },
+  {
+   "conjunto": "piloto",
+   "variante": "P1",
+   "n": 60,
+   "respondidas": 60,
+   "json": 60,
+   "alvo": 46,
+   "comodo": 54,
+   "tempo": 52,
+   "completa": 39,
+   "completa_g": 46,
+   "truncado": 0,
+   "ic_completa_g": [
+    0.646,
+    0.856
+   ]
+  },
+  {
+   "conjunto": "piloto",
+   "variante": "P2",
+   "n": 60,
+   "respondidas": 60,
+   "json": 58,
+   "alvo": 47,
+   "comodo": 30,
+   "tempo": 37,
+   "completa": 18,
+   "completa_g": 47,
+   "truncado": 0,
+   "ic_completa_g": [
+    0.664,
+    0.869
+   ]
+  },
+  {
+   "conjunto": "piloto",
+   "variante": "P12",
+   "n": 60,
+   "respondidas": 60,
+   "json": 59,
+   "alvo": 46,
+   "comodo": 54,
+   "tempo": 55,
+   "completa": 41,
+   "completa_g": 46,
+   "truncado": 0,
+   "ic_completa_g": [
+    0.646,
+    0.856
+   ]
+  },
+  {
+   "conjunto": "piloto",
+   "variante": "P3b",
+   "n": 60,
+   "respondidas": 60,
+   "json": 60,
+   "alvo": 45,
+   "comodo": 42,
+   "tempo": 56,
+   "completa": 33,
+   "completa_g": 45,
+   "truncado": 0,
+   "ic_completa_g": [
+    0.628,
+    0.842
+   ]
+  },
+  {
+   "conjunto": "piloto",
+   "variante": "P4",
+   "n": 60,
+   "respondidas": 60,
+   "json": 44,
+   "alvo": 37,
+   "comodo": 43,
+   "tempo": 42,
+   "completa": 34,
+   "completa_g": 37,
+   "truncado": 14,
+   "ic_completa_g": [
+    0.49,
+    0.729
+   ]
+  },
+  {
+   "conjunto": "piloto",
+   "variante": "P5b",
+   "n": 60,
+   "respondidas": 60,
+   "json": 14,
+   "alvo": 13,
+   "comodo": 8,
+   "tempo": 14,
+   "completa": 8,
+   "completa_g": 13,
+   "truncado": 0,
+   "ic_completa_g": [
+    0.131,
+    0.336
+   ]
+  },
+  {
+   "conjunto": "piloto",
+   "variante": "P5c",
+   "n": 60,
+   "respondidas": 60,
+   "json": 60,
+   "alvo": 44,
+   "comodo": 35,
+   "tempo": 31,
+   "completa": 14,
+   "completa_g": 44,
+   "truncado": 0,
+   "ic_completa_g": [
+    0.61,
+    0.829
+   ]
+  },
+  {
+   "conjunto": "piloto",
+   "variante": "P5d",
+   "n": 60,
+   "respondidas": 60,
+   "json": 57,
+   "alvo": 43,
+   "comodo": 15,
+   "tempo": 40,
+   "completa": 13,
+   "completa_g": 43,
+   "truncado": 0,
+   "ic_completa_g": [
+    0.592,
+    0.815
+   ]
+  },
+  {
+   "conjunto": "piloto",
+   "variante": "P5e",
+   "n": 60,
+   "respondidas": 60,
+   "json": 58,
+   "alvo": 45,
+   "comodo": 17,
+   "tempo": 12,
+   "completa": 5,
+   "completa_g": 45,
+   "truncado": 0,
+   "ic_completa_g": [
+    0.628,
+    0.842
+   ]
+  }
+ ],
+ "contra_P0_no_test": [
+  {
+   "variante": "P1",
+   "melhora": 3,
+   "piora": 0,
+   "p": 0.25,
+   "p_holm": 0.9912
+  },
+  {
+   "variante": "P2",
+   "melhora": 7,
+   "piora": 2,
+   "p": 0.1797,
+   "p_holm": 0.8984
+  },
+  {
+   "variante": "P12",
+   "melhora": 4,
+   "piora": 0,
+   "p": 0.125,
+   "p_holm": 0.75
+  },
+  {
+   "variante": "P3b",
+   "melhora": 5,
+   "piora": 4,
+   "p": 1.0,
+   "p_holm": 1.0
+  },
+  {
+   "variante": "P4",
+   "melhora": 0,
+   "piora": 44,
+   "p": 0.0,
+   "p_holm": 0.0
+  },
+  {
+   "variante": "P5b",
+   "melhora": 0,
+   "piora": 125,
+   "p": 0.0,
+   "p_holm": 0.0
+  },
+  {
+   "variante": "P5c",
+   "melhora": 10,
+   "piora": 17,
+   "p": 0.2478,
+   "p_holm": 0.9912
+  },
+  {
+   "variante": "P5d",
+   "melhora": 2,
+   "piora": 18,
+   "p": 0.0004,
+   "p_holm": 0.0028
+  },
+  {
+   "variante": "P5e",
+   "melhora": 1,
+   "piora": 2,
+   "p": 1.0,
+   "p_holm": 1.0
+  }
+ ],
+ "por_familia_test": {
+  "P0": {
+   "class": "34/40",
+   "attribute": "33/40",
+   "spatial": "35/40",
+   "indirect": "17/40",
+   "spatiotemporal": "35/40"
+  },
+  "P1": {
+   "class": "34/40",
+   "attribute": "33/40",
+   "spatial": "35/40",
+   "indirect": "20/40",
+   "spatiotemporal": "35/40"
+  },
+  "P2": {
+   "class": "34/40",
+   "attribute": "33/40",
+   "spatial": "35/40",
+   "indirect": "23/40",
+   "spatiotemporal": "34/40"
+  },
+  "P12": {
+   "class": "34/40",
+   "attribute": "33/40",
+   "spatial": "35/40",
+   "indirect": "21/40",
+   "spatiotemporal": "35/40"
+  },
+  "P3b": {
+   "class": "34/40",
+   "attribute": "33/40",
+   "spatial": "35/40",
+   "indirect": "21/40",
+   "spatiotemporal": "32/40"
+  },
+  "P4": {
+   "class": "22/40",
+   "attribute": "22/40",
+   "spatial": "27/40",
+   "indirect": "14/40",
+   "spatiotemporal": "25/40"
+  },
+  "P5b": {
+   "class": "3/40",
+   "attribute": "1/40",
+   "spatial": "8/40",
+   "indirect": "0/40",
+   "spatiotemporal": "17/40"
+  },
+  "P5c": {
+   "class": "32/40",
+   "attribute": "33/40",
+   "spatial": "30/40",
+   "indirect": "24/40",
+   "spatiotemporal": "28/40"
+  },
+  "P5d": {
+   "class": "34/40",
+   "attribute": "33/40",
+   "spatial": "35/40",
+   "indirect": "16/40",
+   "spatiotemporal": "20/40"
+  },
+  "P5e": {
+   "class": "34/40",
+   "attribute": "33/40",
+   "spatial": "35/40",
+   "indirect": "16/40",
+   "spatiotemporal": "35/40"
+  }
+ },
+ "faixa_formatacao_test": [
+  29,
+  154
+ ]
+}

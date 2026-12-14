@@ -1,0 +1,33 @@
+# Protocolo v2 com a NARA (cadeira de rodas do GIPAR), fixado antes de qualquer resposta do Molmo3 e antes da previa com a NARA.
+# Historico: a primeira versao do protocolo usava um robo generico circular (raio 0,20 m). A troca do robo mudou so o que depende
+# da geometria dele: criterio de distancia, aproximacao, partidas, numero de vistas e limite de tempo.
+robo: "NARA, modelo de GIPAR/noblenara (commit bc4a602) com as adaptacoes descritas no README"
+pergunta: "Em uma VLA hierarquica com Nav2, quanto a ancoragem (Molmo3), a forma de usar a memoria e as preferencias do usuario contribuem para o sucesso da navegacao por linguagem?"
+# 0,80 m entre o contorno da cadeira e o contorno do objeto. Equivale ao criterio da v1: 1,0 m a partir do centro de um robo de raio 0,20 m.
+criterio: {max_dist_m: 0.8, max_bearing_deg: 35, timeout_s: 180}
+partida_min_m: 3.0
+memorias: [1, 2, 3]       # sementes das patrulhas; a memoria 0 e so de desenvolvimento
+n_vistas: 6               # a cada 60 graus; a camera tem 110 graus de campo horizontal
+giro: "partidas e locais de observacao ficam onde a cadeira consegue girar 360 graus sem colidir"
+top_m: 10                 # v1 usou 5; a ablacao exploratoria da v1 indicou ganho com mais quadros
+standoff_m: 0.5           # da frente da cadeira ate o ponto do objeto (v1: 0,7 m do centro, ou 0,5 m da borda)
+limiar: {yoloe: 0.10, molmo3: 0.5, oraculo: 0.0}   # YOLOE: valor da v1; Molmo3: probabilidade de presenca > 0,5
+alvo: "Qwen3-4B-Instruct-2507, resposta livre, o mesmo alvo para todos os metodos"
+metodos:
+  sem_memoria: [yoloe, molmo3, oraculo]        # 6 vistas na partida
+  rag_pose: [clip]                             # pose do quadro mais similar
+  rag_ancorado: [yoloe, molmo3, oraculo]       # melhor ancoragem entre os 10 quadros
+  dois_estagios: [yoloe, molmo3, oraculo]      # vai a pose recuperada, observa 6 vistas e ancora
+  agente_legendas: [molmo3_qwen3]              # legendas + agente iterativo (ate 3 rodadas), no estilo do ReMEmbR
+hipoteses:                # comparacoes confirmatorias, pareadas, com correcao de Holm
+  H1: "rag_ancorado/molmo3 > rag_pose"
+  H2: "rag_ancorado/molmo3 > rag_ancorado/yoloe"
+  H3: "dois_estagios/molmo3 > rag_ancorado/molmo3"
+  H4: "rag_ancorado/molmo3 > agente_legendas"
+  H5: "preferencias: filtro+contexto > so filtro, nas consultas em que a preferencia muda com a tarefa"
+analise: "diferenca pareada com IC por reamostragem de alvos; teste de permutacao por alvo; oraculo e descritivo (limite superior, nao e o Molmo3)"
+preferencias:             # comparativo com a memoria do TFM (Fagoaga Ariztegui, VIU, 2026)
+  pontuacao: "(1-w)*semantica + w*contexto; contexto = fracao de coincidencia de usuario, local, tarefa e objetivo"
+  variantes: {A: "so semantica", B: "so filtro de usuario", C: "so contexto", D: "filtro + contexto"}
+  w: 0.10                 # valor do TFM; a curva de w e descritiva, e o ajuste usa so o usuario U00
+  sucesso: "a memoria de topo indica o comodo preferido e a meta chega a essa instancia do objeto"

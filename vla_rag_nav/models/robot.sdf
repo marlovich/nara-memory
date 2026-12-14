@@ -1,0 +1,52 @@
+<?xml version="1.0"?>
+<!-- Robo de servico diferencial: base circular (r = 0,20 m), LiDAR 2D e camera RGB-D a 1,0 m. -->
+<sdf version="1.9">
+  <model name="service_robot">
+    <link name="base_link">
+      <pose>0 0 0.08 0 0 0</pose>
+      <inertial><mass>12</mass><inertia><ixx>0.2</ixx><iyy>0.2</iyy><izz>0.25</izz></inertia></inertial>
+      <collision name="c"><pose>0 0 0.03 0 0 0</pose><geometry><cylinder><radius>0.20</radius><length>0.12</length></cylinder></geometry></collision>
+      <visual name="v"><pose>0 0 0.03 0 0 0</pose><geometry><cylinder><radius>0.20</radius><length>0.12</length></cylinder></geometry>
+        <material><diffuse>0.1 0.2 0.5 1</diffuse><ambient>0.1 0.2 0.5 1</ambient></material></visual>
+      <visual name="mast"><pose>-0.1 0 0.5 0 0 0</pose><geometry><cylinder><radius>0.02</radius><length>0.9</length></cylinder></geometry></visual>
+      <collision name="caster_f"><pose>0.15 0 -0.055 0 0 0</pose><geometry><sphere><radius>0.025</radius></sphere></geometry>
+        <surface><friction><ode><mu>0</mu><mu2>0</mu2></ode></friction></surface></collision>
+      <collision name="caster_b"><pose>-0.15 0 -0.055 0 0 0</pose><geometry><sphere><radius>0.025</radius></sphere></geometry>
+        <surface><friction><ode><mu>0</mu><mu2>0</mu2></ode></friction></surface></collision>
+      <sensor name="lidar" type="gpu_lidar">
+        <pose>0 0 0.14 0 0 0</pose><topic>scan</topic><update_rate>5</update_rate><gz_frame_id>lidar_link</gz_frame_id>
+        <lidar><scan><horizontal><samples>360</samples><min_angle>-3.14159</min_angle><max_angle>3.12414</max_angle></horizontal></scan>
+          <range><min>0.22</min><max>12.0</max></range>
+          <noise><type>gaussian</type><mean>0</mean><stddev>0.01</stddev></noise></lidar>
+      </sensor>
+      <sensor name="rgbd" type="rgbd_camera">
+        <pose>0.05 0 0.92 0 0.15 0</pose><topic>rgbd</topic><update_rate>1</update_rate><gz_frame_id>camera_optical_frame</gz_frame_id>
+        <camera><horizontal_fov>1.22</horizontal_fov>
+          <image><width>640</width><height>480</height><format>R8G8B8</format></image>
+          <clip><near>0.1</near><far>10</far></clip></camera>
+      </sensor>
+    </link>
+    <link name="wheel_l"><pose>0 0.17 0.06 -1.5708 0 0</pose>
+      <inertial><mass>0.5</mass><inertia><ixx>0.001</ixx><iyy>0.001</iyy><izz>0.001</izz></inertia></inertial>
+      <collision name="c"><geometry><cylinder><radius>0.06</radius><length>0.03</length></cylinder></geometry></collision>
+      <visual name="v"><geometry><cylinder><radius>0.06</radius><length>0.03</length></cylinder></geometry></visual></link>
+    <link name="wheel_r"><pose>0 -0.17 0.06 -1.5708 0 0</pose>
+      <inertial><mass>0.5</mass><inertia><ixx>0.001</ixx><iyy>0.001</iyy><izz>0.001</izz></inertia></inertial>
+      <collision name="c"><geometry><cylinder><radius>0.06</radius><length>0.03</length></cylinder></geometry></collision>
+      <visual name="v"><geometry><cylinder><radius>0.06</radius><length>0.03</length></cylinder></geometry></visual></link>
+    <joint name="jl" type="revolute"><parent>base_link</parent><child>wheel_l</child><axis><xyz>0 0 1</xyz></axis></joint>
+    <joint name="jr" type="revolute"><parent>base_link</parent><child>wheel_r</child><axis><xyz>0 0 1</xyz></axis></joint>
+    <plugin filename="gz-sim-diff-drive-system" name="gz::sim::systems::DiffDrive">
+      <left_joint>jl</left_joint><right_joint>jr</right_joint>
+      <wheel_separation>0.34</wheel_separation><wheel_radius>0.06</wheel_radius>
+      <topic>cmd_vel</topic><odom_topic>odom</odom_topic><tf_topic>tf</tf_topic>
+      <frame_id>odom</frame_id><child_frame_id>base_footprint</child_frame_id>
+      <odom_publish_frequency>25</odom_publish_frequency>
+    </plugin>
+    <plugin filename="gz-sim-odometry-publisher-system" name="gz::sim::systems::OdometryPublisher">
+      <odom_topic>ground_truth</odom_topic><odom_frame>world</odom_frame>
+      <robot_base_frame>gt_base</robot_base_frame><odom_publish_frequency>10</odom_publish_frequency>
+      <tf_topic>gt_tf</tf_topic>
+    </plugin>
+  </model>
+</sdf>

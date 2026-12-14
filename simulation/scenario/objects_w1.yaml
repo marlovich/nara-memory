@@ -1,0 +1,99 @@
+# 15 objetos-alvo do mundo W1. model: modelo da casa AWS (aws_robomaker_residential_<model>) ou primitiva colorida.
+# kinds: onde o objeto pode ficar (floor = chão, surface = tampo). Frases em inglês, idioma dos modelos.
+# Distratores fixos que ficam no mundo-base: segunda bola (Ball_01_003) e segunda lixeira (Trash_01_002).
+exercise ball:
+  model: Ball_01
+  kinds: [floor]
+  noun: exercise ball
+  explicit: ["Take me to the exercise ball", "Go to the big ball"]
+  indirect: ["I want to do some pilates exercises", "Where can I stretch my back on the ball?"]
+trash can:
+  model: Trash_01
+  kinds: [floor]
+  noun: trash can
+  explicit: ["Go to the trash can", "Take me to the bin"]
+  indirect: ["I need to throw this paper away"]
+office chair:
+  model: ChairD_01
+  kinds: [floor]
+  noun: chair
+  explicit: ["Take me to the chair"]
+  indirect: ["My visitor needs somewhere to sit"]
+barbell:
+  model: Dumbbell_01
+  kinds: [floor]
+  noun: barbell
+  explicit: ["Go to the barbell"]
+  indirect: ["I would like to lift some weights"]
+tablet:
+  model: Tablet_01
+  kinds: [surface]
+  noun: tablet
+  explicit: ["Take me to the tablet", "Where is the tablet? Go there"]
+  indirect: ["I want to read my e-mails on the tablet", "I want to video call my daughter"]
+vase:
+  model: Vase_01
+  kinds: [surface]
+  noun: vase
+  explicit: ["Go to the vase"]
+  indirect: ["These flowers need water, take me to them"]
+seasoning box:
+  model: SeasoningBox_01
+  kinds: [surface]
+  noun: spice box
+  explicit: ["Take me to the spice box"]
+  indirect: ["The soup needs more salt"]
+dish rack:
+  model: Tableware_01
+  kinds: [surface]
+  noun: dish rack
+  explicit: ["Go to the dish rack"]
+  indirect: ["I need a clean plate"]
+kitchen utensils:
+  model: KitchenUtensils_01
+  kinds: [surface]
+  noun: utensil holder
+  explicit: ["Take me to the kitchen utensils"]
+  indirect: ["I need a ladle to serve the soup"]
+red box:
+  model: {box: [0.30, 0.22, 0.25], color: [0.85, 0.08, 0.08]}
+  kinds: [floor, surface]
+  noun: red box
+  attribute: ["Take me to the red box"]
+  explicit: ["Go to the red box"]
+  indirect: ["My medicines are in the red box"]
+blue box:
+  model: {box: [0.30, 0.22, 0.25], color: [0.08, 0.20, 0.85]}
+  kinds: [floor, surface]
+  noun: blue box
+  attribute: ["Take me to the blue box"]
+  explicit: ["Go to the blue box"]
+  indirect: ["I keep my chargers in the blue box"]
+yellow bottle:
+  model: {cylinder: [0.05, 0.28], color: [0.95, 0.85, 0.05]}
+  kinds: [surface, floor]
+  noun: yellow bottle
+  attribute: ["Take me to the yellow bottle"]
+  explicit: ["Go to the yellow bottle"]
+  indirect: ["I am thirsty, where is my water bottle?"]
+green bottle:
+  model: {cylinder: [0.05, 0.28], color: [0.10, 0.70, 0.15]}
+  kinds: [surface, floor]
+  noun: green bottle
+  attribute: ["Take me to the green bottle"]
+  explicit: ["Go to the green bottle"]
+  indirect: ["I need the hand sanitizer"]
+orange basket:
+  model: {cylinder: [0.20, 0.30], color: [0.95, 0.50, 0.05]}
+  kinds: [floor]
+  noun: orange basket
+  attribute: ["Take me to the orange basket"]
+  explicit: ["Go to the orange basket"]
+  indirect: ["I need to put my dirty clothes away"]
+white basket:
+  model: {cylinder: [0.20, 0.30], color: [0.92, 0.92, 0.92]}
+  kinds: [floor]
+  noun: white basket
+  attribute: ["Take me to the white basket"]
+  explicit: ["Go to the white basket"]
+  indirect: ["Where did I leave the clean towels?"]

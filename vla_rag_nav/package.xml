@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>vla_rag_nav</name><version>0.1.0</version>
+  <description>Navegacao por linguagem com memoria RAG e ancoragem visual sobre ROS 2, Nav2 e Gazebo</description>
+  <maintainer email="20262640020@ifba.edu.br">Marlovich Vaz Dantas</maintainer>
+  <license>MIT</license>
+  <license>GPL-3.0-only</license>
+  <exec_depend>rclpy</exec_depend><exec_depend>sensor_msgs</exec_depend><exec_depend>nav_msgs</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend><exec_depend>std_msgs</exec_depend><exec_depend>tf2_ros</exec_depend>
+  <exec_depend>nav2_msgs</exec_depend><exec_depend>navigation2</exec_depend><exec_depend>nav2_simple_commander</exec_depend>
+  <exec_depend>ros_gz_sim</exec_depend><exec_depend>ros_gz_bridge</exec_depend><exec_depend>message_filters</exec_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>

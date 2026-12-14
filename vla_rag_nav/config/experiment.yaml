@@ -1,0 +1,26 @@
+# Protocolo fixado ANTES da execucao dos ensaios de teste.
+success: {max_dist_m: 1.0, max_bearing_deg: 35, timeout_s: 150}
+min_start_geodesic_m: 3.0
+memories: [1, 2, 3]            # sementes das patrulhas (a memoria 0 e so de desenvolvimento)
+methods: [no_memory, rag_pose, rag_ground]
+top_m: 5
+conf_min: 0.10
+standoff_m: 0.7
+# vocabulario domestico generico usado para rotular a memoria (contem alvos e distratores)
+vocabulary: [refrigerator, bed, television, dining table, trash can, exercise ball, barbell, wardrobe, desk, stove,
+  nightstand, door, sofa, coffee table, chair, shoe rack, bookshelf, window, lamp, picture frame, curtain, carpet, sink,
+  mirror, air conditioner, bathtub, toilet, oven, microwave, washing machine, computer, bicycle, potted plant, clock,
+  vase, weight bench, cabinet, pillow, fan, piano, fireplace, backpack, suitcase, guitar, telephone]
+targets:
+  refrigerator:  {models: [Refrigerator], explicit: "Go to the refrigerator", indirect: "I want to keep the milk cold"}
+  bed:           {models: [Bed_01], explicit: "Drive to the bed", indirect: "I am tired and want to sleep"}
+  television:    {models: [TV_01, TV_02], explicit: "Take me to the television", indirect: "I want to watch the news"}
+  dining table:  {models: [KitchenTable], explicit: "Go to the dining table", indirect: "Dinner is ready, where do we eat?"}
+  trash can:     {models: [Trash], explicit: "Go to the trash can", indirect: "I need to throw this paper away"}
+  exercise ball: {models: [Ball_01], explicit: "Find the exercise ball", indirect: "I want to do pilates"}
+  barbell:       {models: [Dumbbell], explicit: "Go to the barbell", indirect: "I would like to lift weights"}
+  wardrobe:      {models: [Wardrobe], explicit: "Take me to the wardrobe", indirect: "Where can I hang my clothes?"}
+  desk:          {models: [ReadingDesk], explicit: "Go to the desk", indirect: "I have to study and write a report"}
+  stove:         {models: [CookingBench], explicit: "Go to the stove", indirect: "I want to fry an egg"}
+  nightstand:    {models: [NightStand], explicit: "Go to the nightstand", indirect: "Put my glasses next to where I sleep"}
+  door:          {models: [residential_Door_01], explicit: "Go to the front door", indirect: "Somebody is knocking, let them in"}

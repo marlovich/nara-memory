@@ -1,0 +1,168 @@
+bedroom floor 1:
+  kind: floor
+  room: bedroom
+  xy:
+  - -4.77
+  - 2.38
+  z: 0.0
+  reach: 0.13
+bedroom floor 2:
+  kind: floor
+  room: bedroom
+  xy:
+  - -9.07
+  - 0.03
+  z: 0.0
+  reach: 0.0
+bedroom floor 3:
+  kind: floor
+  room: bedroom
+  xy:
+  - -6.57
+  - 0.58
+  z: 0.0
+  reach: 0.0
+family room floor 1:
+  kind: floor
+  room: family room
+  xy:
+  - -4.07
+  - -1.87
+  z: 0.0
+  reach: 0.0
+family room floor 2:
+  kind: floor
+  room: family room
+  xy:
+  - -9.07
+  - -5.27
+  z: 0.0
+  reach: 0.25
+living room floor 1:
+  kind: floor
+  room: living room
+  xy:
+  - 2.43
+  - -1.57
+  z: 0.0
+  reach: 0.0
+living room floor 2:
+  kind: floor
+  room: living room
+  xy:
+  - -1.52
+  - -5.17
+  z: 0.0
+  reach: 0.12
+living room floor 3:
+  kind: floor
+  room: living room
+  xy:
+  - 3.33
+  - 2.38
+  z: 0.0
+  reach: 0.0
+gym floor 1:
+  kind: floor
+  room: gym
+  xy:
+  - 3.52
+  - 5.18
+  z: 0.0
+  reach: 0.0
+gym floor 2:
+  kind: floor
+  room: gym
+  xy:
+  - -1.92
+  - 3.02
+  z: 0.0
+  reach: 0.0
+gym floor 3:
+  kind: floor
+  room: gym
+  xy:
+  - 0.38
+  - 5.22
+  z: 0.0
+  reach: 0.21
+kitchen floor 1:
+  kind: floor
+  room: kitchen
+  xy:
+  - 8.93
+  - 0.43
+  z: 0.0
+  reach: 0.0
+kitchen floor 2:
+  kind: floor
+  room: kitchen
+  xy:
+  - 6.88
+  - -4.57
+  z: 0.0
+  reach: 0.0
+kitchen floor 3:
+  kind: floor
+  room: kitchen
+  xy:
+  - 5.22
+  - 1.27
+  z: 0.0
+  reach: 0.0
+coffee table:
+  kind: surface
+  room: living room
+  xy:
+  - 1.51
+  - -1.73
+  z: 0.32
+  reach: 0.46
+tv cabinet:
+  kind: surface
+  room: living room
+  xy:
+  - 0.63
+  - -4.9
+  z: 0.51
+  reach: 0.18
+balcony table:
+  kind: surface
+  room: gym
+  xy:
+  - -0.56
+  - 4.11
+  z: 0.4
+  reach: 0.43
+right nightstand:
+  kind: surface
+  room: bedroom
+  xy:
+  - -4.41
+  - 2.86
+  z: 0.68
+  reach: 0.39
+shoe rack:
+  kind: surface
+  room: living room
+  xy:
+  - 4.3
+  - -5.17
+  z: 1.14
+  reach: 0.3
+kitchen counter left:
+  kind: surface
+  room: kitchen
+  xy:
+  - 8.85
+  - -2.65
+  z: 0.9
+  reach: 0.33
+kitchen counter right:
+  kind: surface
+  room: kitchen
+  xy:
+  - 8.85
+  - -4.15
+  z: 0.9
+  reach: 0.33

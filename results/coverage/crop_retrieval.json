@@ -1,0 +1,604 @@
+{
+ "todas": {
+  "quadro": {
+   "r10": 15,
+   "r50": 43,
+   "mediana": 18.0,
+   "n": 60
+  },
+  "recortes": {
+   "r10": 38,
+   "r50": 57,
+   "mediana": 3.0,
+   "n": 60
+  },
+  "quadro+recortes": {
+   "r10": 38,
+   "r50": 57,
+   "mediana": 3.0,
+   "n": 60
+  }
+ },
+ "falhas": {
+  "quadro": {
+   "r10": 4,
+   "r50": 15,
+   "mediana": 44.0,
+   "n": 25
+  },
+  "recortes": {
+   "r10": 15,
+   "r50": 24,
+   "mediana": 4.0,
+   "n": 25
+  },
+  "quadro+recortes": {
+   "r10": 15,
+   "r50": 24,
+   "mediana": 4.0,
+   "n": 25
+  }
+ },
+ "recuperadas": {
+  "quadro": {
+   "r10": 11,
+   "r50": 28,
+   "mediana": 16.0,
+   "n": 35
+  },
+  "recortes": {
+   "r10": 23,
+   "r50": 33,
+   "mediana": 2.0,
+   "n": 35
+  },
+  "quadro+recortes": {
+   "r10": 23,
+   "r50": 33,
+   "mediana": 2.0,
+   "n": 35
+  }
+ },
+ "instrucoes": [
+  {
+   "id": "d3_000",
+   "classe": "mal_ordenado",
+   "family": "class",
+   "query": "spice box",
+   "rank_quadro": 44,
+   "rank_recortes": 4,
+   "rank_quadro+recortes": 4
+  },
+  {
+   "id": "d3_001",
+   "classe": "recuperado",
+   "family": "attribute",
+   "query": "yellow bottle",
+   "rank_quadro": 32,
+   "rank_recortes": 3,
+   "rank_quadro+recortes": 3
+  },
+  {
+   "id": "d3_002",
+   "classe": "filtrado",
+   "family": "spatial",
+   "query": "dish rack",
+   "rank_quadro": 75,
+   "rank_recortes": 2,
+   "rank_quadro+recortes": 2
+  },
+  {
+   "id": "d3_003",
+   "classe": "filtrado",
+   "family": "indirect",
+   "query": "clean plate",
+   "rank_quadro": 15,
+   "rank_recortes": 47,
+   "rank_quadro+recortes": 47
+  },
+  {
+   "id": "d3_004",
+   "classe": "mal_ordenado",
+   "family": "spatiotemporal",
+   "query": "tablet",
+   "rank_quadro": 142,
+   "rank_recortes": 17,
+   "rank_quadro+recortes": 17
+  },
+  {
+   "id": "d3_005",
+   "classe": "recuperado",
+   "family": "class",
+   "query": "blue box",
+   "rank_quadro": 11,
+   "rank_recortes": 2,
+   "rank_quadro+recortes": 2
+  },
+  {
+   "id": "d3_006",
+   "classe": "recuperado",
+   "family": "attribute",
+   "query": "orange basket",
+   "rank_quadro": 7,
+   "rank_recortes": 2,
+   "rank_quadro+recortes": 2
+  },
+  {
+   "id": "d3_007",
+   "classe": "recuperado",
+   "family": "spatial",
+   "query": "white basket",
+   "rank_quadro": 16,
+   "rank_recortes": 1,
+   "rank_quadro+recortes": 1
+  },
+  {
+   "id": "d3_008",
+   "classe": "recuperado",
+   "family": "indirect",
+   "query": "red box",
+   "rank_quadro": 18,
+   "rank_recortes": 11,
+   "rank_quadro+recortes": 11
+  },
+  {
+   "id": "d3_009",
+   "classe": "recuperado",
+   "family": "spatiotemporal",
+   "query": "blue box",
+   "rank_quadro": 2,
+   "rank_recortes": 0,
+   "rank_quadro+recortes": 0
+  },
+  {
+   "id": "d3_010",
+   "classe": "filtrado",
+   "family": "class",
+   "query": "dish rack",
+   "rank_quadro": 75,
+   "rank_recortes": 2,
+   "rank_quadro+recortes": 2
+  },
+  {
+   "id": "d3_011",
+   "classe": "recuperado",
+   "family": "attribute",
+   "query": "red box",
+   "rank_quadro": 18,
+   "rank_recortes": 11,
+   "rank_quadro+recortes": 11
+  },
+  {
+   "id": "d3_012",
+   "classe": "recuperado",
+   "family": "spatial",
+   "query": "utensil holder",
+   "rank_quadro": 114,
+   "rank_recortes": 13,
+   "rank_quadro+recortes": 13
+  },
+  {
+   "id": "d3_013",
+   "classe": "filtrado",
+   "family": "indirect",
+   "query": "hand sanitizer",
+   "rank_quadro": 15,
+   "rank_recortes": 26,
+   "rank_quadro+recortes": 26
+  },
+  {
+   "id": "d3_014",
+   "classe": "recuperado",
+   "family": "spatiotemporal",
+   "query": "barbell",
+   "rank_quadro": 0,
+   "rank_recortes": 0,
+   "rank_quadro+recortes": 0
+  },
+  {
+   "id": "d3_015",
+   "classe": "recuperado",
+   "family": "class",
+   "query": "orange basket",
+   "rank_quadro": 7,
+   "rank_recortes": 2,
+   "rank_quadro+recortes": 2
+  },
+  {
+   "id": "d3_016",
+   "classe": "mal_ordenado",
+   "family": "attribute",
+   "query": "white basket",
+   "rank_quadro": 16,
+   "rank_recortes": 1,
+   "rank_quadro+recortes": 1
+  },
+  {
+   "id": "d3_017",
+   "classe": "filtrado",
+   "family": "spatial",
+   "query": "yellow bottle",
+   "rank_quadro": 32,
+   "rank_recortes": 3,
+   "rank_quadro+recortes": 3
+  },
+  {
+   "id": "d3_018",
+   "classe": "mal_ordenado",
+   "family": "indirect",
+   "query": "pilates mat",
+   "rank_quadro": 23,
+   "rank_recortes": 19,
+   "rank_quadro+recortes": 19
+  },
+  {
+   "id": "d3_019",
+   "classe": "recuperado",
+   "family": "spatiotemporal",
+   "query": "spice box",
+   "rank_quadro": 28,
+   "rank_recortes": 23,
+   "rank_quadro+recortes": 23
+  },
+  {
+   "id": "d3_020",
+   "classe": "recuperado",
+   "family": "class",
+   "query": "green bottle",
+   "rank_quadro": 58,
+   "rank_recortes": 0,
+   "rank_quadro+recortes": 0
+  },
+  {
+   "id": "d3_021",
+   "classe": "recuperado",
+   "family": "attribute",
+   "query": "blue box",
+   "rank_quadro": 11,
+   "rank_recortes": 2,
+   "rank_quadro+recortes": 2
+  },
+  {
+   "id": "d3_022",
+   "classe": "recuperado",
+   "family": "spatial",
+   "query": "chair",
+   "rank_quadro": 4,
+   "rank_recortes": 42,
+   "rank_quadro+recortes": 42
+  },
+  {
+   "id": "d3_023",
+   "classe": "recuperado",
+   "family": "indirect",
+   "query": "blue box",
+   "rank_quadro": 11,
+   "rank_recortes": 2,
+   "rank_quadro+recortes": 2
+  },
+  {
+   "id": "d3_024",
+   "classe": "recuperado",
+   "family": "spatiotemporal",
+   "query": "exercise ball",
+   "rank_quadro": 20,
+   "rank_recortes": 0,
+   "rank_quadro+recortes": 0
+  },
+  {
+   "id": "d3_025",
+   "classe": "mal_ordenado",
+   "family": "class",
+   "query": "chair",
+   "rank_quadro": 4,
+   "rank_recortes": 42,
+   "rank_quadro+recortes": 42
+  },
+  {
+   "id": "d3_026",
+   "classe": "recuperado",
+   "family": "attribute",
+   "query": "green bottle",
+   "rank_quadro": 58,
+   "rank_recortes": 0,
+   "rank_quadro+recortes": 0
+  },
+  {
+   "id": "d3_027",
+   "classe": "filtrado",
+   "family": "spatial",
+   "query": "exercise ball",
+   "rank_quadro": 8,
+   "rank_recortes": 0,
+   "rank_quadro+recortes": 0
+  },
+  {
+   "id": "d3_028",
+   "classe": "recuperado",
+   "family": "indirect",
+   "query": "barbell",
+   "rank_quadro": 0,
+   "rank_recortes": 0,
+   "rank_quadro+recortes": 0
+  },
+  {
+   "id": "d3_029",
+   "classe": "mal_ordenado",
+   "family": "spatiotemporal",
+   "query": "chair",
+   "rank_quadro": 4,
+   "rank_recortes": 42,
+   "rank_quadro+recortes": 42
+  },
+  {
+   "id": "d3_030",
+   "classe": "recuperado",
+   "family": "class",
+   "query": "barbell",
+   "rank_quadro": 0,
+   "rank_recortes": 0,
+   "rank_quadro+recortes": 0
+  },
+  {
+   "id": "d3_031",
+   "classe": "recuperado",
+   "family": "attribute",
+   "query": "yellow bottle",
+   "rank_quadro": 32,
+   "rank_recortes": 3,
+   "rank_quadro+recortes": 3
+  },
+  {
+   "id": "d3_032",
+   "classe": "filtrado",
+   "family": "spatial",
+   "query": "vase",
+   "rank_quadro": 82,
+   "rank_recortes": 4,
+   "rank_quadro+recortes": 4
+  },
+  {
+   "id": "d3_033",
+   "classe": "mal_ordenado",
+   "family": "indirect",
+   "query": "water bottle",
+   "rank_quadro": 69,
+   "rank_recortes": 18,
+   "rank_quadro+recortes": 18
+  },
+  {
+   "id": "d3_034",
+   "classe": "mal_ordenado",
+   "family": "spatiotemporal",
+   "query": "white basket",
+   "rank_quadro": 35,
+   "rank_recortes": 4,
+   "rank_quadro+recortes": 4
+  },
+  {
+   "id": "d3_035",
+   "classe": "filtrado",
+   "family": "class",
+   "query": "blue trash can",
+   "rank_quadro": 90,
+   "rank_recortes": 10,
+   "rank_quadro+recortes": 10
+  },
+  {
+   "id": "d3_036",
+   "classe": "recuperado",
+   "family": "attribute",
+   "query": "blue box",
+   "rank_quadro": 11,
+   "rank_recortes": 2,
+   "rank_quadro+recortes": 2
+  },
+  {
+   "id": "d3_037",
+   "classe": "mal_ordenado",
+   "family": "spatial",
+   "query": "spice box",
+   "rank_quadro": 44,
+   "rank_recortes": 4,
+   "rank_quadro+recortes": 4
+  },
+  {
+   "id": "d3_038",
+   "classe": "mal_ordenado",
+   "family": "indirect",
+   "query": "chair",
+   "rank_quadro": 4,
+   "rank_recortes": 42,
+   "rank_quadro+recortes": 42
+  },
+  {
+   "id": "d3_039",
+   "classe": "filtrado",
+   "family": "spatiotemporal",
+   "query": "white basket",
+   "rank_quadro": 60,
+   "rank_recortes": 2,
+   "rank_quadro+recortes": 2
+  },
+  {
+   "id": "d3_040",
+   "classe": "mal_ordenado",
+   "family": "class",
+   "query": "white basket",
+   "rank_quadro": 16,
+   "rank_recortes": 1,
+   "rank_quadro+recortes": 1
+  },
+  {
+   "id": "d3_041",
+   "classe": "recuperado",
+   "family": "attribute",
+   "query": "orange basket",
+   "rank_quadro": 7,
+   "rank_recortes": 2,
+   "rank_quadro+recortes": 2
+  },
+  {
+   "id": "d3_042",
+   "classe": "recuperado",
+   "family": "spatial",
+   "query": "barbell",
+   "rank_quadro": 0,
+   "rank_recortes": 0,
+   "rank_quadro+recortes": 0
+  },
+  {
+   "id": "d3_043",
+   "classe": "filtrado",
+   "family": "indirect",
+   "query": "flowers",
+   "rank_quadro": 48,
+   "rank_recortes": 6,
+   "rank_quadro+recortes": 6
+  },
+  {
+   "id": "d3_044",
+   "classe": "recuperado",
+   "family": "spatiotemporal",
+   "query": "blue box",
+   "rank_quadro": 11,
+   "rank_recortes": 2,
+   "rank_quadro+recortes": 2
+  },
+  {
+   "id": "d3_045",
+   "classe": "recuperado",
+   "family": "class",
+   "query": "yellow bottle",
+   "rank_quadro": 32,
+   "rank_recortes": 3,
+   "rank_quadro+recortes": 3
+  },
+  {
+   "id": "d3_046",
+   "classe": "recuperado",
+   "family": "attribute",
+   "query": "red box",
+   "rank_quadro": 18,
+   "rank_recortes": 11,
+   "rank_quadro+recortes": 11
+  },
+  {
+   "id": "d3_047",
+   "classe": "recuperado",
+   "family": "spatial",
+   "query": "red box",
+   "rank_quadro": 18,
+   "rank_recortes": 11,
+   "rank_quadro+recortes": 11
+  },
+  {
+   "id": "d3_048",
+   "classe": "recuperado",
+   "family": "indirect",
+   "query": "ladle",
+   "rank_quadro": 93,
+   "rank_recortes": 2,
+   "rank_quadro+recortes": 2
+  },
+  {
+   "id": "d3_049",
+   "classe": "recuperado",
+   "family": "spatiotemporal",
+   "query": "red box",
+   "rank_quadro": 18,
+   "rank_recortes": 11,
+   "rank_quadro+recortes": 11
+  },
+  {
+   "id": "d3_050",
+   "classe": "filtrado",
+   "family": "class",
+   "query": "vase",
+   "rank_quadro": 82,
+   "rank_recortes": 4,
+   "rank_quadro+recortes": 4
+  },
+  {
+   "id": "d3_051",
+   "classe": "recuperado",
+   "family": "attribute",
+   "query": "green bottle",
+   "rank_quadro": 58,
+   "rank_recortes": 0,
+   "rank_quadro+recortes": 0
+  },
+  {
+   "id": "d3_052",
+   "classe": "filtrado",
+   "family": "spatial",
+   "query": "tablet",
+   "rank_quadro": 63,
+   "rank_recortes": 149,
+   "rank_quadro+recortes": 149
+  },
+  {
+   "id": "d3_053",
+   "classe": "recuperado",
+   "family": "indirect",
+   "query": "dirty clothes",
+   "rank_quadro": 4,
+   "rank_recortes": 14,
+   "rank_quadro+recortes": 14
+  },
+  {
+   "id": "d3_054",
+   "classe": "filtrado",
+   "family": "spatiotemporal",
+   "query": "vase",
+   "rank_quadro": 82,
+   "rank_recortes": 4,
+   "rank_quadro+recortes": 4
+  },
+  {
+   "id": "d3_055",
+   "classe": "recuperado",
+   "family": "class",
+   "query": "kitchen utensils",
+   "rank_quadro": 117,
+   "rank_recortes": 43,
+   "rank_quadro+recortes": 43
+  },
+  {
+   "id": "d3_056",
+   "classe": "mal_ordenado",
+   "family": "attribute",
+   "query": "white basket",
+   "rank_quadro": 16,
+   "rank_recortes": 1,
+   "rank_quadro+recortes": 1
+  },
+  {
+   "id": "d3_057",
+   "classe": "recuperado",
+   "family": "spatial",
+   "query": "orange basket",
+   "rank_quadro": 7,
+   "rank_recortes": 2,
+   "rank_quadro+recortes": 2
+  },
+  {
+   "id": "d3_058",
+   "classe": "recuperado",
+   "family": "indirect",
+   "query": "clean towels",
+   "rank_quadro": 10,
+   "rank_recortes": 53,
+   "rank_quadro+recortes": 53
+  },
+  {
+   "id": "d3_059",
+   "classe": "recuperado",
+   "family": "spatiotemporal",
+   "query": "green bottle",
+   "rank_quadro": 57,
+   "rank_recortes": 112,
+   "rank_quadro+recortes": 112
+  }
+ ]
+}

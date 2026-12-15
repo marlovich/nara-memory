@@ -1,0 +1,1160 @@
+{
+ "n": 118,
+ "visiveis": 78,
+ "curva": [
+  {
+   "tau": 0.05,
+   "tp": 33,
+   "fp": 11,
+   "fn": 45,
+   "tn": 29,
+   "precision": 0.75,
+   "recall": 0.423
+  },
+  {
+   "tau": 0.1,
+   "tp": 21,
+   "fp": 7,
+   "fn": 57,
+   "tn": 33,
+   "precision": 0.75,
+   "recall": 0.269
+  },
+  {
+   "tau": 0.15,
+   "tp": 14,
+   "fp": 5,
+   "fn": 64,
+   "tn": 35,
+   "precision": 0.737,
+   "recall": 0.179
+  },
+  {
+   "tau": 0.2,
+   "tp": 9,
+   "fp": 5,
+   "fn": 69,
+   "tn": 35,
+   "precision": 0.643,
+   "recall": 0.115
+  },
+  {
+   "tau": 0.25,
+   "tp": 9,
+   "fp": 5,
+   "fn": 69,
+   "tn": 35,
+   "precision": 0.643,
+   "recall": 0.115
+  },
+  {
+   "tau": 0.3,
+   "tp": 8,
+   "fp": 5,
+   "fn": 70,
+   "tn": 35,
+   "precision": 0.615,
+   "recall": 0.103
+  },
+  {
+   "tau": 0.35,
+   "tp": 6,
+   "fp": 5,
+   "fn": 72,
+   "tn": 35,
+   "precision": 0.545,
+   "recall": 0.077
+  },
+  {
+   "tau": 0.4,
+   "tp": 4,
+   "fp": 5,
+   "fn": 74,
+   "tn": 35,
+   "precision": 0.444,
+   "recall": 0.051
+  },
+  {
+   "tau": 0.5,
+   "tp": 3,
+   "fp": 4,
+   "fn": 75,
+   "tn": 36,
+   "precision": 0.429,
+   "recall": 0.038
+  },
+  {
+   "tau": 0.6,
+   "tp": 1,
+   "fp": 3,
+   "fn": 77,
+   "tn": 37,
+   "precision": 0.25,
+   "recall": 0.013
+  }
+ ],
+ "imagens": [
+  {
+   "id": "d3_000",
+   "cond": "C6",
+   "rep": 2,
+   "label": "spice box",
+   "visible": false,
+   "success": false,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_000",
+   "cond": "OR",
+   "rep": 2,
+   "label": "spice box",
+   "visible": true,
+   "success": true,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_001",
+   "cond": "C6",
+   "rep": 2,
+   "label": "yellow bottle",
+   "visible": true,
+   "success": true,
+   "conf": 0.0577
+  },
+  {
+   "id": "d3_001",
+   "cond": "OR",
+   "rep": 2,
+   "label": "yellow bottle",
+   "visible": true,
+   "success": true,
+   "conf": 0.1734
+  },
+  {
+   "id": "d3_002",
+   "cond": "C6",
+   "rep": 2,
+   "label": "dish rack",
+   "visible": false,
+   "success": false,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_002",
+   "cond": "OR",
+   "rep": 2,
+   "label": "dish rack",
+   "visible": true,
+   "success": true,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_003",
+   "cond": "C6",
+   "rep": 2,
+   "label": "clean plate",
+   "visible": false,
+   "success": false,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_003",
+   "cond": "OR",
+   "rep": 2,
+   "label": "clean plate",
+   "visible": false,
+   "success": false,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_004",
+   "cond": "C6",
+   "rep": 2,
+   "label": "tablet",
+   "visible": false,
+   "success": false,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_004",
+   "cond": "OR",
+   "rep": 2,
+   "label": "tablet",
+   "visible": true,
+   "success": true,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_005",
+   "cond": "C6",
+   "rep": 2,
+   "label": "blue box",
+   "visible": true,
+   "success": true,
+   "conf": 0.3637
+  },
+  {
+   "id": "d3_005",
+   "cond": "OR",
+   "rep": 2,
+   "label": "blue box",
+   "visible": true,
+   "success": true,
+   "conf": 0.0895
+  },
+  {
+   "id": "d3_006",
+   "cond": "C6",
+   "rep": 2,
+   "label": "orange basket",
+   "visible": true,
+   "success": true,
+   "conf": 0.1259
+  },
+  {
+   "id": "d3_006",
+   "cond": "OR",
+   "rep": 2,
+   "label": "orange basket",
+   "visible": true,
+   "success": true,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_007",
+   "cond": "C6",
+   "rep": 2,
+   "label": "white basket",
+   "visible": true,
+   "success": true,
+   "conf": 0.0737
+  },
+  {
+   "id": "d3_007",
+   "cond": "OR",
+   "rep": 2,
+   "label": "white basket",
+   "visible": true,
+   "success": true,
+   "conf": 0.0703
+  },
+  {
+   "id": "d3_008",
+   "cond": "C6",
+   "rep": 2,
+   "label": "red box",
+   "visible": true,
+   "success": true,
+   "conf": 0.1896
+  },
+  {
+   "id": "d3_008",
+   "cond": "OR",
+   "rep": 2,
+   "label": "red box",
+   "visible": false,
+   "success": false,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_009",
+   "cond": "C6",
+   "rep": 2,
+   "label": "blue box",
+   "visible": true,
+   "success": true,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_009",
+   "cond": "OR",
+   "rep": 2,
+   "label": "blue box",
+   "visible": true,
+   "success": true,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_010",
+   "cond": "C6",
+   "rep": 2,
+   "label": "dish rack",
+   "visible": false,
+   "success": false,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_010",
+   "cond": "OR",
+   "rep": 2,
+   "label": "dish rack",
+   "visible": true,
+   "success": true,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_011",
+   "cond": "C6",
+   "rep": 2,
+   "label": "red box",
+   "visible": true,
+   "success": true,
+   "conf": 0.1361
+  },
+  {
+   "id": "d3_011",
+   "cond": "OR",
+   "rep": 2,
+   "label": "red box",
+   "visible": false,
+   "success": false,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_012",
+   "cond": "C6",
+   "rep": 2,
+   "label": "utensil holder",
+   "visible": false,
+   "success": false,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_012",
+   "cond": "OR",
+   "rep": 2,
+   "label": "utensil holder",
+   "visible": true,
+   "success": true,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_013",
+   "cond": "C6",
+   "rep": 2,
+   "label": "hand sanitizer",
+   "visible": false,
+   "success": false,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_013",
+   "cond": "OR",
+   "rep": 2,
+   "label": "hand sanitizer",
+   "visible": true,
+   "success": true,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_014",
+   "cond": "C6",
+   "rep": 2,
+   "label": "barbell",
+   "visible": true,
+   "success": true,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_014",
+   "cond": "OR",
+   "rep": 2,
+   "label": "barbell",
+   "visible": true,
+   "success": true,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_015",
+   "cond": "C6",
+   "rep": 2,
+   "label": "orange basket",
+   "visible": true,
+   "success": true,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_015",
+   "cond": "OR",
+   "rep": 2,
+   "label": "orange basket",
+   "visible": true,
+   "success": true,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_016",
+   "cond": "C6",
+   "rep": 2,
+   "label": "white basket",
+   "visible": false,
+   "success": false,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_016",
+   "cond": "OR",
+   "rep": 2,
+   "label": "white basket",
+   "visible": true,
+   "success": true,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_017",
+   "cond": "OR",
+   "rep": 2,
+   "label": "yellow bottle",
+   "visible": true,
+   "success": true,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_018",
+   "cond": "C6",
+   "rep": 2,
+   "label": "pilates mat",
+   "visible": false,
+   "success": false,
+   "conf": 0.1145
+  },
+  {
+   "id": "d3_018",
+   "cond": "OR",
+   "rep": 2,
+   "label": "pilates mat",
+   "visible": true,
+   "success": true,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_019",
+   "cond": "C6",
+   "rep": 2,
+   "label": "spice box",
+   "visible": false,
+   "success": false,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_019",
+   "cond": "OR",
+   "rep": 2,
+   "label": "spice box",
+   "visible": true,
+   "success": true,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_020",
+   "cond": "C6",
+   "rep": 2,
+   "label": "green bottle",
+   "visible": true,
+   "success": true,
+   "conf": 0.0582
+  },
+  {
+   "id": "d3_020",
+   "cond": "OR",
+   "rep": 2,
+   "label": "green bottle",
+   "visible": true,
+   "success": true,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_021",
+   "cond": "C6",
+   "rep": 2,
+   "label": "blue box",
+   "visible": true,
+   "success": true,
+   "conf": 0.3076
+  },
+  {
+   "id": "d3_021",
+   "cond": "OR",
+   "rep": 2,
+   "label": "blue box",
+   "visible": true,
+   "success": false,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_022",
+   "cond": "C6",
+   "rep": 2,
+   "label": "chair",
+   "visible": false,
+   "success": false,
+   "conf": 0.5671
+  },
+  {
+   "id": "d3_022",
+   "cond": "OR",
+   "rep": 2,
+   "label": "chair",
+   "visible": false,
+   "success": false,
+   "conf": 0.6036
+  },
+  {
+   "id": "d3_023",
+   "cond": "C6",
+   "rep": 2,
+   "label": "blue box",
+   "visible": true,
+   "success": false,
+   "conf": 0.1364
+  },
+  {
+   "id": "d3_023",
+   "cond": "OR",
+   "rep": 2,
+   "label": "blue box",
+   "visible": true,
+   "success": true,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_024",
+   "cond": "C6",
+   "rep": 2,
+   "label": "exercise ball",
+   "visible": true,
+   "success": true,
+   "conf": 0.1635
+  },
+  {
+   "id": "d3_024",
+   "cond": "OR",
+   "rep": 2,
+   "label": "exercise ball",
+   "visible": true,
+   "success": true,
+   "conf": 0.5538
+  },
+  {
+   "id": "d3_025",
+   "cond": "C6",
+   "rep": 2,
+   "label": "chair",
+   "visible": false,
+   "success": false,
+   "conf": 0.077
+  },
+  {
+   "id": "d3_025",
+   "cond": "OR",
+   "rep": 2,
+   "label": "chair",
+   "visible": true,
+   "success": true,
+   "conf": 0.5342
+  },
+  {
+   "id": "d3_026",
+   "cond": "C6",
+   "rep": 2,
+   "label": "green bottle",
+   "visible": false,
+   "success": false,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_026",
+   "cond": "OR",
+   "rep": 2,
+   "label": "green bottle",
+   "visible": false,
+   "success": false,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_027",
+   "cond": "C6",
+   "rep": 2,
+   "label": "exercise ball",
+   "visible": true,
+   "success": true,
+   "conf": 0.3312
+  },
+  {
+   "id": "d3_027",
+   "cond": "OR",
+   "rep": 2,
+   "label": "exercise ball",
+   "visible": true,
+   "success": true,
+   "conf": 0.6681
+  },
+  {
+   "id": "d3_028",
+   "cond": "C6",
+   "rep": 2,
+   "label": "barbell",
+   "visible": true,
+   "success": true,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_028",
+   "cond": "OR",
+   "rep": 2,
+   "label": "barbell",
+   "visible": true,
+   "success": true,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_029",
+   "cond": "C6",
+   "rep": 2,
+   "label": "chair",
+   "visible": false,
+   "success": false,
+   "conf": 0.1047
+  },
+  {
+   "id": "d3_029",
+   "cond": "OR",
+   "rep": 2,
+   "label": "chair",
+   "visible": false,
+   "success": false,
+   "conf": 0.6462
+  },
+  {
+   "id": "d3_030",
+   "cond": "C6",
+   "rep": 2,
+   "label": "barbell",
+   "visible": true,
+   "success": true,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_030",
+   "cond": "OR",
+   "rep": 2,
+   "label": "barbell",
+   "visible": true,
+   "success": true,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_031",
+   "cond": "C6",
+   "rep": 2,
+   "label": "yellow bottle",
+   "visible": true,
+   "success": true,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_031",
+   "cond": "OR",
+   "rep": 2,
+   "label": "yellow bottle",
+   "visible": true,
+   "success": true,
+   "conf": 0.1211
+  },
+  {
+   "id": "d3_032",
+   "cond": "C6",
+   "rep": 2,
+   "label": "vase",
+   "visible": false,
+   "success": false,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_032",
+   "cond": "OR",
+   "rep": 2,
+   "label": "vase",
+   "visible": true,
+   "success": true,
+   "conf": 0.0507
+  },
+  {
+   "id": "d3_033",
+   "cond": "C6",
+   "rep": 2,
+   "label": "water bottle",
+   "visible": false,
+   "success": false,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_033",
+   "cond": "OR",
+   "rep": 2,
+   "label": "water bottle",
+   "visible": false,
+   "success": false,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_034",
+   "cond": "C6",
+   "rep": 2,
+   "label": "white basket",
+   "visible": false,
+   "success": false,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_034",
+   "cond": "OR",
+   "rep": 2,
+   "label": "white basket",
+   "visible": true,
+   "success": true,
+   "conf": 0.0693
+  },
+  {
+   "id": "d3_035",
+   "cond": "C6",
+   "rep": 2,
+   "label": "blue trash can",
+   "visible": true,
+   "success": true,
+   "conf": 0.075
+  },
+  {
+   "id": "d3_035",
+   "cond": "OR",
+   "rep": 2,
+   "label": "blue trash can",
+   "visible": true,
+   "success": true,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_036",
+   "cond": "C6",
+   "rep": 2,
+   "label": "blue box",
+   "visible": true,
+   "success": true,
+   "conf": 0.2867
+  },
+  {
+   "id": "d3_036",
+   "cond": "OR",
+   "rep": 2,
+   "label": "blue box",
+   "visible": true,
+   "success": true,
+   "conf": 0.069
+  },
+  {
+   "id": "d3_037",
+   "cond": "C6",
+   "rep": 2,
+   "label": "spice box",
+   "visible": false,
+   "success": false,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_037",
+   "cond": "OR",
+   "rep": 2,
+   "label": "spice box",
+   "visible": true,
+   "success": true,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_038",
+   "cond": "C6",
+   "rep": 2,
+   "label": "chair",
+   "visible": false,
+   "success": false,
+   "conf": 0.9065
+  },
+  {
+   "id": "d3_038",
+   "cond": "OR",
+   "rep": 2,
+   "label": "chair",
+   "visible": false,
+   "success": false,
+   "conf": 0.4965
+  },
+  {
+   "id": "d3_039",
+   "cond": "C6",
+   "rep": 2,
+   "label": "white basket",
+   "visible": true,
+   "success": true,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_039",
+   "cond": "OR",
+   "rep": 2,
+   "label": "white basket",
+   "visible": true,
+   "success": true,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_040",
+   "cond": "C6",
+   "rep": 2,
+   "label": "white basket",
+   "visible": false,
+   "success": false,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_040",
+   "cond": "OR",
+   "rep": 2,
+   "label": "white basket",
+   "visible": false,
+   "success": false,
+   "conf": 0.0685
+  },
+  {
+   "id": "d3_041",
+   "cond": "C6",
+   "rep": 2,
+   "label": "orange basket",
+   "visible": true,
+   "success": true,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_041",
+   "cond": "OR",
+   "rep": 2,
+   "label": "orange basket",
+   "visible": true,
+   "success": true,
+   "conf": 0.191
+  },
+  {
+   "id": "d3_042",
+   "cond": "C6",
+   "rep": 2,
+   "label": "barbell",
+   "visible": true,
+   "success": true,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_042",
+   "cond": "OR",
+   "rep": 2,
+   "label": "barbell",
+   "visible": false,
+   "success": false,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_043",
+   "cond": "C6",
+   "rep": 2,
+   "label": "flowers",
+   "visible": false,
+   "success": false,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_043",
+   "cond": "OR",
+   "rep": 2,
+   "label": "flowers",
+   "visible": true,
+   "success": true,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_044",
+   "cond": "C6",
+   "rep": 2,
+   "label": "blue box",
+   "visible": true,
+   "success": true,
+   "conf": 0.1892
+  },
+  {
+   "id": "d3_044",
+   "cond": "OR",
+   "rep": 2,
+   "label": "blue box",
+   "visible": true,
+   "success": true,
+   "conf": 0.116
+  },
+  {
+   "id": "d3_045",
+   "cond": "C6",
+   "rep": 2,
+   "label": "yellow bottle",
+   "visible": true,
+   "success": true,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_045",
+   "cond": "OR",
+   "rep": 2,
+   "label": "yellow bottle",
+   "visible": true,
+   "success": true,
+   "conf": 0.4302
+  },
+  {
+   "id": "d3_046",
+   "cond": "C6",
+   "rep": 2,
+   "label": "red box",
+   "visible": true,
+   "success": true,
+   "conf": 0.0537
+  },
+  {
+   "id": "d3_046",
+   "cond": "OR",
+   "rep": 2,
+   "label": "red box",
+   "visible": true,
+   "success": true,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_047",
+   "cond": "C6",
+   "rep": 2,
+   "label": "red box",
+   "visible": true,
+   "success": true,
+   "conf": 0.1123
+  },
+  {
+   "id": "d3_047",
+   "cond": "OR",
+   "rep": 2,
+   "label": "red box",
+   "visible": false,
+   "success": false,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_048",
+   "cond": "C6",
+   "rep": 2,
+   "label": "ladle",
+   "visible": false,
+   "success": false,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_048",
+   "cond": "OR",
+   "rep": 2,
+   "label": "ladle",
+   "visible": false,
+   "success": false,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_049",
+   "cond": "C6",
+   "rep": 2,
+   "label": "red box",
+   "visible": true,
+   "success": true,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_049",
+   "cond": "OR",
+   "rep": 2,
+   "label": "red box",
+   "visible": true,
+   "success": true,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_050",
+   "cond": "C6",
+   "rep": 2,
+   "label": "vase",
+   "visible": false,
+   "success": false,
+   "conf": 0.0627
+  },
+  {
+   "id": "d3_050",
+   "cond": "OR",
+   "rep": 2,
+   "label": "vase",
+   "visible": true,
+   "success": true,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_051",
+   "cond": "C6",
+   "rep": 2,
+   "label": "green bottle",
+   "visible": true,
+   "success": true,
+   "conf": 0.0564
+  },
+  {
+   "id": "d3_051",
+   "cond": "OR",
+   "rep": 2,
+   "label": "green bottle",
+   "visible": true,
+   "success": true,
+   "conf": 0.3516
+  },
+  {
+   "id": "d3_052",
+   "cond": "OR",
+   "rep": 2,
+   "label": "tablet",
+   "visible": true,
+   "success": true,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_053",
+   "cond": "C6",
+   "rep": 2,
+   "label": "dirty clothes",
+   "visible": false,
+   "success": false,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_053",
+   "cond": "OR",
+   "rep": 2,
+   "label": "dirty clothes",
+   "visible": true,
+   "success": true,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_054",
+   "cond": "C6",
+   "rep": 2,
+   "label": "vase",
+   "visible": false,
+   "success": false,
+   "conf": 0.0889
+  },
+  {
+   "id": "d3_054",
+   "cond": "OR",
+   "rep": 2,
+   "label": "vase",
+   "visible": true,
+   "success": true,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_055",
+   "cond": "C6",
+   "rep": 2,
+   "label": "kitchen utensils",
+   "visible": true,
+   "success": false,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_055",
+   "cond": "OR",
+   "rep": 2,
+   "label": "kitchen utensils",
+   "visible": true,
+   "success": false,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_056",
+   "cond": "C6",
+   "rep": 2,
+   "label": "white basket",
+   "visible": false,
+   "success": false,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_056",
+   "cond": "OR",
+   "rep": 2,
+   "label": "white basket",
+   "visible": false,
+   "success": false,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_057",
+   "cond": "C6",
+   "rep": 2,
+   "label": "orange basket",
+   "visible": true,
+   "success": true,
+   "conf": 0.1192
+  },
+  {
+   "id": "d3_057",
+   "cond": "OR",
+   "rep": 2,
+   "label": "orange basket",
+   "visible": true,
+   "success": true,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_058",
+   "cond": "C6",
+   "rep": 2,
+   "label": "clean towels",
+   "visible": false,
+   "success": false,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_058",
+   "cond": "OR",
+   "rep": 2,
+   "label": "clean towels",
+   "visible": true,
+   "success": true,
+   "conf": 0.0
+  },
+  {
+   "id": "d3_059",
+   "cond": "C6",
+   "rep": 2,
+   "label": "green bottle",
+   "visible": true,
+   "success": true,
+   "conf": 0.0506
+  },
+  {
+   "id": "d3_059",
+   "cond": "OR",
+   "rep": 2,
+   "label": "green bottle",
+   "visible": true,
+   "success": true,
+   "conf": 0.0
+  }
+ ]
+}

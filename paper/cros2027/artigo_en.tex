@@ -5,6 +5,7 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage[nocompress]{cite}
+\usepackage{xcolor}
 \usepackage{amsmath,amssymb,graphicx,booktabs,siunitx,url}
 \sisetup{separate-uncertainty=true}
 \sisetup{separate-uncertainty=true}
@@ -15,6 +16,7 @@
 \newcommand{\chair}{\ifanon the target wheelchair\else NARA\fi}
 \newcommand{\Chair}{\ifanon The target wheelchair\else NARA\fi}
 
+\providecommand{\placeholder}[1]{\textcolor{red}{#1}}
 \begin{document}
 \bstctlcite{IEEEcontrol}
 
@@ -32,7 +34,7 @@ E-mail: 20262640020@ifba.edu.br}}
 \maketitle
 
 \begin{abstract}
-Autonomous wheelchairs usually accept destinations from a fixed list, whereas their users ask for objects and refer to the past, as in ``take me to where I left my basket yesterday''. We extend a memory-augmented large language model (LLM) agent for household robots from a memory of dialogue to a memory of observations, each holding an RGB-D image, the pose of the chair, a time stamp and the room, and connect it to the ROS~2 and Nav2 stack of an autonomous wheelchair. An LLM interprets the request, a multimodal embedding model and a re-ranker retrieve candidate frames, a vision-language model segments the target, and the target is back-projected into the map to compute a collision-free approach pose for the chair. In a Gazebo pilot with one furnished house, three simulated days, 812 memory frames and 60 instructions, goals placed at the pose of the retrieved frame never met the success criterion, even when retrieval was correct, whereas 3D grounding produced 32 correct goals and 31 successful trials (95\% CI 0.39--0.64), against 55 of 60 for an oracle given the true object position. With the forward-only motion of the physical chair, the oracle fell to 44 of 60, and a recovery behavior tree over candidate approach poses raised it to 53. Once room and time were read from the request by rules, prompt techniques did not improve interpretation, and a reasoning model was worse and about 135 times slower. Retrieval, not navigation, is the main bottleneck.
+Autonomous wheelchairs usually accept destinations from a fixed list, whereas their users ask for objects and refer to the past, as in ``take me to where I left my basket yesterday''. We extend a memory-augmented large language model (LLM) agent for household robots from a memory of dialogue to a memory of RGB-D observations with pose, time and room, and connect it to the ROS~2 and Nav2 stack of an autonomous wheelchair. An LLM interprets the request, multimodal retrieval selects frames, a vision-language model (VLM) segments the target, and the target is projected into the map to compute a collision-free approach pose. On the forward-only profile of the physical chair, a behavior tree tries alternative approach poses and position hypotheses and, on arrival, asks the VLM to confirm the target in the live image. In a Gazebo study with one house, three simulated days, 812 memory frames, 60 instructions and two runs, goals at the pose of the retrieved frame never succeeded, 3D grounding succeeded in 58 of 120 trials, and an oracle given the true object position in 98 of 120 with the recovery tree (87 with a single goal). Selecting among grounded frames by agreement across views raised correct goals from 32 to 35 of 60, against up to 42 with perfect selection, but success changed only to 62 of 120. Arrival verification reduced silent failures, where the chair reports success at the wrong place, from 21 to 8 of 60, at the cost of 6 false alarms. Retrieval coverage, not navigation, is the main bottleneck.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -48,8 +50,10 @@ Large language models (LLMs) with retrieval-augmented generation (RAG)~\cite{lew
 This work extends the agent of~\cite{glocker2025empowered} from dialogue memory to a memory of observations and connects it to the ROS~2~\cite{macenski2022ros2} and Nav2~\cite{macenski2020marathon} stack of \chair, an autonomous wheelchair\ifanon\else{} developed by the GIPAR group at IFBA~\cite{gipar_noblenara}\fi. Our objective is to measure, in simulation, how much each layer of memory and grounding contributes to bringing the chair to the requested object. The contributions are:
 \begin{enumerate}
 \item a ROS~2 pipeline, released with the paper, that turns a natural-language request into a safe approach pose through a memory of RGB-D frames with pose, time and room, 3D grounding of the target, footprint-aware candidate goals and a recovery behavior tree that executes them on the chair's forward-only profile (applied contribution);
-\item a layered comparison in Gazebo, with an oracle that separates navigation errors from memory errors, showing that goals must come from the grounded object rather than from the camera pose;
+\item a layered comparison in Gazebo, with an oracle that separates navigation errors from memory errors, showing that goals must come from the grounded object rather than from the camera pose, and an analysis of the ceiling of better frame selection;
+\item closed-loop verification on arrival, in which the VLM confirms the target in the live image before the chair reports success, evaluated against a lightweight open-vocabulary detector.
 \end{enumerate}
+All results are from simulation, and the instructions that served to tune the system were also used to measure it, so the results are exploratory.
 
 % =====================================================================
 \section{Related Work}\label{sec:related}
@@ -88,14 +92,16 @@ J(\mathbf{g}) = \begin{cases} 3e, & e>0\\ -e, & e\le 0\end{cases} \;+\; 0.5\,(1-
 \end{equation}
 where $\alpha$ is the angle between the approach direction and the side from which the object was observed. Stopping farther than $s$ costs three times more than stopping closer, because a table top between chair and object otherwise led to distant goals. The pose is sent to Nav2.
 
-\textbf{Recovery tree.} On the physical chair, which cannot reverse, a single goal can be unreachable from the current pose. The decider therefore returns up to five candidate approach poses: the best poses around the grounded target, at least \SI{0.4}{\metre} apart, and, for C6, the best pose of other position hypotheses at least \SI{1}{\metre} away. A behavior tree (py\_trees, Fig.~\ref{fig:bt}) tries them in order: each candidate is first checked with Nav2's \texttt{ComputePathToPose} action on the forward-only profile and then executed with \texttt{NavigateToPose}; if all fail within the \SI{180}{\second} budget, the user is notified.
+\textbf{Recovery tree and arrival verification.} On the physical chair, which cannot reverse, a single goal can be unreachable from the current pose. The decider therefore returns up to three position hypotheses (the grounded target and the next best grounded positions at least \SI{1}{\metre} apart), each with up to two approach poses at least \SI{0.4}{\metre} apart. A behavior tree (py\_trees, Fig.~\ref{fig:bt}) tries the hypotheses in order. For each one, a Fallback tries its poses: a pose is first checked with Nav2's \texttt{ComputePathToPose} on the forward-only profile and then executed with \texttt{NavigateToPose}. On arrival, \texttt{VerifyTarget} sends the live camera image and the target name to Molmo3, which returns a confidence that the target is visible; below a threshold $\tau$ the hypothesis is rejected and the tree moves on, from the current pose, to the next one. If no hypothesis is confirmed within the \SI{180}{\second} budget, the user is notified. Without verification, the same poses (at most five) form one flat list, and the tree stops at the first pose that Nav2 reaches.
 
 \begin{figure}[!t]
 \centering
-\input{figs/bt_en.tex}
-\caption{Recovery behavior tree. The Fallback node tries each candidate's Sequence in order; a Sequence fails if no forward-only path exists or if Nav2 fails.}
+\resizebox{\columnwidth}{!}{\input{figs/bt_en.tex}}
+\caption{Recovery behavior tree with arrival verification. The root Fallback tries one Sequence per position hypothesis; each Sequence needs one reachable pose and a positive verification by Molmo3 (shaded), otherwise the next hypothesis is tried. If all fail, the user is notified.}
 \label{fig:bt}
 \end{figure}
+
+\textbf{Frame selection (C7).} C6 grounds the target in the ten best frames and keeps the single most confident mask. C7 changes two things. First, the ranking fuses three lists by reciprocal rank: image embedding, re-ranking and the similarity of the target to an LLM caption of each frame. Second, all grounded positions are clustered (within \SI{0.7}{\metre}) and each cluster is scored by the sum of its mask confidences weighted by $1/\sqrt{r+1}$ for rank $r$, so a position seen in several frames wins over a single confident view. The combination was chosen on a grid of indices, numbers of grounded frames, query expansion by the LLM and a soft room filter, and frozen before the navigation trials.
 
 \textbf{Conditions.} Table~\ref{tab:cond} adds one layer at a time. C2 reimplements the caption-and-agent design of ReMEmbR~\cite{anwar2024remembr} with the same models; its code, under a non-commercial license, was not used. The oracle (OR) receives the true object position and bounds navigation performance.
 
@@ -113,6 +119,7 @@ C3 & Qwen3-VL-Embedding; goal at the frame pose \\
 C4 & C3 + day and room filters from the interpretation \\
 C5 & C4 + Qwen3-VL-Reranker \\
 C6 & C5 + 3D grounding with Molmo3 and approach pose \\
+C7 & C6 + caption fusion and selection by agreement of views \\
 OR & True object position + approach pose (upper bound) \\
 \bottomrule
 \end{tabular}
@@ -120,7 +127,7 @@ OR & True object position + approach pose (upper bound) \\
 
 % =====================================================================
 \section{Implementation and Experiments}\label{sec:exp}
-\textbf{Platform.} ROS~2 Jazzy, Gazebo Harmonic and Nav2 on Ubuntu, with images rendered by OGRE on CPU. The chair model and navigation parameters come from the real chair\ifanon\else{}~\cite{gipar_noblenara}\fi: footprint \SI{1.05}{\metre}~$\times$~\SI{0.60}{\metre}, MPPI at \SI{20}{\hertz}, collision monitor and goal tolerance of \SI{0.45}{\metre}. For simulation only, the planner used a Reeds--Shepp model and the controller allowed reversing at up to \SI{0.3}{\metre\per\second}; the physical chair is configured for forward motion only. The stand-off was $s=\SI{0.3}{\metre}$. The models ran in batch on a cloud GPU (NVIDIA T4, half precision, Molmo3 pinned to one revision); their outputs were frozen and the goals were then executed in Gazebo.
+\textbf{Platform.} ROS~2 Jazzy, Gazebo Harmonic and Nav2 on Ubuntu, with images rendered by OGRE on CPU. The chair model and navigation parameters come from the real chair\ifanon\else{}~\cite{gipar_noblenara}\fi: footprint \SI{1.05}{\metre}~$\times$~\SI{0.60}{\metre}, MPPI at \SI{20}{\hertz}, collision monitor and goal tolerance of \SI{0.45}{\metre}. For simulation only, the planner used a Reeds--Shepp model and the controller allowed reversing at up to \SI{0.3}{\metre\per\second}; the physical chair is configured for forward motion only. The stand-off was $s=\SI{0.3}{\metre}$. The models ran in batch on a cloud GPU (NVIDIA T4, half precision, Molmo3 pinned to one revision); their outputs were frozen and the goals were then executed in Gazebo. For the same reason, verification was run in two rounds: the image captured at the end of each trial was scored by Molmo3 offline (\SI{1.5}{\second} per image on the T4), and each rejected trial with another hypothesis was continued in Gazebo from the pose where it had stopped.
 
 \textbf{Scenario.} The world is a furnished house with five rooms~\cite{awssmallhouse} (Fig.~\ref{fig:scene}). Fifteen targets (ten household models and five colored primitives) were placed on 21 locations, 14 on the floor and 7 on furniture tops, all reachable by the footprint. Over three simulated days, objects change place between days, some return to a usual location, and lighting alternates between morning and afternoon. Each day, an autonomous patrol along a predefined route wrote the memory, 812 key frames in total.
 
@@ -131,7 +138,7 @@ OR & True object position + approach pose (upper bound) \\
 \label{fig:scene}
 \end{figure}
 
-\textbf{Instructions and metrics.} Sixty instructions, 12 per family, were generated and frozen before running any model: class (``the spice box''), attribute (``the orange basket''), spatial (``the vase in the kitchen''), indirect (``I need a ladle to serve the soup'') and spatio-temporal (yesterday, $k$ days ago, usual place). A trial succeeds if, within \SI{180}{\second}, the chair stops with its footprint at most \SI{0.80}{\metre} from the target contour and a bearing error of at most \SI{35}{\degree}. We also report goal correctness (the goal itself meets the criterion) and recall@$k$, the number of instructions in which one of the $k$ best frames shows the target on the reference day, from geometric visibility. Each instruction is one trial from a start pose sampled at least \SI{3}{\metre} from the goal; we report counts with Wilson 95\% intervals, means $\pm$ standard deviations, and exact McNemar tests on paired outcomes with Holm correction.
+\textbf{Instructions and metrics.} Sixty instructions, 12 per family, were generated and frozen before running any model: class (``the spice box''), attribute (``the orange basket''), spatial (``the vase in the kitchen''), indirect (``I need a ladle to serve the soup'') and spatio-temporal (yesterday, $k$ days ago, usual place). A trial succeeds if, within \SI{180}{\second}, the chair stops with its footprint at most \SI{0.80}{\metre} from the target contour and a bearing error of at most \SI{35}{\degree}. We also report goal correctness (the goal itself meets the criterion) and recall@$k$, the number of instructions in which one of the $k$ best frames shows the target on the reference day, from geometric visibility. Each instruction is one trial from a start pose sampled at least \SI{3}{\metre} from the goal; the forward-only runs were repeated twice with independent executions, the second with the RGB-D camera enabled to capture arrival images; we report counts with Wilson 95\% intervals, intervals from a bootstrap that resamples the 17 target locations (trials at one location are not independent), means $\pm$ standard deviations, and exact McNemar tests on paired outcomes with Holm correction.
 
 
 % =====================================================================
@@ -162,30 +169,70 @@ OR & -- & -- & 60 & 55 (0.82--0.96) \\
 \parbox{\columnwidth}{\scriptsize R@$k$: instructions with the target in one of the $k$ best frames. C6 shares the retrieval of C5. n.r.: not run, as frame-pose goals fail the criterion by construction.}
 \end{table}
 
-\textbf{Forward-only profile.} We then ran OR and C6 with the navigation parameters of the physical chair (DUBIN planner, no reversing), once per instruction, with a single goal and with the recovery tree (Table~\ref{tab:real}). Without reversing, the oracle fell from 55 to 44 of 60 (13 trials worse, 2 better than with reversing). The recovery tree raised it to 53 (11 better, 2 worse; exact McNemar $p=0.02$). Of the 11 gains, 6 involved the path check or a later candidate and 5 were the same first goal succeeding on a second run, which shows how much a single run varies. C6 was unchanged (30 and 29 of 60), because its failures come from wrong goals, not from navigation. The tree took longer on its successes (\SI{35 \pm 39}{\second} against \SI{25 \pm 22}{\second} for the oracle) and notified the user in 10 oracle trials.
+\textbf{Forward-only profile.} Table~\ref{tab:real} gives the two runs with the navigation parameters of the physical chair (DUBIN planner, no reversing). Without reversing, the oracle fell from 55 to 44 and 43 of 60 with a single goal. The recovery tree raised it to 98 of 120 (17 trials better, 6 worse; exact McNemar $p=0.035$), but its effect was smaller in the second run (45 against 43) than in the first (53 against 44), and a single goal gave the same outcome in both runs for 55 of 60 instructions, so part of the first-run gain was run-to-run variation. C6 was unchanged by the tree (29 of 60 in each run), because its failures come from wrong goals, not from navigation. The tree took longer on its successes (\SI{31.9 \pm 32.0}{\second} for OR against \SI{22.8 \pm 18.9}{\second} with a single goal).
 
 \begin{table}[!t]
 \centering
-\caption{Forward-Only Profile of the Physical Chair (60 Instructions, One Run)}\label{tab:real}
+\caption{Forward-Only Profile of the Physical Chair (60 Instructions, Two Runs)}\label{tab:real}
 \footnotesize
-\begin{tabular}{@{}lrrr@{}}
+\begin{tabular}{@{}llrrr@{}}
 \toprule
-Cond. & With reversing & Single goal & Recovery tree \\
+Cond. & Execution & Run 1 & Run 2 & Total (95\% CI by location) \\
 \midrule
-OR & 55 & 44 (0.61--0.83) & 53 (0.78--0.94) \\
-C6 & 31 & 30 (0.38--0.62) & 29 (0.36--0.61) \\
+OR & single goal & 44 & 43 & 87/120 (0.58--0.85) \\
+OR & recovery tree & 53 & 45 & 98/120 (0.71--0.91) \\
+C6 & recovery tree & 29 & 29 & 58/120 (0.27--0.68) \\
+C7 & recovery tree & 31 & 31 & 62/120 (0.32--0.68) \\
 \bottomrule
 \end{tabular}\\[1mm]
-\parbox{\columnwidth}{\scriptsize Successes with Wilson 95\% CI. ``With reversing'': Table~\ref{tab:pilot}, simulation only.}
+\parbox{\columnwidth}{\scriptsize Successes per run of 60. Intervals from a bootstrap over the 17 target locations. With reversing (simulation only, Table~\ref{tab:pilot}): OR 55, C6 31.}
 \end{table}
 
-\textbf{Discussion.} For a wheelchair, the goal must come from where the object is, not from where the camera was: every frame-pose condition failed even when retrieval was right, and grounding closed most of that gap. The remaining bottleneck is retrieval: of the 28 incorrect C6 goals, 21 had no frame showing the target among the ten candidates, five failed at grounding and two at the vote over days for habit queries. By family, C6 succeeded in 10 of 12 attribute requests but in 3 of 12 indirect ones, where the LLM often names an object that is not in the home; the inventory helped there (3 against 1 of 12 without it), but the overall gain was not significant (2 better, 0 worse; $p=0.5$). Unlike~\cite{glocker2025empowered}, a few rules on the request served this short structured task better than prompt techniques, and explicit reasoning was slower and less accurate, consistent with~\cite{li2025when}.
+\textbf{Frame selection.} On the grid, with ten grounded frames, keeping the most confident mask gave 32 correct goals with the image index (C6) and at most 34 with captions; selection by agreement of views gave 35 with the fused index, and perfect selection among the grounded positions would give 36 to 39 for the same settings and 42 at best over the grid. Query expansion and the soft room filter changed the count by at most 2. A memory of YOLOE detections~\cite{wang2025yoloe} instead of frames gave at most 16. The ceiling is set by coverage: in about 21 instructions no grounded frame was at the target. In navigation, C7 reached 62 of 120 against 58 for C6 (13 better, 9 worse; $p=0.52$), 21 of 24 attribute requests but 5 of 24 indirect ones, so three more correct goals did not translate into a measurable gain with 60 instructions.
 
-\textbf{Limitations.} All results come from simulation in one house, with synthetic English instructions and a patrol along a predefined route; the rules and the inventory were chosen after inspecting pilot data, so the pilot is exploratory; models ran in half precision; each condition had a single trial per instruction; and the forward-only runs were made once, so differences of a few trials are within run-to-run variation. Differences between simulation and the real chair (lighting, sensor noise, people) remain untested.
+\textbf{Arrival verification.} Table~\ref{tab:verify} scores the verifiers on the 118 arrival images of OR and C6 in the second run, against whether the target was visible from the final pose (by geometry). YOLOE, run on CPU, missed most targets (recall 0.42 at a confidence of 0.05, precision 0.75), and was dropped. Molmo3 was more useful: at $\tau=0.8$ it confirmed 43 of 78 visible targets and wrongly confirmed 9 of 40 arrivals without the target. Table~\ref{tab:closed} shows the effect on C6. Without verification, the chair declared success whenever Nav2 reached a pose, and 21 of those 50 declarations were at the wrong place. With verification and a second round, 15 rejected trials moved to another hypothesis; 4 of them had a correct one, and 3 were recovered. Silent failures fell to 8, and the user was notified in 29 trials instead of 10, but in 6 of them the chair was in fact at the object. \placeholder{[INSERIR RESULTADO: second-round arrivals scored by Molmo3; 4 of the 8 silent failures are second-round arrivals not yet verified.]}
+
+\begin{table}[!t]
+\centering
+\caption{Arrival Verifiers on 118 Arrival Images (OR and C6, Run 2)}\label{tab:verify}
+\footnotesize
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Verifier & Threshold & Precision & Recall & Specificity \\
+\midrule
+YOLOE (CPU) & 0.05 & 0.75 & 0.42 & 0.73 \\
+Molmo3 & 0.3 & 0.76 & 0.64 & 0.60 \\
+Molmo3 & 0.8 & 0.83 & 0.55 & 0.78 \\
+Molmo3 & 0.95 & 0.84 & 0.47 & 0.83 \\
+\bottomrule
+\end{tabular}\\[1mm]
+\parbox{\columnwidth}{\scriptsize Positive: target visible from the final pose (78 of 118 images), from geometry.}
+\end{table}
+
+\begin{table}[!t]
+\centering
+\caption{Outcome Reported to the User, C6 with Recovery Tree (Run 2, 60 Trials)}\label{tab:closed}
+\footnotesize
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Chair at the object? / Chair reports & No verification & Molmo3, $\tau=0.8$ \\
+\midrule
+Yes / success & 29 & 23 \\
+No / success (silent failure) & 21 & 8 \\
+No / user notified & 10 & 23 \\
+Yes / user notified (false alarm) & 0 & 6 \\
+\bottomrule
+\end{tabular}\\[1mm]
+\parbox{\columnwidth}{\scriptsize Two trials without an arrival image keep their unverified outcome.}
+\end{table}
+
+\textbf{Discussion.} For a wheelchair, the goal must come from where the object is, not from where the camera was: every frame-pose condition failed even when retrieval was right, and grounding closed most of that gap. The remaining bottleneck is coverage: of the 28 incorrect C6 goals, 21 had no frame showing the target among the ten candidates, and better selection among grounded frames could recover at most a few of the rest. Indirect requests remain the weakest family, because the LLM often names an object that is not in the home. Navigation adds a second, smaller loss on the forward-only chair, which the recovery tree reduces for correct goals but cannot fix for wrong ones. For a user who cannot check the result, a silent failure is worse than a notification; verification on arrival turned most silent failures into notifications, at the price of false alarms when the VLM missed a visible target. A lower threshold trades the two. Unlike~\cite{glocker2025empowered}, a few rules on the request served this short structured task better than prompt techniques, and explicit reasoning was slower and less accurate, consistent with~\cite{li2025when}.
+
+\textbf{Limitations.} All results come from simulation in one house, with synthetic English instructions and a patrol along a predefined route. The rules, the inventory, the frame selection and the threshold were chosen on the same 60 instructions used to measure them, so the results are exploratory and likely optimistic. Two runs separate only large effects, and trials at one location are correlated. Verification was evaluated offline, in two rounds, and only on C6; its latency on the chair's computer is untested. Differences between simulation and the real chair (lighting, sensor noise, people) remain untested.
 
 % =====================================================================
 \section{Conclusion}\label{sec:conclusion}
-We extended a memory-augmented LLM agent from dialogue to observations and connected it to the Nav2 stack of an autonomous wheelchair. In simulation, 3D grounding of the target and a footprint-aware approach pose were necessary for any success, and with them the chair reached the requested object in 31 of 60 instructions, against 55 of 60 for an oracle; the gap is in retrieval. On the forward-only profile of the physical chair, a recovery tree over candidate goals recovered most of what the oracle lost without reversing. Prompt techniques added little once room and time were read by rules. Future work: a larger study with new worlds, seven days and 200 instructions; retrieval that searches the whole memory for indirect requests; repeated forward-only runs; an online ROS~2 node with an action interface; and tests on recorded data of the real chair, followed by trials with risk analysis, emergency stop and an isolated area.
+We extended a memory-augmented LLM agent from dialogue to observations and connected it to the Nav2 stack of an autonomous wheelchair. In simulation, 3D grounding and a footprint-aware approach pose were necessary for any success; with them, and on the forward-only profile of the physical chair, the chair reached the requested object in about half of the trials, against four in five for an oracle with a recovery tree. Better selection among grounded frames added a few correct goals but no measurable success, because the memory often holds no frame of the target. Asking the VLM to confirm the target on arrival made failures visible to the user. Future work: new worlds, seven days and new instructions for a confirmatory test; exploration when the memory lacks the target; online verification on the chair's computer; and tests on recorded data of the real chair, followed by trials with risk analysis, emergency stop and an isolated area.
 
 \section*{Code Availability}
 Code, worlds, frozen instructions, raw outputs and analysis scripts: \repo.

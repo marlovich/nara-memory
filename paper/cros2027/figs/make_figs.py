@@ -17,8 +17,10 @@ L = {
             gpu='modelos: GPU em nuvem, em lote'),
 }
 BT = (H / 'bt_template.tex').read_text()
-LB = {'en': dict(sel='Fallback', notify='notify\\\\user', path='path to\\\\candidate', go='navigate to\\\\candidate'),
-      'pt': dict(sel='Fallback', notify='avisar o\\\\usuário', path='caminho até\\\\candidata', go='navegar até\\\\candidata')}
+LB = {'en': dict(hyp='Fallback over position hypotheses', h='hyp.', poses='poses', pose='pose', notify='notify\\\\user',
+                 path='forward-only\\\\path exists', go='navigate\\\\(Nav2)', verify='verify target\\\\(Molmo3)'),
+      'pt': dict(hyp='Fallback sobre hipóteses de posição', h='hip.', poses='poses', pose='pose', notify='avisar o\\\\usuário',
+                 path='existe caminho\\\\sem ré', go='navegar\\\\(Nav2)', verify='verificar alvo\\\\(Molmo3)')}
 for lang, d in LB.items():
     s = BT
     for k, v in d.items():

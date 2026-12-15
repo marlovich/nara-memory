@@ -3,7 +3,7 @@
 Por variante: sucessos por repetição, total, IC de Wilson e IC por reamostragem agrupada por local do alvo (os ensaios
 de um mesmo local não são independentes), McNemar exato pareado (BT contra meta única, por instrução e repetição),
 tempo e caminho dos sucessos (média ± desvio-padrão), candidatas usadas pela BT e casos perto do limite do critério.
-Uso: analyze_realprofile.py <nav_single.jsonl> <nav_bt.jsonl> <instructions_day3.jsonl> <saida.json>
+Uso: analyze_realprofile.py <nav_single.jsonl> <nav_bt.jsonl (OR, C6 e C7)> <instructions_day3.jsonl> <saida.json>
 """
 import sys, json, math, random, statistics as st, collections
 from math import comb
@@ -43,7 +43,7 @@ def mcnemar(b, c):
 
 out = {}
 rows = {'single': load(S), 'bt': load(B)}
-for cond in ('OR', 'C6'):
+for cond in ('OR', 'C6', 'C7'):
     for var in ('single', 'bt'):
         R = [r for r in rows[var] if r['cond'] == cond]
         if not R:
@@ -65,6 +65,11 @@ for cond in ('OR', 'C6'):
     if common:
         bb = sum(b[x] and not a[x] for x in common); cc = sum(a[x] and not b[x] for x in common)
         out[f'{cond}|bt_vs_single'] = dict(pares=len(common), bt_melhor=bb, bt_pior=cc, p_mcnemar=round(mcnemar(bb, cc), 4))
+bt = {(r['cond'], r['id'], r.get('rep')): r['sucesso'] for r in rows['bt']}
+pairs = [k[1:] for k in bt if k[0] == 'C7' and ('C6',) + k[1:] in bt]
+if pairs:   # C7 contra C6, ambos com a árvore, pareados por instrução e repetição
+    bb = sum(bt[('C7',) + x] and not bt[('C6',) + x] for x in pairs); cc = sum(bt[('C6',) + x] and not bt[('C7',) + x] for x in pairs)
+    out['C7_vs_C6|bt'] = dict(pares=len(pairs), c7_melhor=bb, c7_pior=cc, p_mcnemar=round(mcnemar(bb, cc), 4))
 json.dump(out, open(OUT, 'w'), indent=1, ensure_ascii=False)
 for k, v in out.items():
     print(k, json.dumps(v, ensure_ascii=False))

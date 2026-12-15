@@ -1,17 +1,22 @@
-% Template of the recovery behavior tree figure. Generated into bt_en.tex and bt_pt.tex by make_figs.py; edit here.
+% Template of the recovery behavior tree figure with arrival verification. Generated into bt_en.tex and bt_pt.tex by make_figs.py; edit here.
 \begin{tikzpicture}[font=\footnotesize, >=Latex,
   ctl/.style={draw, fill=gray!15, minimum width=7mm, minimum height=6mm, inner sep=1pt},
   act/.style={draw, rounded corners=2pt, align=center, inner sep=2pt, text width=15mm, minimum height=8mm},
+  ver/.style={act, fill=gray!30, very thick},
   lab/.style={font=\scriptsize, align=center}]
-\node[ctl] (sel) at (4.2,0) {?};
-\node[lab, right=1mm of sel] {Fallback};
-\node[ctl] (s1) at (1.6,-1.1) {$\rightarrow$};
-\node[ctl] (s2) at (5.05,-1.1) {$\rightarrow$};
-\node[lab] at (6.6,-1.1) {$\cdots$};
-\node[act, text width=12mm] (n) at (7.75,-1.1) {avisar o\\usuário};
-\node[act] (p1) at (0.75,-2.3) {caminho até\\candidata 1};
-\node[act] (g1) at (2.45,-2.3) {navegar até\\candidata 1};
-\node[act] (p2) at (4.2,-2.3) {caminho até\\candidata 2};
-\node[act] (g2) at (5.9,-2.3) {navegar até\\candidata 2};
-\foreach \a/\b in {sel/s1, sel/s2, sel/n, s1/p1, s1/g1, s2/p2, s2/g2} \draw (\a.south) -- (\b.north);
+\node[ctl] (root) at (4.2,0.2) {?};
+\node[lab, right=1mm of root] {Fallback sobre hipóteses de posição};
+\node[ctl] (h1) at (2.0,-0.9) {$\rightarrow$};
+\node[lab, left=1mm of h1] {hip. 1};
+\node[lab] (h2) at (5.3,-0.9) {hip. 2 $\cdots$};
+\node[act, text width=12mm] (n) at (7.6,-0.9) {avisar o\\usuário};
+\node[ctl] (sel) at (0.9,-2.0) {?};
+\node[lab, left=1mm of sel] {poses};
+\node[ver] (v1) at (3.3,-2.0) {verificar alvo\\(Molmo3)};
+\node[ctl] (s1) at (0.2,-3.0) {$\rightarrow$};
+\node[lab] at (1.6,-3.0) {pose 2 $\cdots$};
+\node[act] (p1) at (-0.65,-4.1) {existe caminho\\sem ré};
+\node[act] (g1) at (1.05,-4.1) {navegar\\(Nav2)};
+\foreach \a/\b in {root/h1, root/h2, root/n, h1/sel, h1/v1, sel/s1, s1/p1, s1/g1} \draw (\a.south) -- (\b.north);
+\draw (sel.south) -- (1.6,-2.8);
 \end{tikzpicture}

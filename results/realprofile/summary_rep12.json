@@ -213,5 +213,67 @@
   "bt_melhor": 1,
   "bt_pior": 2,
   "p_mcnemar": 1.0
+ },
+ "C7|bt": {
+  "n": 120,
+  "sucessos": 62,
+  "por_rep": {
+   "1": "31/60",
+   "2": "31/60"
+  },
+  "wilson": [
+   0.428,
+   0.604
+  ],
+  "ic_por_local": [
+   0.321,
+   0.68,
+   17
+  ],
+  "tempo": [
+   19.4,
+   14.9
+  ],
+  "caminho": [
+   7.36,
+   3.21
+  ],
+  "perto_do_limite": [
+   "d3_021",
+   "d3_027",
+   "d3_040",
+   "d3_053",
+   "d3_055",
+   "d3_059"
+  ],
+  "falhas_por_local": {
+   "coffee table": 6,
+   "balcony table": 6,
+   "shoe rack": 2,
+   "tv cabinet": 5,
+   "gym floor 2": 4,
+   "bedroom floor 2": 5,
+   "kitchen floor 1": 8,
+   "bedroom floor 1": 2,
+   "kitchen floor 3": 4,
+   "gym floor 3": 2,
+   "bedroom floor 3": 3,
+   "kitchen counter left": 6,
+   "kitchen counter right": 2,
+   "family room floor 1": 3
+  },
+  "candidata_usada": {
+   "1": 95,
+   "None": 20,
+   "2": 4,
+   "4": 1
+  },
+  "avisou_usuario": 18
+ },
+ "C7_vs_C6|bt": {
+  "pares": 120,
+  "c7_melhor": 13,
+  "c7_pior": 9,
+  "p_mcnemar": 0.5235
  }
 }

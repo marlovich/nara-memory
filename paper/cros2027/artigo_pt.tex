@@ -5,6 +5,7 @@
 \usepackage[utf8]{inputenc}
 \usepackage[brazilian]{babel}
 \usepackage[nocompress]{cite}
+\usepackage{xcolor}
 \usepackage{amsmath,amssymb,graphicx,booktabs,siunitx,url}
 \sisetup{separate-uncertainty=true, output-decimal-marker={,}}
 \usepackage{tikz}
@@ -12,6 +13,7 @@
 \renewcommand{\IEEEkeywordsname}{Palavras-chave}
 \renewcommand{\abstractname}{Resumo}
 
+\providecommand{\placeholder}[1]{\textcolor{red}{#1}}
 \begin{document}
 \bstctlcite{IEEEcontrol}
 
@@ -25,7 +27,7 @@ E-mail: 20262640020@ifba.edu.br}}
 \maketitle
 
 \begin{abstract}
-Cadeiras de rodas autônomas costumam aceitar destinos de uma lista fixa, enquanto seus usuários pedem objetos e se referem ao passado, como em ``me leve até onde deixei minha cesta ontem''. Estendemos um agente com modelo de linguagem de grande porte (LLM) e memória para robôs domésticos, trocando a memória de diálogo por uma memória de observações, cada uma com uma imagem RGB-D, a pose da cadeira, o instante e o cômodo, e o ligamos à pilha ROS~2 e Nav2 de uma cadeira de rodas autônoma. Um LLM interpreta o pedido, um modelo de embeddings multimodal e um reordenador recuperam quadros candidatos, um modelo visão-linguagem segmenta o alvo, e o alvo é retroprojetado no mapa para calcular uma pose de aproximação sem colisão para a cadeira. Num piloto em Gazebo com uma casa mobiliada, três dias simulados, 812 quadros na memória e 60 instruções, metas na pose do quadro recuperado nunca atenderam ao critério de sucesso, mesmo com a busca correta, enquanto a ancoragem 3D produziu 32 metas corretas e 31 ensaios com sucesso (IC 95\%: 0,39--0,64), contra 55 de 60 de um oráculo que recebe a posição real do objeto. Só andando para a frente, como a cadeira física, o oráculo caiu para 44 de 60, e uma árvore de comportamento de recuperação sobre poses de aproximação candidatas o elevou para 53. Com cômodo e tempo lidos do pedido por regras, as técnicas de prompt não melhoraram a interpretação, e um modelo de raciocínio foi pior e cerca de 135 vezes mais lento. O gargalo principal é a busca, não a navegação.
+Cadeiras de rodas autônomas costumam aceitar destinos de uma lista fixa, enquanto seus usuários pedem objetos e se referem ao passado, como em ``me leve aonde deixei minha cesta ontem''. Estendemos um agente com modelo de linguagem de grande porte (LLM) e memória para robôs domésticos, passando de uma memória do diálogo para uma memória de observações RGB-D com pose, tempo e cômodo, e o ligamos à pilha ROS~2 e Nav2 de uma cadeira de rodas autônoma. Um LLM interpreta o pedido, uma busca multimodal seleciona quadros, um modelo de visão e linguagem (VLM) segmenta o alvo, e o alvo é projetado no mapa para calcular uma pose de aproximação sem colisão. No perfil só para a frente da cadeira física, uma árvore de comportamento tenta poses e hipóteses de posição alternativas e, ao chegar, pede ao VLM que confirme o alvo na imagem ao vivo. Num estudo em Gazebo com uma casa, três dias simulados, 812 quadros de memória, 60 instruções e duas execuções, as metas na pose do quadro recuperado nunca tiveram sucesso, a ancoragem 3D teve sucesso em 58 de 120 ensaios, e um oráculo com a posição real do objeto, em 98 de 120 com a árvore de recuperação (87 com meta única). Escolher entre os quadros ancorados pela concordância entre vistas elevou as metas corretas de 32 para 35 de 60, contra até 42 com seleção perfeita, mas o sucesso só passou para 62 de 120. A verificação ao chegar reduziu as falhas silenciosas, em que a cadeira declara sucesso no lugar errado, de 21 para 8 de 60, ao custo de 6 alarmes falsos. A cobertura da memória, e não a navegação, é o principal gargalo.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -41,8 +43,10 @@ Modelos de linguagem de grande porte (LLMs) com geração aumentada por recupera
 Este trabalho estende o agente de~\cite{glocker2025empowered} da memória de diálogo para uma memória de observações e o liga à pilha ROS~2~\cite{macenski2022ros2} e Nav2~\cite{macenski2020marathon} da NARA, cadeira de rodas autônoma desenvolvida pelo grupo GIPAR do IFBA~\cite{gipar_noblenara}. O objetivo é medir, em simulação, quanto cada camada de memória e de ancoragem contribui para levar a cadeira ao objeto pedido. As contribuições são:
 \begin{enumerate}
 \item um encadeamento em ROS~2, publicado com o artigo, que transforma um pedido em linguagem natural numa pose de aproximação segura, por meio de uma memória de quadros RGB-D com pose, tempo e cômodo, da ancoragem 3D do alvo, de metas candidatas que consideram o contorno da cadeira e de uma árvore de comportamento de recuperação que as executa no perfil da cadeira, só para a frente (contribuição aplicada);
-\item uma comparação por camadas em Gazebo, com um oráculo que separa erros de navegação de erros de memória, mostrando que a meta deve vir do objeto ancorado e não da pose da câmera;
+\item uma comparação por camadas em Gazebo, com um oráculo que separa erros de navegação de erros de memória, mostrando que a meta deve vir do objeto ancorado e não da pose da câmera, e uma análise do teto de uma seleção melhor de quadros;
+\item a verificação em malha fechada ao chegar, em que o VLM confirma o alvo na imagem ao vivo antes de a cadeira declarar sucesso, avaliada contra um detector leve de vocabulário aberto.
 \end{enumerate}
+Todos os resultados vêm de simulação, e as instruções que serviram para ajustar o sistema também foram usadas para medi-lo; os resultados são, portanto, exploratórios.
 
 % =====================================================================
 \section{Trabalhos Relacionados}\label{sec:related}
@@ -81,14 +85,16 @@ J(\mathbf{g}) = \begin{cases} 3e, & e>0\\ -e, & e\le 0\end{cases} \;+\; 0{,}5\,(
 \end{equation}
 em que $\alpha$ é o ângulo entre a direção de aproximação e o lado de onde o objeto foi observado. Parar mais longe que $s$ custa três vezes mais que parar mais perto, porque um tampo de mesa entre a cadeira e o objeto levava, de outro modo, a metas distantes. A pose é enviada ao Nav2.
 
-\textbf{Árvore de recuperação.} A cadeira física não dá ré, e uma meta única pode ficar inalcançável da pose atual. Por isso o decisor devolve até cinco poses de aproximação candidatas: as melhores em torno do alvo ancorado, a pelo menos \SI{0.4}{\metre} entre si, e, na C6, a melhor pose de outras hipóteses de posição a pelo menos \SI{1}{\metre}. Uma árvore de comportamento (py\_trees, Fig.~\ref{fig:bt}) as tenta em ordem: cada candidata é primeiro conferida com a ação \texttt{ComputePathToPose} do Nav2 no perfil só para a frente e depois executada com \texttt{NavigateToPose}; se todas falharem dentro do limite de \SI{180}{\second}, o usuário é avisado.
+\textbf{Árvore de recuperação e verificação ao chegar.} A cadeira física não dá ré, e uma meta única pode ficar inalcançável da pose atual. Por isso o decisor devolve até três hipóteses de posição (o alvo ancorado e as próximas melhores posições ancoradas, a pelo menos \SI{1}{\metre} uma da outra), cada uma com até duas poses de aproximação a pelo menos \SI{0,4}{\metre}. Uma árvore de comportamento (py\_trees, Fig.~\ref{fig:bt}) tenta as hipóteses em ordem. Para cada uma, um Fallback tenta suas poses: a pose é primeiro checada com a ação \texttt{ComputePathToPose} do Nav2 no perfil só para a frente e depois executada com \texttt{NavigateToPose}. Ao chegar, \texttt{VerifyTarget} envia a imagem ao vivo da câmera e o nome do alvo ao Molmo3, que devolve a confiança de que o alvo está visível; abaixo de um limiar $\tau$ a hipótese é rejeitada e a árvore passa, da pose atual, à seguinte. Se nenhuma hipótese for confirmada dentro do limite de \SI{180}{\second}, o usuário é avisado. Sem verificação, as mesmas poses (no máximo cinco) formam uma lista única, e a árvore para na primeira pose que o Nav2 alcança.
 
 \begin{figure}[!t]
 \centering
-\input{figs/bt_pt.tex}
-\caption{Árvore de comportamento de recuperação. O nó Fallback tenta a sequência de cada candidata em ordem; uma sequência falha se não houver caminho só para a frente ou se o Nav2 falhar.}
+\resizebox{\columnwidth}{!}{\input{figs/bt_pt.tex}}
+\caption{Árvore de comportamento de recuperação com verificação ao chegar. O Fallback raiz tenta uma sequência por hipótese de posição; cada sequência exige uma pose alcançável e uma verificação positiva pelo Molmo3 (sombreada); caso contrário, tenta a hipótese seguinte. Se todas falharem, o usuário é avisado.}
 \label{fig:bt}
 \end{figure}
+
+\textbf{Seleção de quadros (C7).} A C6 ancora o alvo nos dez melhores quadros e fica com a máscara mais confiante. A C7 muda duas coisas. Primeiro, a ordenação funde três listas por posto recíproco: a codificação da imagem, a reordenação e a semelhança do alvo com uma legenda de cada quadro gerada pelo LLM. Segundo, todas as posições ancoradas são agrupadas (a até \SI{0,7}{\metre}), e cada grupo recebe a soma das confianças de suas máscaras, ponderadas por $1/\sqrt{r+1}$ para o posto $r$; assim, uma posição vista em vários quadros vence uma única vista confiante. A combinação foi escolhida numa grade de índices, números de quadros ancorados, expansão da consulta pelo LLM e filtro de cômodo brando, e congelada antes dos ensaios de navegação.
 
 \textbf{Condições.} A Tabela~\ref{tab:cond} acrescenta uma camada por vez. A C2 reimplementa o desenho de legendas e agente do ReMEmbR~\cite{anwar2024remembr} com os mesmos modelos; o código original, sob licença não comercial, não foi usado. O oráculo (OR) recebe a posição real do objeto e limita o desempenho da navegação.
 
@@ -106,6 +112,7 @@ C3 & Qwen3-VL-Embedding; meta na pose do quadro \\
 C4 & C3 + filtros de dia e cômodo da interpretação \\
 C5 & C4 + Qwen3-VL-Reranker \\
 C6 & C5 + ancoragem 3D com Molmo3 e pose de aproximação \\
+C7 & C6 + fusão com legendas e seleção pela concordância das vistas \\
 OR & Posição real do objeto + pose de aproximação (limite) \\
 \bottomrule
 \end{tabular}
@@ -113,7 +120,7 @@ OR & Posição real do objeto + pose de aproximação (limite) \\
 
 % =====================================================================
 \section{Implementação e Experimentos}\label{sec:exp}
-\textbf{Plataforma.} ROS~2 Jazzy, Gazebo Harmonic e Nav2 no Ubuntu, com imagens renderizadas pelo OGRE na CPU. O modelo da cadeira e os parâmetros de navegação vêm da cadeira real~\cite{gipar_noblenara}: contorno de \SI{1.05}{\metre}~$\times$~\SI{0.60}{\metre}, MPPI a \SI{20}{\hertz}, monitor de colisão e tolerância de chegada de \SI{0.45}{\metre}. Só na simulação, o planejador usou o modelo de Reeds--Shepp e o controlador permitiu ré de até \SI{0.3}{\metre\per\second}; a cadeira física está configurada para andar só para a frente. A distância de parada foi $s=\SI{0.3}{\metre}$. Os modelos rodaram em lote numa GPU em nuvem (NVIDIA T4, meia precisão, Molmo3 fixado numa revisão); suas saídas foram congeladas e as metas foram depois executadas no Gazebo.
+\textbf{Plataforma.} ROS~2 Jazzy, Gazebo Harmonic e Nav2 no Ubuntu, com imagens renderizadas pelo OGRE na CPU. O modelo da cadeira e os parâmetros de navegação vêm da cadeira real~\cite{gipar_noblenara}: contorno de \SI{1.05}{\metre}~$\times$~\SI{0.60}{\metre}, MPPI a \SI{20}{\hertz}, monitor de colisão e tolerância de chegada de \SI{0.45}{\metre}. Só na simulação, o planejador usou o modelo de Reeds--Shepp e o controlador permitiu ré de até \SI{0.3}{\metre\per\second}; a cadeira física está configurada para andar só para a frente. A distância de parada foi $s=\SI{0.3}{\metre}$. Os modelos rodaram em lote numa GPU em nuvem (NVIDIA T4, meia precisão, Molmo3 fixado numa revisão); suas saídas foram congeladas e as metas foram depois executadas no Gazebo. Pelo mesmo motivo, a verificação rodou em duas rodadas: a imagem capturada ao fim de cada ensaio foi avaliada pelo Molmo3 fora da simulação (\SI{1,5}{\second} por imagem na T4), e cada ensaio rejeitado com outra hipótese foi continuado no Gazebo a partir da pose em que parou.
 
 \textbf{Cenário.} O mundo é uma casa mobiliada com cinco cômodos~\cite{awssmallhouse} (Fig.~\ref{fig:scene}). Quinze alvos (dez modelos domésticos e cinco primitivas coloridas) foram postos em 21 locais, 14 no chão e 7 sobre móveis, todos alcançáveis pelo contorno da cadeira. Ao longo de três dias simulados, os objetos mudam de lugar entre os dias, alguns voltam a um local habitual, e a iluminação alterna entre manhã e tarde. A cada dia, uma ronda autônoma por um percurso predefinido gravou a memória, com 812 quadros-chave no total.
 
@@ -124,7 +131,7 @@ OR & Posição real do objeto + pose de aproximação (limite) \\
 \label{fig:scene}
 \end{figure}
 
-\textbf{Instruções e métricas.} Sessenta instruções, 12 por família, foram geradas e congeladas antes de rodar qualquer modelo: classe (``the spice box''), atributo (``the orange basket''), espacial (``the vase in the kitchen''), indireta (``I need a ladle to serve the soup'') e espaço-temporal (ontem, há $k$ dias, lugar habitual); as instruções estão em inglês, idioma dos modelos. Um ensaio tem sucesso se, em até \SI{180}{\second}, a cadeira para com o contorno a no máximo \SI{0.80}{\metre} do contorno do alvo e com erro de orientação de no máximo \SI{35}{\degree}. Também relatamos a meta correta (a própria meta atende ao critério) e a recuperação@$k$, o número de instruções em que um dos $k$ melhores quadros mostra o alvo no dia de referência, pela visibilidade geométrica. Cada instrução é um ensaio, a partir de uma pose inicial sorteada a pelo menos \SI{3}{\metre} da meta; relatamos contagens com intervalos de Wilson de 95\%, médias $\pm$ desvios-padrão e testes exatos de McNemar sobre resultados pareados, com correção de Holm.
+\textbf{Instruções e métricas.} Sessenta instruções, 12 por família, foram geradas e congeladas antes de rodar qualquer modelo: classe (``the spice box''), atributo (``the orange basket''), espacial (``the vase in the kitchen''), indireta (``I need a ladle to serve the soup'') e espaço-temporal (ontem, há $k$ dias, lugar habitual); as instruções estão em inglês, idioma dos modelos. Um ensaio tem sucesso se, em até \SI{180}{\second}, a cadeira para com o contorno a no máximo \SI{0.80}{\metre} do contorno do alvo e com erro de orientação de no máximo \SI{35}{\degree}. Também relatamos a meta correta (a própria meta atende ao critério) e a recuperação@$k$, o número de instruções em que um dos $k$ melhores quadros mostra o alvo no dia de referência, pela visibilidade geométrica. Cada instrução é um ensaio, a partir de uma pose inicial sorteada a pelo menos \SI{3}{\metre} da meta; os ensaios só para a frente foram repetidos duas vezes, com execuções independentes, a segunda com a câmera RGB-D ligada para capturar as imagens de chegada; relatamos contagens com intervalos de Wilson de 95\%, intervalos por reamostragem dos 17 locais de alvo (os ensaios num mesmo local não são independentes), médias $\pm$ desvios-padrão e testes exatos de McNemar sobre resultados pareados, com correção de Holm.
 
 
 % =====================================================================
@@ -155,30 +162,70 @@ OR & -- & -- & 60 & 55 (0,82--0,96) \\
 \parbox{\columnwidth}{\scriptsize R@$k$: instruções com o alvo num dos $k$ melhores quadros. A C6 usa a busca da C5. n.e.: não executado, pois metas na pose do quadro falham no critério por construção.}
 \end{table}
 
-\textbf{Perfil só para a frente.} Em seguida, rodamos OR e C6 com os parâmetros de navegação da cadeira física (planejador DUBIN, sem ré), uma vez por instrução, com meta única e com a árvore de recuperação (Tabela~\ref{tab:real}). Sem ré, o oráculo caiu de 55 para 44 de 60 (13 ensaios piores e 2 melhores que com ré). A árvore de recuperação o elevou para 53 (11 melhores, 2 piores; McNemar exato $p=0{,}02$). Dos 11 ganhos, 6 envolveram a conferência do caminho ou uma candidata seguinte, e 5 foram a mesma primeira meta com sucesso numa segunda execução, o que mostra quanto uma execução única varia. A C6 não mudou (30 e 29 de 60), porque suas falhas vêm de metas erradas, não da navegação. A árvore levou mais tempo nos sucessos (\SI{35 \pm 39}{\second} contra \SI{25 \pm 22}{\second} no oráculo) e avisou o usuário em 10 ensaios do oráculo.
+\textbf{Perfil só para a frente.} A Tabela~\ref{tab:real} traz as duas execuções com os parâmetros de navegação da cadeira física (planejador DUBIN, sem ré). Sem ré, o oráculo caiu de 55 para 44 e 43 de 60 com meta única. A árvore de recuperação o elevou a 98 de 120 (17 ensaios melhores, 6 piores; McNemar exato $p=0{,}035$), mas o efeito foi menor na segunda execução (45 contra 43) do que na primeira (53 contra 44), e a meta única teve o mesmo resultado nas duas execuções em 55 de 60 instruções; parte do ganho da primeira execução era, portanto, variação entre execuções. A C6 não mudou com a árvore (29 de 60 em cada execução), porque suas falhas vêm de metas erradas, não da navegação. A árvore levou mais tempo nos sucessos (\SI{31,9 \pm 32,0}{\second} no OR, contra \SI{22,8 \pm 18,9}{\second} com meta única).
 
 \begin{table}[!t]
 \centering
-\caption{Perfil Só para a Frente da Cadeira Física (60 Instruções, Uma Execução)}\label{tab:real}
+\caption{Perfil Só para a Frente da Cadeira Física (60 Instruções, Duas Execuções)}\label{tab:real}
 \footnotesize
-\begin{tabular}{@{}lrrr@{}}
+\begin{tabular}{@{}llrrr@{}}
 \toprule
-Cond. & Com ré & Meta única & Árvore de recuperação \\
+Cond. & Execução & Exec. 1 & Exec. 2 & Total (IC 95\% por local) \\
 \midrule
-OR & 55 & 44 (0,61--0,83) & 53 (0,78--0,94) \\
-C6 & 31 & 30 (0,38--0,62) & 29 (0,36--0,61) \\
+OR & meta única & 44 & 43 & 87/120 (0,58--0,85) \\
+OR & árvore & 53 & 45 & 98/120 (0,71--0,91) \\
+C6 & árvore & 29 & 29 & 58/120 (0,27--0,68) \\
+C7 & árvore & 31 & 31 & 62/120 (0,32--0,68) \\
 \bottomrule
 \end{tabular}\\[1mm]
-\parbox{\columnwidth}{\scriptsize Sucessos com IC 95\% de Wilson. ``Com ré'': Tabela~\ref{tab:pilot}, só na simulação.}
+\parbox{\columnwidth}{\scriptsize Sucessos por execução de 60. Intervalos por reamostragem dos 17 locais de alvo. Com ré (só simulação, Tabela~\ref{tab:pilot}): OR 55, C6 31.}
 \end{table}
 
-\textbf{Discussão.} Numa cadeira de rodas, a meta deve vir de onde o objeto está, não de onde a câmera estava: todas as condições com meta na pose do quadro falharam mesmo com a busca certa, e a ancoragem fechou a maior parte dessa diferença. O gargalo restante é a busca: das 28 metas erradas da C6, 21 não tinham nenhum quadro com o alvo entre os dez candidatos, cinco falharam na ancoragem e duas no voto entre dias dos pedidos de hábito. Por família, a C6 teve sucesso em 10 de 12 pedidos por atributo, mas em só 3 de 12 indiretos, em que o LLM muitas vezes nomeia um objeto que não está na casa; o inventário ajudou nesses casos (3 contra 1 de 12 sem ele), mas o ganho total não foi significativo (2 melhores, 0 piores; $p=0{,}5$). Ao contrário de~\cite{glocker2025empowered}, poucas regras sobre o pedido serviram melhor que as técnicas de prompt nesta tarefa curta e estruturada, e o raciocínio explícito foi mais lento e menos exato, de acordo com~\cite{li2025when}.
+\textbf{Seleção de quadros.} Na grade, com dez quadros ancorados, ficar com a máscara mais confiante deu 32 metas corretas com o índice de imagens (C6) e no máximo 34 com legendas; a seleção pela concordância das vistas deu 35 com o índice fundido, e uma seleção perfeita entre as posições ancoradas daria de 36 a 39 com os mesmos ajustes e 42 no melhor caso da grade. A expansão da consulta e o filtro de cômodo brando mudaram a contagem em no máximo 2. Uma memória de detecções do YOLOE~\cite{wang2025yoloe} no lugar dos quadros deu no máximo 16. O teto é dado pela cobertura: em cerca de 21 instruções nenhum quadro ancorado estava no alvo. Na navegação, a C7 chegou a 62 de 120, contra 58 da C6 (13 melhores, 9 piores; $p=0{,}52$), com 21 de 24 pedidos por atributo, mas 5 de 24 indiretos; três metas corretas a mais não viraram ganho mensurável com 60 instruções.
 
-\textbf{Limitações.} Todos os resultados vêm de simulação numa só casa, com instruções sintéticas em inglês e uma ronda por percurso predefinido; as regras e o inventário foram escolhidos após examinar os dados do piloto, que por isso é exploratório; os modelos rodaram em meia precisão; cada condição teve um ensaio por instrução; e as rodadas só para a frente foram feitas uma vez, de modo que diferenças de poucos ensaios estão dentro da variação entre execuções. As diferenças entre a simulação e a cadeira real (iluminação, ruído dos sensores, pessoas) seguem sem teste.
+\textbf{Verificação ao chegar.} A Tabela~\ref{tab:verify} avalia os verificadores nas 118 imagens de chegada do OR e da C6 na segunda execução, contra a visibilidade do alvo a partir da pose final (pela geometria). O YOLOE, em CPU, perdeu a maioria dos alvos (revocação 0,42 com confiança 0,05; precisão 0,75) e foi descartado. O Molmo3 foi mais útil: com $\tau=0{,}8$, confirmou 43 de 78 alvos visíveis e confirmou por engano 9 de 40 chegadas sem o alvo. A Tabela~\ref{tab:closed} mostra o efeito na C6. Sem verificação, a cadeira declarava sucesso sempre que o Nav2 alcançava uma pose, e 21 dessas 50 declarações estavam no lugar errado. Com a verificação e uma segunda rodada, 15 ensaios rejeitados passaram a outra hipótese; 4 deles tinham uma correta, e 3 foram recuperados. As falhas silenciosas caíram para 8, e o usuário foi avisado em 29 ensaios em vez de 10, mas em 6 deles a cadeira estava de fato no objeto. \placeholder{[INSERIR RESULTADO: chegadas da segunda rodada avaliadas pelo Molmo3; 4 das 8 falhas silenciosas são chegadas da segunda rodada ainda não verificadas.]}
+
+\begin{table}[!t]
+\centering
+\caption{Verificadores em 118 Imagens de Chegada (OR e C6, Execução 2)}\label{tab:verify}
+\footnotesize
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Verificador & Limiar & Precisão & Revocação & Especificidade \\
+\midrule
+YOLOE (CPU) & 0,05 & 0,75 & 0,42 & 0,73 \\
+Molmo3 & 0,3 & 0,76 & 0,64 & 0,60 \\
+Molmo3 & 0,8 & 0,83 & 0,55 & 0,78 \\
+Molmo3 & 0,95 & 0,84 & 0,47 & 0,83 \\
+\bottomrule
+\end{tabular}\\[1mm]
+\parbox{\columnwidth}{\scriptsize Positivo: alvo visível da pose final (78 de 118 imagens), pela geometria.}
+\end{table}
+
+\begin{table}[!t]
+\centering
+\caption{Resultado Informado ao Usuário, C6 com Árvore de Recuperação (Execução 2, 60 Ensaios)}\label{tab:closed}
+\footnotesize
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Cadeira no objeto? / A cadeira informa & Sem verificação & Molmo3, $\tau=0{,}8$ \\
+\midrule
+Sim / sucesso & 29 & 23 \\
+Não / sucesso (falha silenciosa) & 21 & 8 \\
+Não / usuário avisado & 10 & 23 \\
+Sim / usuário avisado (alarme falso) & 0 & 6 \\
+\bottomrule
+\end{tabular}\\[1mm]
+\parbox{\columnwidth}{\scriptsize Dois ensaios sem imagem de chegada mantêm o resultado sem verificação.}
+\end{table}
+
+\textbf{Discussão.} Numa cadeira de rodas, a meta deve vir de onde o objeto está, não de onde a câmera estava: todas as condições com meta na pose do quadro falharam mesmo com a busca certa, e a ancoragem fechou a maior parte dessa distância. O gargalo restante é a cobertura: das 28 metas incorretas da C6, 21 não tinham nenhum quadro com o alvo entre os dez candidatos, e uma seleção melhor entre os quadros ancorados recuperaria no máximo poucas das demais. Os pedidos indiretos continuam a família mais fraca, porque o LLM muitas vezes nomeia um objeto que não está na casa. A navegação acrescenta uma segunda perda, menor, na cadeira só para a frente, que a árvore de recuperação reduz para metas corretas, mas não corrige para metas erradas. Para um usuário que não pode conferir o resultado, uma falha silenciosa é pior que um aviso; a verificação ao chegar transformou a maioria das falhas silenciosas em avisos, ao preço de alarmes falsos quando o VLM não viu um alvo visível. Um limiar menor troca um pelo outro. Diferentemente de~\cite{glocker2025empowered}, algumas regras sobre o pedido serviram melhor a esta tarefa curta e estruturada do que as técnicas de prompt, e o raciocínio explícito foi mais lento e menos preciso, em linha com~\cite{li2025when}.
+
+\textbf{Limitações.} Todos os resultados vêm de simulação numa só casa, com instruções sintéticas em inglês e uma patrulha por rota predefinida. As regras, o inventário, a seleção de quadros e o limiar foram escolhidos nas mesmas 60 instruções usadas para medi-los; os resultados são exploratórios e provavelmente otimistas. Duas execuções só separam efeitos grandes, e os ensaios num mesmo local são correlacionados. A verificação foi avaliada fora da simulação, em duas rodadas, e só na C6; sua latência no computador da cadeira não foi testada. As diferenças entre simulação e cadeira real (iluminação, ruído dos sensores, pessoas) continuam sem teste.
 
 % =====================================================================
 \section{Conclusão}\label{sec:conclusion}
-Estendemos um agente LLM com memória do diálogo para as observações e o ligamos à pilha Nav2 de uma cadeira de rodas autônoma. Em simulação, a ancoragem 3D do alvo e uma pose de aproximação que considera o contorno da cadeira foram necessárias para qualquer sucesso, e com elas a cadeira chegou ao objeto pedido em 31 de 60 instruções, contra 55 de 60 do oráculo; a diferença está na busca. No perfil só para a frente da cadeira física, uma árvore de recuperação sobre metas candidatas recuperou a maior parte do que o oráculo perdeu sem ré. As técnicas de prompt acrescentaram pouco quando cômodo e tempo foram lidos por regras. Trabalhos futuros: um estudo maior, com novos mundos, sete dias e 200 instruções; uma busca que percorra toda a memória nos pedidos indiretos; rodadas repetidas só para a frente; um nó ROS~2 em tempo real com interface de ação; e testes com dados gravados da cadeira real, seguidos de ensaios com análise de risco, parada de emergência e área isolada.
+Estendemos um agente LLM com memória do diálogo para as observações e o ligamos à pilha Nav2 de uma cadeira de rodas autônoma. Em simulação, a ancoragem 3D e uma pose de aproximação que considera o contorno da cadeira foram necessárias para qualquer sucesso; com elas, e no perfil só para a frente da cadeira física, a cadeira chegou ao objeto pedido em cerca de metade dos ensaios, contra quatro em cinco para um oráculo com árvore de recuperação. Uma seleção melhor entre os quadros ancorados acrescentou poucas metas corretas e nenhum sucesso mensurável, porque a memória muitas vezes não tem nenhum quadro do alvo. Pedir ao VLM que confirme o alvo ao chegar tornou as falhas visíveis ao usuário. Trabalhos futuros: novos mundos, sete dias e novas instruções para um teste confirmatório; exploração quando a memória não tem o alvo; verificação embarcada no computador da cadeira; e testes com dados gravados da cadeira real, seguidos de ensaios com análise de risco, parada de emergência e área isolada.
 
 \section*{Disponibilidade do Código}
 Código, mundos, instruções congeladas, saídas brutas e scripts de análise: \url{https://github.com/marlovich/nara-memory}.

@@ -132,4 +132,8 @@ C.~D. Kim, S.~Lee, C.~Clark \emph{et~al.}, ``{Molmo3}: Unifying visual
   \url{https://github.com/aws-robotics/aws-robomaker-small-house-world},
   accessed: Dec. 14, 2026.
 
+\bibitem{wang2025yoloe}
+A.~Wang, L.~Liu, H.~Chen, Z.~Lin, J.~Han, and G.~Ding, ``{YOLOE}: Real-time
+  seeing anything,'' arXiv:2503.07465, 2025, doi: 10.48550/arXiv.2503.07465.
+
 \end{thebibliography}

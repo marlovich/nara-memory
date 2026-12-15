@@ -57,30 +57,45 @@ World W1: AWS small house, 5 rooms, 15 target objects on 21 locations; memory of
 
 Details: [`results/pilot/relatorio_piloto_w1.md`](results/pilot/relatorio_piloto_w1.md) and [`results/interpretation/relatorio_testes_interp.md`](results/interpretation/relatorio_testes_interp.md) (in Portuguese).
 
-## 3b. Towards the physical chair (in progress, Dec. 2026)
+## 3b. Towards the physical chair (Dec. 2026)
 
-- **Forward-only profile.** All new trials use the navigation parameters of the physical chair (`profile:=real`: DUBIN planner, no reversing). Results: `results/realprofile/`.
-- **Recovery behavior tree.** `nara_memory/bt_executor.py` (py_trees, node `bt_executor`) runs a Fallback over candidate approach poses: each candidate is first checked with Nav2's `ComputePathToPose`, then executed with `NavigateToPose`; if all fail, the user is notified. Candidates come from `decide_w1.py` (`NCANDS`, default 5): the best poses around the grounded target and the best pose of other position hypotheses.
+All results below are from Gazebo, with the navigation parameters of the physical chair (`profile:=real`: DUBIN planner, no reversing), two independent runs, on the same 60 instructions used to tune the system (exploratory).
+
+- **Recovery behavior tree with arrival verification.** `nara_memory/bt_executor.py` (py_trees, node `bt_executor`). The root Fallback tries one Sequence per position hypothesis; each Sequence needs a reachable pose (`ComputePathToPose` on the forward-only profile, then `NavigateToPose`) and, with `verify`, a positive `VerifyTarget`; if no hypothesis is confirmed, the user is notified.
   ```
-  {o} Fallback
-      {-} candidate 1:  path exists? -> navigate
-      {-} candidate 2:  path exists? -> navigate
-      ...
+  {o} Fallback over position hypotheses
+      {-} hypothesis 1
+          {o} poses: {-} path exists? -> navigate   (pose 1, pose 2)
+          --> verify target (Molmo3, conf >= 0.8)
+      {-} hypothesis 2 ...
       --> notify the user
   ```
-  Topics: input `/nara_memory/goal_candidates` (JSON list of `[x, y, yaw]`), output `/nara_memory/bt_status` (JSON events).
-- **Object memory and hybrid retrieval.** `src/simulation/tools/object_memory.py` (YOLOE, open vocabulary from the memory inventory) and `src/experiments/hybrid/` (grid of retrieval and grounding combinations; GPU package for LLM query expansion, caption retrieval and Molmo3 on more candidates).
+  Topics: input `/nara_memory/goal_candidates`, output `/nara_memory/bt_status`.
+- **Frame selection (C7).** `src/experiments/hybrid/`: fusion of image, re-ranking and caption rankings, and selection of the grounded position seen in most frames (`SEL=cluster`). Grid: `results/hybrid/grid_gpu_{max,cluster,oracle}.json`, `grid_gpu_table.csv`.
+- **Arrival verification.** `src/experiments/verify/`: Colab package (`make_verify_package.py`, `verify_batch.py`), scoring (`score_verify.py`), outcomes (`verify_outcomes.py`, `round2_summary.py`). Results: `results/verify2/`.
 
-**Forward-only results (one run, 60 instructions, `results/realprofile/summary_rep1.json`):**
+**Navigation (`results/realprofile/summary_rep12.json`):**
 
-| Cond. | With reversing (pilot) | Single goal | Recovery tree |
-|---|---|---|---|
-| OR | 55 | 44 (0.61–0.83) | 53 (0.78–0.94) |
-| C6 | 31 | 30 (0.38–0.62) | 29 (0.36–0.61) |
+| Cond. | Execution | Run 1 | Run 2 | Total (95% CI by location) |
+|---|---|---|---|---|
+| OR | single goal | 44 | 43 | 87/120 (0.58–0.85) |
+| OR | recovery tree | 53 | 45 | 98/120 (0.71–0.91) |
+| C6 | recovery tree | 29 | 29 | 58/120 (0.27–0.68) |
+| C7 | recovery tree | 31 | 31 | 62/120 (0.32–0.68) |
 
-With the tree the oracle gained 11 trials and lost 2 (exact McNemar p = 0.02); 6 of the gains used the path check or a later candidate, 5 were run-to-run variation. C6 is limited by retrieval, not by navigation. A second run is pending.
+Tree vs single goal (OR): 17 better, 6 worse, McNemar p = 0.035. C7 vs C6: 13 better, 9 worse, p = 0.52. Correct goals: 32 (C6), 35 (C7), up to 42 with perfect selection; in about 21 instructions no grounded frame shows the target.
 
-**Retrieval grid on the development set (`results/hybrid/grid_dev_local.json`, CPU only):** the YOLOE object memory alone reached 11–20 correct goals of 60 and fusion with image retrieval did not improve on the current pipeline (32). The GPU package (`src/experiments/hybrid/`) tests a soft room filter, more Molmo3 candidates, caption retrieval and LLM query expansion.
+**What the chair reports to the user (Molmo3, threshold 0.8, `results/verify2/`):**
+
+| Cond. (trials) | Verification | Success, at object | Success, wrong place (silent failure) | Notified, wrong place | Notified, at object (false alarm) |
+|---|---|---|---|---|---|
+| C6 (60) | none | 29 | 21 | 10 | 0 |
+| C6 (60) | Molmo3 | 20 | 0 | 31 | 9 |
+| C7 (120) | none | 62 | 38 | 20 | 0 |
+| C7 (120) | Molmo3 | 43 | 12 | 46 | 19 |
+| OR (60) | Molmo3 | 21 | 0 | 15 | 24 |
+
+YOLOE (CPU) as verifier: recall 0.42, dropped. A second round (next hypothesis after a rejection) reached a correct hypothesis in 3 of 15 C6 trials, but the verifier rejected all three: it did not help.
 
 ## 4. Requirements
 
@@ -197,6 +212,6 @@ Claude (Anthropic) was used to write and debug the simulation, experiment and an
 | **R4** avaliação quantitativa | Sucesso, meta correta e recuperação@10 contra a linha de base C1 e o oráculo; Tabelas II e III do artigo |
 | **R5** contribuição própria | Seção 8 deste README |
 
-**Resultado principal (simulação):** o sistema completo (C6) levou a cadeira ao objeto em 31 de 60 pedidos, contra 55 do oráculo; metas na pose da câmera (C1 a C5) não atenderam ao critério. O gargalo é a busca na memória. No perfil da cadeira real (sem ré), o oráculo caiu para 44 de 60 e a árvore de recuperação (py_trees) o levou a 53.
+**Resultado principal (simulação):** o sistema completo (C6) levou a cadeira ao objeto em 31 de 60 pedidos, contra 55 do oráculo; metas na pose da câmera (C1 a C5) não atenderam ao critério. O gargalo é a busca na memória. No perfil da cadeira real (sem ré, duas execuções), a árvore de recuperação (py_trees) levou o oráculo de 87 para 98 de 120; a C6 ficou em 58 e a C7 (seleção por consenso entre vistas) em 62 de 120. A verificação ao chegar com o Molmo3 reduziu as falhas silenciosas da C6 de 21 para 0 de 60, ao custo de 9 alarmes falsos.
 
 Documentos da pesquisa em `docs/`; artigo em `paper/cros2027/`.

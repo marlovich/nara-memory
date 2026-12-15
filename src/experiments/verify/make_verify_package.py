@@ -18,7 +18,11 @@ for f in sorted(glob.glob(f'{ARR}/*.png')):
     T.append(dict(img=n, label=lab[(iid, cond)]))
 json.dump(T, open(f'{P}/chegadas.json', 'w'))
 here = os.path.dirname(os.path.abspath(__file__))
-shutil.copy(f'{here}/verify_batch.py', P); shutil.copy(f'{here}/verify_colab.ipynb', P)
+shutil.copy(f'{here}/verify_batch.py', P)
+# o caderno abre o zip pelo nome e grava numa pasta própria de cada pacote (sem misturar com pacotes anteriores)
+nome = os.path.basename(OUT); saida = nome.replace('pacote_', '').replace('.zip', '') + '_saida'
+nb = open(f'{here}/verify_colab.ipynb').read().replace('pacote_verif_w1.zip', nome).replace('verif_w1_saida', saida)
+open(f'{P}/verify_colab.ipynb', 'w').write(nb)
 with zipfile.ZipFile(OUT, 'w', zipfile.ZIP_DEFLATED) as z:
     for root, _, fs in os.walk(P):
         for f in fs:

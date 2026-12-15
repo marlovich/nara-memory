@@ -15,7 +15,10 @@ import numpy as np
 from PIL import Image
 
 PKG, OUT = sys.argv[1], sys.argv[2]; os.makedirs(OUT, exist_ok=True); F = f'{OUT}/respostas.jsonl'
-H = json.load(open(f'{PKG}/hybrid.json')); FR = H['quadros']; K_IMG, K_CAP = H['k_img'], H['k_cap']
+ETAPA = int(sys.argv[sys.argv.index('--etapa') + 1]) if '--etapa' in sys.argv else 0   # 0: todas; 1 expansão e embeddings; 2 reordenação; 3 legendas; 4 Molmo3
+DRY = os.environ.get('DRY') == '1'   # só conta o que falta (sem GPU)
+MAX_SEG = int(os.environ.get('MAX_SEG', 1500))
+H = json.load(open(f'{PKG}/hybrid.json')); FR = H['quadros']; K_IMG, K_CAP = int(os.environ.get('K_IMG', 20)), int(os.environ.get('K_CAP', 5))
 LLM, EMB, VLEMB, VLRR = 'Qwen/Qwen3-4B-Instruct-2507', 'Qwen/Qwen3-Embedding-0.6B', 'Qwen/Qwen3-VL-Embedding-2B', 'Qwen/Qwen3-VL-Reranker-2B'
 MOLMO, MOLMO_REV = 'allenai/Molmo3-4B', '652d8f8166420a34bab1cde0a841290eb1c43f4d'
 DONE = {}
@@ -42,10 +45,20 @@ def free():
     gc.collect(); import torch; torch.cuda.empty_cache()
 
 
-import torch
-assert torch.cuda.is_available(), 'Ative a GPU do notebook.'
-DT = torch.bfloat16 if torch.cuda.get_device_capability(0)[0] >= 8 else torch.float16
-save(f'env|{int(time.time())}', gpu=torch.cuda.get_device_name(0), pacote=H['hash'])
+if not DRY:
+    import torch
+    assert torch.cuda.is_available(), 'Ative a GPU do notebook.'
+    DT = torch.bfloat16 if torch.cuda.get_device_capability(0)[0] >= 8 else torch.float16
+    save(f'env|{int(time.time())}', gpu=torch.cuda.get_device_name(0), pacote=H['hash'], etapa=ETAPA)
+INV = H['inventario']
+
+
+def in_inv(o):   # o alvo do LLM já é um item do inventário (ou contém um)? Então não precisa de expansão
+    return any(o == x or o in x.split() or x.endswith(' ' + o) or o.endswith(' ' + x) for x in INV)
+
+
+def run_stage(n):
+    return ETAPA in (0, n) and not DRY
 t0 = time.time()
 
 # 1. expansão pelo LLM -------------------------------------------------------------------------------------------
@@ -53,7 +66,7 @@ SYS = ('You help a robotic wheelchair find objects at home. The home contains th
        'Choose, from that list only, up to 3 objects that the person most likely wants to go to, best first. '
        'Reply only with JSON: {"items": ["...", "..."]}.').replace('INV', '; '.join(H['inventario']))
 todo = [i for i in H['instrucoes'] if f'exp|{i["id"]}' not in DONE]
-if todo:
+if todo and run_stage(1):
     from transformers import AutoTokenizer, AutoModelForCausalLM
     tok = AutoTokenizer.from_pretrained(LLM); m = AutoModelForCausalLM.from_pretrained(LLM, dtype=DT, device_map='cuda').eval()
     for i in todo:
@@ -72,14 +85,17 @@ print('1. expansão ok', round(time.time() - t0), 's', flush=True)
 
 
 def queries(i):
-    return list(dict.fromkeys([i['alvo']] + DONE[f'exp|{i["id"]}']['itens']))[:3]
+    """Alvo do LLM; os itens da expansão só entram quando o alvo não está no inventário (expansão automática)."""
+    e = DONE.get(f'exp|{i["id"]}', {}).get('itens', []) if not in_inv(i['alvo']) else []
+    return list(dict.fromkeys([i['alvo']] + e))[:3]
 
 
 Q = sorted({q for i in H['instrucoes'] if i['alvo'] for q in queries(i)})
 
 # 2. imagem: embedding e reordenação para as consultas que o piloto não tinha ----------------------------------------
 new = [q for q in Q if f'vlemb|{q}' not in OLD and f'vlemb|{q}' not in DONE]
-if new:
+print('consultas', len(Q), '| embeddings a fazer', len(new), flush=True)
+if new and run_stage(1):
     from sentence_transformers import SentenceTransformer
     st = SentenceTransformer(VLEMB, device='cuda', trust_remote_code=True)
     V = np.concatenate([st.encode([img(f['id']) for f in FR[a:a + 16]], normalize_embeddings=True) for a in range(0, len(FR), 16)])
@@ -88,17 +104,19 @@ if new:
         save(f'vlemb|{q}', sim=(V @ e).round(5).tolist())
     del st, V; free()
 new_rr = [q for q in Q if f'rr|{q}' not in OLD and f'rr|{q}' not in DONE]
-if new_rr:
+print('reordenações a fazer', len(new_rr), flush=True)
+if new_rr and run_stage(2):
     from sentence_transformers import CrossEncoder
     ce = CrossEncoder(VLRR, device='cuda', trust_remote_code=True)
     for q in new_rr:
-        s = np.array((DONE.get(f'vlemb|{q}') or OLD[f'vlemb|{q}'])['sim']); ix = [int(j) for j in np.argsort(-s)[:200]]
-        sc = ce.predict([(f'a photo of a {q}', img(FR[j]['id'])) for j in ix]); save(f'rr|{q}', frames=ix, score=[round(float(x), 5) for x in sc])
+        s = np.array((DONE.get(f'vlemb|{q}') or OLD[f'vlemb|{q}'])['sim']); ix = [int(j) for j in np.argsort(-s)[:100]]   # 100 melhores (o piloto usou 200; cabe numa sessão da T4)
+        sc = ce.predict([(f'a photo of a {q}', img(FR[j]['id'])) for j in ix], batch_size=8, show_progress_bar=False)
+        save(f'rr|{q}', frames=ix, score=[round(float(x), 5) for x in sc]); print('   rr', q, round(time.time() - t0), 's', flush=True)
     del ce; free()
 print('2. imagem ok', round(time.time() - t0), 's', flush=True)
 
 # 3. legendas -----------------------------------------------------------------------------------------------------
-if any(f'capsim|{q}' not in DONE for q in Q):
+if any(f'capsim|{q}' not in DONE for q in Q) and run_stage(3):
     from sentence_transformers import SentenceTransformer
     se = SentenceTransformer(EMB, device='cuda')
     CE = se.encode(H['legendas'], normalize_embeddings=True, batch_size=32)
@@ -119,20 +137,27 @@ for i in H['instrucoes']:
     if not i['alvo']:
         continue
     for q in queries(i)[:2]:
+        if not (DONE.get(f'rr|{q}') or OLD.get(f'rr|{q}') or DONE.get(f'vlemb|{q}') or OLD.get(f'vlemb|{q}')):
+            continue
         r = DONE.get(f'rr|{q}') or OLD.get(f'rr|{q}')
-        order = [r['frames'][j] for j in np.argsort(-np.array(r['score']))]
+        if r and 'frames' in r:
+            order = [r['frames'][j] for j in np.argsort(-np.array(r['score']))]
+        else:   # sem reordenação: ordem do embedding
+            v = DONE.get(f'vlemb|{q}') or OLD.get(f'vlemb|{q}')
+            order = [int(j) for j in np.argsort(-np.array(v['sim']))[:100]] if v else []
         dsets = [[d] for d in i['dias']] if i['habitual'] else [i['dias']]
         for days in dsets:
             a = [f for f in order if ok(f, days, i['comodo'])]
             b = [f for f in order if ok(f, days, None) and f not in a]          # cômodo brando
-            cap = np.argsort(-np.array(DONE[f'capsim|{q}']['sim']))
-            c = [int(f) for f in cap if ok(int(f), days, None)][:K_CAP]
-            for f in (a + b)[:K_IMG] + c:
+            cs = DONE.get(f'capsim|{q}')
+            c = [int(f) for f in np.argsort(-np.array(cs['sim'])) if ok(int(f), days, None)][:K_CAP] if cs else []
+            for rank, f in list(enumerate((a + b)[:K_IMG])) + list(enumerate(c)):
                 k = f'seg|{FR[f]["id"]}|{q}'
                 if k not in OLD and k not in DONE:
-                    need.append((k, FR[f]['id'], q))
-need = list(dict.fromkeys(need)); print('4. segmentações a fazer:', len(need), flush=True)
-if need:
+                    need.append((rank + (0 if q == i['alvo'] else 5), k, FR[f]['id'], q))
+need = [x[1:] for x in sorted(dict(((x[1], x) for x in sorted(need, reverse=True))).values())]   # mais bem colocados primeiro
+print('4. segmentações a fazer:', len(need), '(limite', MAX_SEG, ')', flush=True); need = need[:MAX_SEG]
+if need and run_stage(4):
     from transformers import AutoModelForImageTextToText, AutoProcessor
     p = AutoProcessor.from_pretrained(MOLMO, revision=MOLMO_REV, trust_remote_code=True)
     mm = AutoModelForImageTextToText.from_pretrained(MOLMO, revision=MOLMO_REV, trust_remote_code=True, dtype=DT, device_map='cuda').eval()

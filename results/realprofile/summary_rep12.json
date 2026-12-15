@@ -1,0 +1,217 @@
+{
+ "OR|single": {
+  "n": 120,
+  "sucessos": 87,
+  "por_rep": {
+   "1": "44/60",
+   "2": "43/60"
+  },
+  "wilson": [
+   0.639,
+   0.797
+  ],
+  "ic_por_local": [
+   0.582,
+   0.847,
+   17
+  ],
+  "tempo": [
+   22.8,
+   18.9
+  ],
+  "caminho": [
+   7.27,
+   3.24
+  ],
+  "perto_do_limite": [
+   "d3_000",
+   "d3_011",
+   "d3_016",
+   "d3_033",
+   "d3_043",
+   "d3_051",
+   "d3_052",
+   "d3_059"
+  ],
+  "falhas_por_local": {
+   "balcony table": 2,
+   "gym floor 1": 2,
+   "living room floor 2": 4,
+   "tv cabinet": 6,
+   "family room floor 1": 5,
+   "kitchen floor 1": 6,
+   "gym floor 2": 2,
+   "kitchen floor 3": 2,
+   "bedroom floor 3": 2,
+   "bedroom floor 2": 1,
+   "living room floor 3": 1
+  }
+ },
+ "OR|bt": {
+  "n": 120,
+  "sucessos": 98,
+  "por_rep": {
+   "1": "53/60",
+   "2": "45/60"
+  },
+  "wilson": [
+   0.738,
+   0.876
+  ],
+  "ic_por_local": [
+   0.705,
+   0.911,
+   17
+  ],
+  "tempo": [
+   31.9,
+   32.0
+  ],
+  "caminho": [
+   7.58,
+   3.1
+  ],
+  "perto_do_limite": [
+   "d3_000",
+   "d3_004",
+   "d3_007",
+   "d3_009",
+   "d3_011",
+   "d3_017",
+   "d3_020",
+   "d3_021",
+   "d3_037",
+   "d3_038",
+   "d3_042",
+   "d3_043",
+   "d3_047",
+   "d3_055"
+  ],
+  "falhas_por_local": {
+   "balcony table": 2,
+   "bedroom floor 3": 3,
+   "living room floor 2": 4,
+   "kitchen floor 1": 6,
+   "gym floor 2": 2,
+   "bedroom floor 1": 1,
+   "kitchen floor 3": 1,
+   "living room floor 3": 1,
+   "tv cabinet": 2
+  },
+  "candidata_usada": {
+   "1": 87,
+   "None": 25,
+   "4": 2,
+   "2": 4,
+   "3": 1,
+   "5": 1
+  },
+  "avisou_usuario": 25
+ },
+ "OR|bt_vs_single": {
+  "pares": 120,
+  "bt_melhor": 17,
+  "bt_pior": 6,
+  "p_mcnemar": 0.0347
+ },
+ "C6|single": {
+  "n": 60,
+  "sucessos": 30,
+  "por_rep": {
+   "1": "30/60"
+  },
+  "wilson": [
+   0.377,
+   0.623
+  ],
+  "ic_por_local": [
+   0.295,
+   0.691,
+   17
+  ],
+  "tempo": [
+   22.3,
+   13.0
+  ],
+  "caminho": [
+   7.42,
+   3.28
+  ],
+  "perto_do_limite": [
+   "d3_051",
+   "d3_055"
+  ],
+  "falhas_por_local": {
+   "coffee table": 3,
+   "balcony table": 3,
+   "shoe rack": 1,
+   "tv cabinet": 2,
+   "gym floor 2": 2,
+   "bedroom floor 3": 5,
+   "kitchen floor 3": 2,
+   "bedroom floor 2": 1,
+   "kitchen floor 1": 4,
+   "kitchen counter left": 4,
+   "kitchen counter right": 1,
+   "family room floor 1": 2
+  }
+ },
+ "C6|bt": {
+  "n": 120,
+  "sucessos": 58,
+  "por_rep": {
+   "1": "29/60",
+   "2": "29/60"
+  },
+  "wilson": [
+   0.396,
+   0.572
+  ],
+  "ic_por_local": [
+   0.271,
+   0.677,
+   17
+  ],
+  "tempo": [
+   23.9,
+   21.0
+  ],
+  "caminho": [
+   7.83,
+   3.96
+  ],
+  "perto_do_limite": [
+   "d3_001",
+   "d3_051",
+   "d3_053",
+   "d3_055"
+  ],
+  "falhas_por_local": {
+   "coffee table": 6,
+   "balcony table": 6,
+   "shoe rack": 2,
+   "tv cabinet": 6,
+   "gym floor 2": 4,
+   "bedroom floor 3": 10,
+   "kitchen floor 3": 4,
+   "bedroom floor 2": 3,
+   "kitchen floor 1": 8,
+   "kitchen counter left": 8,
+   "kitchen counter right": 2,
+   "family room floor 1": 2,
+   "bedroom floor 1": 1
+  },
+  "candidata_usada": {
+   "1": 101,
+   "None": 18,
+   "3": 1
+  },
+  "avisou_usuario": 14
+ },
+ "C6|bt_vs_single": {
+  "pares": 60,
+  "bt_melhor": 1,
+  "bt_pior": 2,
+  "p_mcnemar": 1.0
+ }
+}

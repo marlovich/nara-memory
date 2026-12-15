@@ -72,6 +72,21 @@ class NavigateTo(py_trees.behaviour.Behaviour):
         return Status.SUCCESS if name == 'SUCCEEDED' else Status.FAILURE
 
 
+class VerifyTarget(py_trees.behaviour.Behaviour):
+    """Ao chegar: confere na imagem ao vivo se o alvo está à vista (verify(h) -> (bool, confiança))."""
+
+    def __init__(self, m, h, verify):
+        super().__init__(f'conferir o objeto (hipótese {h})'); self.m, self.h, self.verify = m, h, verify
+
+    def update(self):
+        try:
+            ok, conf = self.verify(self.h)
+        except Exception as e:
+            ok, conf = False, None; self.m.event(node='VerifyTarget', hyp=self.h, err=repr(e)[:120])
+        self.m.event(node='VerifyTarget', hyp=self.h, ok=bool(ok), conf=None if conf is None else round(float(conf), 3))
+        return Status.SUCCESS if ok else Status.FAILURE
+
+
 class NotifyUser(py_trees.behaviour.Behaviour):
     def __init__(self, m):
         super().__init__('avisar o usuário'); self.m = m
@@ -81,20 +96,35 @@ class NotifyUser(py_trees.behaviour.Behaviour):
         return Status.FAILURE
 
 
-def build_tree(m, candidates):
-    root = py_trees.composites.Selector('chegar ao objeto', memory=True)
-    for i, g in enumerate(candidates, 1):
-        seq = py_trees.composites.Sequence(f'candidata {i}', memory=True)
-        seq.add_children([PathExists(m, i, g), NavigateTo(m, i, g)])
-        root.add_child(seq)
+def groups_of(candidates):
+    """Aceita poses soltas [[x, y, yaw], ...] (cada uma é uma hipótese) ou hipóteses [{'poses': [...]}, ...]."""
+    return [c['poses'] if isinstance(c, dict) else [c] for c in candidates]
+
+
+def build_tree(m, candidates, verify=None):
+    """Sem verificação e com poses soltas: Fallback[Sequence(caminho, navegar) por pose, avisar].
+    Com hipóteses: Fallback[Sequence(Fallback[poses da hipótese], conferir) por hipótese, avisar]."""
+    root = py_trees.composites.Selector('chegar ao objeto', memory=True); n = 0
+    for h, poses in enumerate(groups_of(candidates), 1):
+        alts = []
+        for g in poses:
+            n += 1; seq = py_trees.composites.Sequence(f'candidata {n}', memory=True)
+            seq.add_children([PathExists(m, n, g), NavigateTo(m, n, g)]); alts.append(seq)
+        if verify is None and len(alts) == 1:
+            root.add_child(alts[0]); continue
+        sel = py_trees.composites.Selector(f'poses da hipótese {h}', memory=True); sel.add_children(alts)
+        if verify is None:
+            root.add_child(sel); continue
+        hs = py_trees.composites.Sequence(f'hipótese {h}', memory=True); hs.add_children([sel, VerifyTarget(m, h, verify)])
+        root.add_child(hs)
     root.add_child(NotifyUser(m))
     return root
 
 
-def run(nav, make_pose, candidates, budget_s=180.0, period=0.05, now=time.monotonic, sleep=time.sleep, on_event=None):
-    """Executa a árvore até terminar. Devolve (sucesso_do_Nav2, índice da candidata usada ou None, registro)."""
+def run(nav, make_pose, candidates, budget_s=180.0, period=0.05, now=time.monotonic, sleep=time.sleep, on_event=None, verify=None):
+    """Executa a árvore até terminar. Devolve (sucesso, índice global da pose usada ou None, registro)."""
     m = Mission(nav, make_pose, budget_s, now, on_event)
-    tree = build_tree(m, candidates)
+    tree = build_tree(m, candidates, verify)
     while True:
         tree.tick_once()
         if tree.status != Status.RUNNING:
@@ -104,11 +134,12 @@ def run(nav, make_pose, candidates, budget_s=180.0, period=0.05, now=time.monoto
     return tree.status == Status.SUCCESS, used, m.log
 
 
-def ascii_tree(n=3):
+def ascii_tree(n=3, verify=False):
     """Desenho da árvore (para o README e os slides)."""
     class _N:
         def getPath(self, *a, **k): return None
-    return py_trees.display.unicode_tree(build_tree(Mission(_N(), lambda *a: a), [(0, 0, 0)] * n))
+    c = [dict(poses=[(0, 0, 0)] * 2) for _ in range(n)] if verify else [(0, 0, 0)] * n
+    return py_trees.display.unicode_tree(build_tree(Mission(_N(), lambda *a: a), c, (lambda h: (True, 1.0)) if verify else None))
 
 
 def main():

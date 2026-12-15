@@ -126,6 +126,21 @@ def start_for(iid, goal_xy):
     return [float(x), float(y), float(rng.uniform(-np.pi, np.pi))]
 
 
+NH = int(os.environ.get('NHYPS', 3))   # hipóteses de posição para a verificação ao chegar
+
+
+def hyps_from(L, o, per=2):
+    """Hipóteses distintas (>= 1 m entre si), em ordem de confiança, cada uma com até `per` poses de aproximação."""
+    out, seen = [], []
+    for c, xy, sf in sorted(L, key=lambda x: -x[0]):
+        if all(np.linalg.norm(xy - h) >= 1.0 for h in seen):
+            seen.append(xy); out.append(dict(xy=[float(xy[0]), float(xy[1])], conf=float(c), label=o,
+                                             poses=FREE.approach(xy, sf[:2], STANDOFF, k=per)))
+        if len(out) == NH:
+            break
+    return out
+
+
 rows = []
 for i in T['instrucoes']:
     iid = i['id']; g = gt[iid]; tgt, gday, qday = g['target'], g['goal_day'], g['query_day']
@@ -134,12 +149,14 @@ for i in T['instrucoes']:
     room = d['room'] if d else None; usual = bool(d) and d['time']['kind'] == 'usual'
     st = start_for(iid, g['goal_xy'])
 
-    def add(cond, goal, info=None, cands=None):
+    def add(cond, goal, info=None, cands=None, hyps=None):
         dd, aa, ok = judge(goal, tgt, gday)
         cands = cands if cands is not None else ([goal] if goal else [])
         rows.append(dict(id=iid, family=g['family'], sub=g['sub'], target=tgt, query_day=qday, goal_day=gday, cond=cond,
                          start=st, metas=[goal] if goal else [], meta_ok=ok, dist=dd, ang=aa, llm_target=o, parse_err=err, info=info,
-                         cands=cands, cands_ok=[judge(c, tgt, gday)[2] for c in cands]))
+                         cands=cands, cands_ok=[judge(c, tgt, gday)[2] for c in cands],
+                         hyps=hyps if hyps is not None else [dict(poses=cands)] if cands else [],
+                         hyps_ok=[any(judge(c, tgt, gday)[2] for c in h['poses']) for h in (hyps or ([dict(poses=cands)] if cands else []))]))
 
     # OR: posição real do alvo no dia de referência -> pose de aproximação (isola a navegação)
     q = QUADS[gday][tgt]; add('OR', FREE.approach(q.mean(0), st[:2], STANDOFF), cands=FREE.approach(q.mean(0), st[:2], STANDOFF, k=NC))
@@ -196,7 +213,7 @@ for i in T['instrucoes']:
                         hyp.append(xy2); cc += FREE.approach(xy2, seen2[:2], STANDOFF, k=1)
             else:
                 goal = pose_goal(cand[0]) if cand else None
-            add('C6', goal, dict(n_located=len(L)), cands=cc if L else None)
+            add('C6', goal, dict(n_located=len(L)), cands=cc if L else None, hyps=hyps_from(L, o) if L else None)
 json.dump(rows, open(OUT, 'w'), default=float)
 import collections
 c = collections.Counter((r['cond'], r['meta_ok']) for r in rows)

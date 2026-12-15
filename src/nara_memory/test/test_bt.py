@@ -60,3 +60,30 @@ def test_timeout_cancels():
 def test_no_candidates():
     ok, used, log = go(FakeNav(), [])
     assert not ok and log[-1]['node'] == 'NotifyUser'
+
+
+def test_verify_rejects_first_hypothesis():
+    nav = FakeNav(); seen = []
+    def verify(h):
+        seen.append(h); return (h == 2), 0.9
+    c = Clock()
+    from nara_memory.bt_executor import run as run_v
+    ok, used, log = run_v(nav, lambda *g: g, [dict(poses=[(1, 0, 0), (2, 0, 0)]), dict(poses=[(3, 0, 0)])],
+                          period=1.0, now=c.now, sleep=c.sleep, verify=verify)
+    assert ok and seen == [1, 2] and nav.sent == [1, 3] and used == 3
+
+
+def test_verify_all_rejected_notifies():
+    nav = FakeNav(); c = Clock()
+    from nara_memory.bt_executor import run as run_v
+    ok, used, log = run_v(nav, lambda *g: g, [dict(poses=[(1, 0, 0)]), dict(poses=[(2, 0, 0)])],
+                          period=1.0, now=c.now, sleep=c.sleep, verify=lambda h: (False, 0.1))
+    assert not ok and log[-1]['node'] == 'NotifyUser' and nav.sent == [1, 2]
+
+
+def test_second_pose_of_hypothesis_when_first_unreachable():
+    nav = FakeNav(no_path={1}); c = Clock()
+    from nara_memory.bt_executor import run as run_v
+    ok, used, log = run_v(nav, lambda *g: g, [dict(poses=[(1, 0, 0), (2, 0, 0)])],
+                          period=1.0, now=c.now, sleep=c.sleep, verify=lambda h: (True, 0.8))
+    assert ok and used == 2

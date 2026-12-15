@@ -1,0 +1,453 @@
+{
+ "tau": 0.8,
+ "sem_verificacao": {
+  "falha silenciosa": 21,
+  "sucesso declarado": 29,
+  "falha avisada": 10
+ },
+ "com_verificacao": {
+  "falha avisada": 30,
+  "sucesso declarado": 20,
+  "no alvo, mas avisou": 9,
+  "falha silenciosa": 1
+ },
+ "ensaios": [
+  {
+   "id": "d3_000",
+   "conf": 0.0,
+   "sem": "falha silenciosa",
+   "com": "falha avisada",
+   "como": "rejeitada, sem outra hip\u00f3tese"
+  },
+  {
+   "id": "d3_001",
+   "conf": 0.0,
+   "sem": "sucesso declarado",
+   "com": "falha avisada",
+   "como": "2a rodada SUCCEEDED conf2=0.00"
+  },
+  {
+   "id": "d3_002",
+   "conf": 0.0,
+   "sem": "falha silenciosa",
+   "com": "falha avisada",
+   "como": "rejeitada, sem outra hip\u00f3tese"
+  },
+  {
+   "id": "d3_003",
+   "conf": 0.0,
+   "sem": "falha avisada",
+   "com": "falha avisada",
+   "como": "Nav2 n\u00e3o chegou: a \u00e1rvore j\u00e1 avisou, sem verifica\u00e7\u00e3o"
+  },
+  {
+   "id": "d3_004",
+   "conf": 0.0,
+   "sem": "falha silenciosa",
+   "com": "falha avisada",
+   "como": "rejeitada, sem outra hip\u00f3tese"
+  },
+  {
+   "id": "d3_005",
+   "conf": 0.9999600828341499,
+   "sem": "sucesso declarado",
+   "com": "sucesso declarado",
+   "como": "aceita"
+  },
+  {
+   "id": "d3_006",
+   "conf": 0.888886459171772,
+   "sem": "sucesso declarado",
+   "com": "sucesso declarado",
+   "como": "aceita"
+  },
+  {
+   "id": "d3_007",
+   "conf": 0.6048604249954224,
+   "sem": "sucesso declarado",
+   "com": "no alvo, mas avisou",
+   "como": "rejeitada, sem outra hip\u00f3tese"
+  },
+  {
+   "id": "d3_008",
+   "conf": 0.9999134273894015,
+   "sem": "sucesso declarado",
+   "com": "sucesso declarado",
+   "como": "aceita"
+  },
+  {
+   "id": "d3_009",
+   "conf": 0.0,
+   "sem": "sucesso declarado",
+   "com": "no alvo, mas avisou",
+   "como": "2a rodada BT_FAILED conf2=0.00"
+  },
+  {
+   "id": "d3_010",
+   "conf": 0.0,
+   "sem": "falha silenciosa",
+   "com": "falha avisada",
+   "como": "rejeitada, sem outra hip\u00f3tese"
+  },
+  {
+   "id": "d3_011",
+   "conf": 0.9999104570088093,
+   "sem": "sucesso declarado",
+   "com": "sucesso declarado",
+   "como": "aceita"
+  },
+  {
+   "id": "d3_012",
+   "conf": 0.7307731211185455,
+   "sem": "falha silenciosa",
+   "com": "falha avisada",
+   "como": "2a rodada BT_FAILED conf2=0.59"
+  },
+  {
+   "id": "d3_013",
+   "conf": 0.0,
+   "sem": "falha silenciosa",
+   "com": "falha avisada",
+   "como": "rejeitada, sem outra hip\u00f3tese"
+  },
+  {
+   "id": "d3_014",
+   "conf": 0.9997614267776953,
+   "sem": "sucesso declarado",
+   "com": "sucesso declarado",
+   "como": "aceita"
+  },
+  {
+   "id": "d3_015",
+   "conf": 0.684070885181427,
+   "sem": "sucesso declarado",
+   "com": "no alvo, mas avisou",
+   "como": "2a rodada BT_FAILED conf2=0.69"
+  },
+  {
+   "id": "d3_016",
+   "conf": 0.0,
+   "sem": "falha silenciosa",
+   "com": "no alvo, mas avisou",
+   "como": "2a rodada SUCCEEDED conf2=0.61"
+  },
+  {
+   "id": "d3_017",
+   "conf": null,
+   "sem": "falha avisada",
+   "com": "falha avisada",
+   "como": "Nav2 n\u00e3o chegou: a \u00e1rvore j\u00e1 avisou, sem verifica\u00e7\u00e3o"
+  },
+  {
+   "id": "d3_018",
+   "conf": 0.0,
+   "sem": "falha silenciosa",
+   "com": "falha avisada",
+   "como": "rejeitada, sem outra hip\u00f3tese"
+  },
+  {
+   "id": "d3_019",
+   "conf": 0.0,
+   "sem": "falha silenciosa",
+   "com": "falha avisada",
+   "como": "rejeitada, sem outra hip\u00f3tese"
+  },
+  {
+   "id": "d3_020",
+   "conf": 0.9890305995941162,
+   "sem": "sucesso declarado",
+   "com": "sucesso declarado",
+   "como": "aceita"
+  },
+  {
+   "id": "d3_021",
+   "conf": 0.9999544984566455,
+   "sem": "sucesso declarado",
+   "com": "sucesso declarado",
+   "como": "aceita"
+  },
+  {
+   "id": "d3_022",
+   "conf": 0.9797423221170902,
+   "sem": "falha avisada",
+   "com": "falha avisada",
+   "como": "Nav2 n\u00e3o chegou: a \u00e1rvore j\u00e1 avisou, sem verifica\u00e7\u00e3o"
+  },
+  {
+   "id": "d3_023",
+   "conf": 0.9999308947299141,
+   "sem": "falha avisada",
+   "com": "falha avisada",
+   "como": "Nav2 n\u00e3o chegou: a \u00e1rvore j\u00e1 avisou, sem verifica\u00e7\u00e3o"
+  },
+  {
+   "id": "d3_024",
+   "conf": 0.9990536488476209,
+   "sem": "sucesso declarado",
+   "com": "sucesso declarado",
+   "como": "aceita"
+  },
+  {
+   "id": "d3_025",
+   "conf": 0.7643767297267914,
+   "sem": "falha avisada",
+   "com": "falha avisada",
+   "como": "Nav2 n\u00e3o chegou: a \u00e1rvore j\u00e1 avisou, sem verifica\u00e7\u00e3o"
+  },
+  {
+   "id": "d3_026",
+   "conf": 0.0,
+   "sem": "falha avisada",
+   "com": "falha avisada",
+   "como": "Nav2 n\u00e3o chegou: a \u00e1rvore j\u00e1 avisou, sem verifica\u00e7\u00e3o"
+  },
+  {
+   "id": "d3_027",
+   "conf": 0.9996898151002824,
+   "sem": "sucesso declarado",
+   "com": "sucesso declarado",
+   "como": "aceita"
+  },
+  {
+   "id": "d3_028",
+   "conf": 0.9996040261175949,
+   "sem": "sucesso declarado",
+   "com": "sucesso declarado",
+   "como": "aceita"
+  },
+  {
+   "id": "d3_029",
+   "conf": 0.8053264766931534,
+   "sem": "falha avisada",
+   "com": "falha avisada",
+   "como": "Nav2 n\u00e3o chegou: a \u00e1rvore j\u00e1 avisou, sem verifica\u00e7\u00e3o"
+  },
+  {
+   "id": "d3_030",
+   "conf": 0.9987193533452228,
+   "sem": "sucesso declarado",
+   "com": "sucesso declarado",
+   "como": "aceita"
+  },
+  {
+   "id": "d3_031",
+   "conf": 0.0,
+   "sem": "sucesso declarado",
+   "com": "no alvo, mas avisou",
+   "como": "2a rodada BT_FAILED conf2=0.00"
+  },
+  {
+   "id": "d3_032",
+   "conf": 0.0,
+   "sem": "falha silenciosa",
+   "com": "falha avisada",
+   "como": "rejeitada, sem outra hip\u00f3tese"
+  },
+  {
+   "id": "d3_033",
+   "conf": 0.0,
+   "sem": "falha silenciosa",
+   "com": "falha avisada",
+   "como": "rejeitada, sem outra hip\u00f3tese"
+  },
+  {
+   "id": "d3_034",
+   "conf": 0.6806061565876007,
+   "sem": "falha silenciosa",
+   "com": "falha avisada",
+   "como": "rejeitada, sem outra hip\u00f3tese"
+  },
+  {
+   "id": "d3_035",
+   "conf": 0.0,
+   "sem": "sucesso declarado",
+   "com": "no alvo, mas avisou",
+   "como": "2a rodada BT_FAILED conf2=0.00"
+  },
+  {
+   "id": "d3_036",
+   "conf": 0.999944468778267,
+   "sem": "sucesso declarado",
+   "com": "sucesso declarado",
+   "como": "aceita"
+  },
+  {
+   "id": "d3_037",
+   "conf": 0.0,
+   "sem": "falha avisada",
+   "com": "falha avisada",
+   "como": "Nav2 n\u00e3o chegou: a \u00e1rvore j\u00e1 avisou, sem verifica\u00e7\u00e3o"
+  },
+  {
+   "id": "d3_038",
+   "conf": 0.9964254873339087,
+   "sem": "falha avisada",
+   "com": "falha avisada",
+   "como": "Nav2 n\u00e3o chegou: a \u00e1rvore j\u00e1 avisou, sem verifica\u00e7\u00e3o"
+  },
+  {
+   "id": "d3_039",
+   "conf": 0.0,
+   "sem": "sucesso declarado",
+   "com": "falha silenciosa",
+   "como": "2a rodada SUCCEEDED conf2=0.94"
+  },
+  {
+   "id": "d3_040",
+   "conf": 0.6278951466083527,
+   "sem": "falha silenciosa",
+   "com": "no alvo, mas avisou",
+   "como": "2a rodada SUCCEEDED conf2=0.77"
+  },
+  {
+   "id": "d3_041",
+   "conf": 0.0,
+   "sem": "sucesso declarado",
+   "com": "falha avisada",
+   "como": "2a rodada SUCCEEDED conf2=0.00"
+  },
+  {
+   "id": "d3_042",
+   "conf": 0.9992224883753806,
+   "sem": "sucesso declarado",
+   "com": "sucesso declarado",
+   "como": "aceita"
+  },
+  {
+   "id": "d3_043",
+   "conf": 0.0,
+   "sem": "falha silenciosa",
+   "com": "falha avisada",
+   "como": "rejeitada, sem outra hip\u00f3tese"
+  },
+  {
+   "id": "d3_044",
+   "conf": 0.9999622185678163,
+   "sem": "sucesso declarado",
+   "com": "sucesso declarado",
+   "como": "aceita"
+  },
+  {
+   "id": "d3_045",
+   "conf": 0.9434730112552643,
+   "sem": "sucesso declarado",
+   "com": "sucesso declarado",
+   "como": "aceita"
+  },
+  {
+   "id": "d3_046",
+   "conf": 0.9999160153311095,
+   "sem": "sucesso declarado",
+   "com": "sucesso declarado",
+   "como": "aceita"
+  },
+  {
+   "id": "d3_047",
+   "conf": 0.9999365752955782,
+   "sem": "sucesso declarado",
+   "com": "sucesso declarado",
+   "como": "aceita"
+  },
+  {
+   "id": "d3_048",
+   "conf": 0.0,
+   "sem": "falha silenciosa",
+   "com": "falha avisada",
+   "como": "rejeitada, sem outra hip\u00f3tese"
+  },
+  {
+   "id": "d3_049",
+   "conf": 0.9998993123008404,
+   "sem": "sucesso declarado",
+   "com": "sucesso declarado",
+   "como": "aceita"
+  },
+  {
+   "id": "d3_050",
+   "conf": 0.535522848367691,
+   "sem": "falha silenciosa",
+   "com": "falha avisada",
+   "como": "2a rodada SUCCEEDED conf2=0.00"
+  },
+  {
+   "id": "d3_051",
+   "conf": 0.98059918358922,
+   "sem": "sucesso declarado",
+   "com": "sucesso declarado",
+   "como": "aceita"
+  },
+  {
+   "id": "d3_052",
+   "conf": null,
+   "sem": "falha avisada",
+   "com": "falha avisada",
+   "como": "Nav2 n\u00e3o chegou: a \u00e1rvore j\u00e1 avisou, sem verifica\u00e7\u00e3o"
+  },
+  {
+   "id": "d3_053",
+   "conf": 0.0,
+   "sem": "falha silenciosa",
+   "com": "falha avisada",
+   "como": "rejeitada, sem outra hip\u00f3tese"
+  },
+  {
+   "id": "d3_054",
+   "conf": 0.7437609732151031,
+   "sem": "falha silenciosa",
+   "com": "falha avisada",
+   "como": "2a rodada BT_FAILED conf2=0.00"
+  },
+  {
+   "id": "d3_055",
+   "conf": 0.0,
+   "sem": "falha silenciosa",
+   "com": "falha avisada",
+   "como": "rejeitada, sem outra hip\u00f3tese"
+  },
+  {
+   "id": "d3_056",
+   "conf": 0.75413678586483,
+   "sem": "falha silenciosa",
+   "com": "no alvo, mas avisou",
+   "como": "2a rodada SUCCEEDED conf2=0.60"
+  },
+  {
+   "id": "d3_057",
+   "conf": 0.7859542369842529,
+   "sem": "sucesso declarado",
+   "com": "no alvo, mas avisou",
+   "como": "rejeitada, sem outra hip\u00f3tese"
+  },
+  {
+   "id": "d3_058",
+   "conf": 0.0,
+   "sem": "falha silenciosa",
+   "com": "falha avisada",
+   "como": "rejeitada, sem outra hip\u00f3tese"
+  },
+  {
+   "id": "d3_059",
+   "conf": 0.9881713818758726,
+   "sem": "sucesso declarado",
+   "com": "sucesso declarado",
+   "como": "aceita"
+  }
+ ],
+ "tempo_2a_rodada": [
+  23.1,
+  0.0,
+  28.2,
+  0.0,
+  14.6,
+  0.0,
+  3.1,
+  0.0,
+  0.0,
+  30.2,
+  22.7,
+  14.6,
+  27.8,
+  50.2,
+  14.4
+ ]
+}

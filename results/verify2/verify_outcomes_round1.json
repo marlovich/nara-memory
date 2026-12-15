@@ -1,0 +1,49 @@
+{
+ "tau": 0.8,
+ "condicoes": {
+  "OR": {
+   "n": 60,
+   "sem_imagem": 0,
+   "sem": {
+    "sucesso declarado": 44,
+    "falha avisada": 14,
+    "no alvo, mas avisou": 1,
+    "falha silenciosa": 1
+   },
+   "com": {
+    "no alvo, mas avisou": 24,
+    "sucesso declarado": 21,
+    "falha avisada": 15
+   }
+  },
+  "C6": {
+   "n": 60,
+   "sem_imagem": 2,
+   "sem": {
+    "falha silenciosa": 21,
+    "sucesso declarado": 29,
+    "falha avisada": 10
+   },
+   "com": {
+    "falha avisada": 31,
+    "no alvo, mas avisou": 9,
+    "sucesso declarado": 20
+   }
+  },
+  "C7": {
+   "n": 120,
+   "sem_imagem": 2,
+   "sem": {
+    "falha silenciosa": 38,
+    "sucesso declarado": 62,
+    "falha avisada": 20
+   },
+   "com": {
+    "falha avisada": 46,
+    "no alvo, mas avisou": 19,
+    "sucesso declarado": 43,
+    "falha silenciosa": 12
+   }
+  }
+ }
+}

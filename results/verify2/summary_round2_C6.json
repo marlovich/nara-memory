@@ -6,8 +6,8 @@
   "falha avisada": 10
  },
  "com_verificacao": {
-  "falha avisada": 23,
-  "falha silenciosa": 8,
+  "falha avisada": 27,
+  "falha silenciosa": 4,
   "sucesso declarado": 23,
   "no alvo, mas avisou": 6
  },
@@ -38,7 +38,7 @@
    "conf": 0.0,
    "sem": "falha avisada",
    "com": "falha avisada",
-   "como": "rejeitada, sem outra hip\u00f3tese"
+   "como": "Nav2 n\u00e3o chegou: a \u00e1rvore j\u00e1 avisou, sem verifica\u00e7\u00e3o"
   },
   {
    "id": "d3_004",
@@ -136,7 +136,7 @@
    "conf": null,
    "sem": "falha avisada",
    "com": "falha avisada",
-   "como": "sem imagem"
+   "como": "Nav2 n\u00e3o chegou: a \u00e1rvore j\u00e1 avisou, sem verifica\u00e7\u00e3o"
   },
   {
    "id": "d3_018",
@@ -170,15 +170,15 @@
    "id": "d3_022",
    "conf": 0.9797423221170902,
    "sem": "falha avisada",
-   "com": "falha silenciosa",
-   "como": "aceita"
+   "com": "falha avisada",
+   "como": "Nav2 n\u00e3o chegou: a \u00e1rvore j\u00e1 avisou, sem verifica\u00e7\u00e3o"
   },
   {
    "id": "d3_023",
    "conf": 0.9999308947299141,
    "sem": "falha avisada",
-   "com": "falha silenciosa",
-   "como": "aceita"
+   "com": "falha avisada",
+   "como": "Nav2 n\u00e3o chegou: a \u00e1rvore j\u00e1 avisou, sem verifica\u00e7\u00e3o"
   },
   {
    "id": "d3_024",
@@ -192,14 +192,14 @@
    "conf": 0.7643767297267914,
    "sem": "falha avisada",
    "com": "falha avisada",
-   "como": "2a rodada BT_FAILED"
+   "como": "Nav2 n\u00e3o chegou: a \u00e1rvore j\u00e1 avisou, sem verifica\u00e7\u00e3o"
   },
   {
    "id": "d3_026",
    "conf": 0.0,
    "sem": "falha avisada",
    "com": "falha avisada",
-   "como": "2a rodada BT_FAILED"
+   "como": "Nav2 n\u00e3o chegou: a \u00e1rvore j\u00e1 avisou, sem verifica\u00e7\u00e3o"
   },
   {
    "id": "d3_027",
@@ -219,8 +219,8 @@
    "id": "d3_029",
    "conf": 0.8053264766931534,
    "sem": "falha avisada",
-   "com": "falha silenciosa",
-   "como": "aceita"
+   "com": "falha avisada",
+   "como": "Nav2 n\u00e3o chegou: a \u00e1rvore j\u00e1 avisou, sem verifica\u00e7\u00e3o"
   },
   {
    "id": "d3_030",
@@ -276,14 +276,14 @@
    "conf": 0.0,
    "sem": "falha avisada",
    "com": "falha avisada",
-   "como": "rejeitada, sem outra hip\u00f3tese"
+   "como": "Nav2 n\u00e3o chegou: a \u00e1rvore j\u00e1 avisou, sem verifica\u00e7\u00e3o"
   },
   {
    "id": "d3_038",
    "conf": 0.9964254873339087,
    "sem": "falha avisada",
-   "com": "falha silenciosa",
-   "como": "aceita"
+   "com": "falha avisada",
+   "como": "Nav2 n\u00e3o chegou: a \u00e1rvore j\u00e1 avisou, sem verifica\u00e7\u00e3o"
   },
   {
    "id": "d3_039",
@@ -381,7 +381,7 @@
    "conf": null,
    "sem": "falha avisada",
    "com": "falha avisada",
-   "como": "sem imagem"
+   "como": "Nav2 n\u00e3o chegou: a \u00e1rvore j\u00e1 avisou, sem verifica\u00e7\u00e3o"
   },
   {
    "id": "d3_053",

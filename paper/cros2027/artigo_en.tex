@@ -34,7 +34,7 @@ E-mail: 20262640020@ifba.edu.br}}
 \maketitle
 
 \begin{abstract}
-Autonomous wheelchairs usually accept destinations from a fixed list, whereas their users ask for objects and refer to the past, as in ``take me to where I left my basket yesterday''. We extend a memory-augmented large language model (LLM) agent for household robots from a memory of dialogue to a memory of RGB-D observations with pose, time and room, and connect it to the ROS~2 and Nav2 stack of an autonomous wheelchair. An LLM interprets the request, multimodal retrieval selects frames, a vision-language model (VLM) segments the target, and the target is projected into the map to compute a collision-free approach pose. On the forward-only profile of the physical chair, a behavior tree tries alternative approach poses and position hypotheses and, on arrival, asks the VLM to confirm the target in the live image. In a Gazebo study with one house, three simulated days, 812 memory frames, 60 instructions and two runs, goals at the pose of the retrieved frame never succeeded, 3D grounding succeeded in 58 of 120 trials, and an oracle given the true object position in 98 of 120 with the recovery tree (87 with a single goal). Selecting among grounded frames by agreement across views raised correct goals from 32 to 35 of 60, against up to 42 with perfect selection, but success changed only to 62 of 120. Arrival verification reduced silent failures, where the chair reports success at the wrong place, from 21 to 8 of 60, at the cost of 6 false alarms. Retrieval coverage, not navigation, is the main bottleneck.
+Autonomous wheelchairs usually accept destinations from a fixed list, whereas their users ask for objects and refer to the past, as in ``take me to where I left my basket yesterday''. We extend a memory-augmented large language model (LLM) agent for household robots from dialogue memory to a memory of RGB-D observations with pose, time and room, and connect it to the ROS~2 and Nav2 stack of an autonomous wheelchair. An LLM interprets the request, multimodal retrieval selects frames, a vision-language model (VLM) segments the target, and the target is projected into the map to compute a collision-free approach pose. For the forward-only physical chair, a behavior tree tries alternative poses and, on arrival, asks the VLM to confirm the target. In Gazebo, with one house, three simulated days, 812 memory frames, 60 instructions and two runs, goals at the pose of the retrieved frame never succeeded; 3D grounding succeeded in 58 of 120 trials, against 98 for an oracle given the true object position. Selecting among grounded frames by agreement across views raised correct goals from 32 to 35 of 60, against up to 42 with perfect selection, but success only to 62 of 120. Verification on arrival removed most silent failures, where the chair reports success at the wrong place (21 to 0 of 60 with grounding; 38 to 12 of 120 with better selection), but also rejected 9 of 29 and 19 of 62 correct arrivals. Memory coverage, not navigation, is the main bottleneck.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -190,49 +190,54 @@ C7 & recovery tree & 31 & 31 & 62/120 (0.32--0.68) \\
 
 \textbf{Frame selection.} On the grid, with ten grounded frames, keeping the most confident mask gave 32 correct goals with the image index (C6) and at most 34 with captions; selection by agreement of views gave 35 with the fused index, and perfect selection among the grounded positions would give 36 to 39 for the same settings and 42 at best over the grid. Query expansion and the soft room filter changed the count by at most 2. A memory of YOLOE detections~\cite{wang2025yoloe} instead of frames gave at most 16. The ceiling is set by coverage: in about 21 instructions no grounded frame was at the target. In navigation, C7 reached 62 of 120 against 58 for C6 (13 better, 9 worse; $p=0.52$), 21 of 24 attribute requests but 5 of 24 indirect ones, so three more correct goals did not translate into a measurable gain with 60 instructions.
 
-\textbf{Arrival verification.} Table~\ref{tab:verify} scores the verifiers on the 118 arrival images of OR and C6 in the second run, against whether the target was visible from the final pose (by geometry). YOLOE, run on CPU, missed most targets (recall 0.42 at a confidence of 0.05, precision 0.75), and was dropped. Molmo3 was more useful: at $\tau=0.8$ it confirmed 43 of 78 visible targets and wrongly confirmed 9 of 40 arrivals without the target. Table~\ref{tab:closed} shows the effect on C6. Without verification, the chair declared success whenever Nav2 reached a pose, and 21 of those 50 declarations were at the wrong place. With verification and a second round, 15 rejected trials moved to another hypothesis; 4 of them had a correct one, and 3 were recovered. Silent failures fell to 8, and the user was notified in 29 trials instead of 10, but in 6 of them the chair was in fact at the object. \placeholder{[INSERIR RESULTADO: second-round arrivals scored by Molmo3; 4 of the 8 silent failures are second-round arrivals not yet verified.]}
+\textbf{Arrival verification.} Table~\ref{tab:verify} scores the verifiers on arrival images against whether the target was visible from the final pose (by geometry). On the 118 images of OR and C6 in the second run, YOLOE, run on CPU, missed most targets (recall 0.42 at a confidence of 0.05, precision 0.75) and was dropped; Molmo3 at $\tau=0.8$ confirmed 43 of 78 visible targets and wrongly confirmed 9 of 40 arrivals without the target. With $\tau$ fixed, the 118 C7 images gave precision 0.72 and recall 0.69. Table~\ref{tab:closed} shows what the chair would report. Without verification, it declared success whenever Nav2 reached a pose: 21 of 50 such declarations were at the wrong place for C6, and 38 of 100 for C7. Verification removed all silent failures for C6 and 26 of 38 for C7, but turned 9 of 29 correct C6 arrivals, 19 of 62 for C7 and 24 of 45 for the oracle into false alarms. A second round, which sent the 15 rejected C6 trials with another hypothesis to that hypothesis, reached a correct one in 3 trials, but the verifier rejected all three and accepted one wrong arrival, so it did not help.
 
 \begin{table}[!t]
 \centering
-\caption{Arrival Verifiers on 118 Arrival Images (OR and C6, Run 2)}\label{tab:verify}
+\caption{Arrival Verifiers (Positive: Target Visible from the Final Pose)}\label{tab:verify}
 \footnotesize
-\begin{tabular}{@{}lrrrr@{}}
+\begin{tabular}{@{}llrrrr@{}}
 \toprule
-Verifier & Threshold & Precision & Recall & Specificity \\
+Verifier & Images & $\tau$ & Prec. & Recall & Spec. \\
 \midrule
-YOLOE (CPU) & 0.05 & 0.75 & 0.42 & 0.73 \\
-Molmo3 & 0.3 & 0.76 & 0.64 & 0.60 \\
-Molmo3 & 0.8 & 0.83 & 0.55 & 0.78 \\
-Molmo3 & 0.95 & 0.84 & 0.47 & 0.83 \\
+YOLOE (CPU) & OR, C6 (118) & 0.05 & 0.75 & 0.42 & 0.73 \\
+Molmo3 & OR, C6 (118) & 0.3 & 0.76 & 0.64 & 0.60 \\
+Molmo3 & OR, C6 (118) & 0.8 & 0.83 & 0.55 & 0.78 \\
+Molmo3 & OR, C6 (118) & 0.95 & 0.84 & 0.47 & 0.83 \\
+Molmo3 & C7 (118) & 0.8 & 0.72 & 0.69 & 0.69 \\
 \bottomrule
 \end{tabular}\\[1mm]
-\parbox{\columnwidth}{\scriptsize Positive: target visible from the final pose (78 of 118 images), from geometry.}
+\parbox{\columnwidth}{\scriptsize OR and C6: run 2, 78 positives; $\tau$ chosen here. C7: runs 1 and 2, 64 positives, $\tau$ fixed.}
 \end{table}
 
 \begin{table}[!t]
 \centering
-\caption{Outcome Reported to the User, C6 with Recovery Tree (Run 2, 60 Trials)}\label{tab:closed}
+\caption{Outcome Reported to the User, with the Recovery Tree}\label{tab:closed}
 \footnotesize
-\begin{tabular}{@{}lrr@{}}
+\setlength{\tabcolsep}{3pt}\resizebox{\columnwidth}{!}{\begin{tabular}{@{}llrrrr@{}}
 \toprule
-Chair at the object? / Chair reports & No verification & Molmo3, $\tau=0.8$ \\
+ & & \multicolumn{2}{c}{Reports success} & \multicolumn{2}{c}{Notifies user} \\
+Cond. (trials) & Verification & at object & wrong & wrong & at object \\
 \midrule
-Yes / success & 29 & 23 \\
-No / success (silent failure) & 21 & 8 \\
-No / user notified & 10 & 23 \\
-Yes / user notified (false alarm) & 0 & 6 \\
+OR (60) & none & 44 & 1 & 14 & 1 \\
+ & Molmo3 & 21 & 0 & 15 & 24 \\
+C6 (60) & none & 29 & 21 & 10 & 0 \\
+ & Molmo3 & 20 & 0 & 31 & 9 \\
+ & Molmo3, 2 rounds & 20 & 1 & 30 & 9 \\
+C7 (120) & none & 62 & 38 & 20 & 0 \\
+ & Molmo3 & 43 & 12 & 46 & 19 \\
 \bottomrule
-\end{tabular}\\[1mm]
-\parbox{\columnwidth}{\scriptsize Two trials without an arrival image keep their unverified outcome.}
+\end{tabular}}\\[1mm]
+\parbox{\columnwidth}{\scriptsize $\tau=0.8$. OR and C6: run 2; C7: runs 1 and 2. ``Wrong'' under success: silent failure; ``at object'' under notifies: false alarm. Verification runs only when Nav2 reaches a pose; trials without an arrival image (2 for C6, 2 for C7) keep their unverified outcome.}
 \end{table}
 
-\textbf{Discussion.} For a wheelchair, the goal must come from where the object is, not from where the camera was: every frame-pose condition failed even when retrieval was right, and grounding closed most of that gap. The remaining bottleneck is coverage: of the 28 incorrect C6 goals, 21 had no frame showing the target among the ten candidates, and better selection among grounded frames could recover at most a few of the rest. Indirect requests remain the weakest family, because the LLM often names an object that is not in the home. Navigation adds a second, smaller loss on the forward-only chair, which the recovery tree reduces for correct goals but cannot fix for wrong ones. For a user who cannot check the result, a silent failure is worse than a notification; verification on arrival turned most silent failures into notifications, at the price of false alarms when the VLM missed a visible target. A lower threshold trades the two. Unlike~\cite{glocker2025empowered}, a few rules on the request served this short structured task better than prompt techniques, and explicit reasoning was slower and less accurate, consistent with~\cite{li2025when}.
+\textbf{Discussion.} For a wheelchair, the goal must come from where the object is, not from where the camera was: every frame-pose condition failed even when retrieval was right, and grounding closed most of that gap. The remaining bottleneck is coverage: of the 28 incorrect C6 goals, 21 had no frame showing the target among the ten candidates, and better selection among grounded frames could recover at most a few of the rest. Indirect requests remain the weakest family, because the LLM often names an object that is not in the home. Navigation adds a second, smaller loss on the forward-only chair, which the recovery tree reduces for correct goals but cannot fix for wrong ones. For a user who cannot check the result, a silent failure is worse than a notification; verification on arrival turned most silent failures into notifications, at the price of false alarms when the VLM missed a visible target. A lower threshold trades the two, and retrying another hypothesis is useful only with a verifier that accepts correct arrivals more reliably. Unlike~\cite{glocker2025empowered}, a few rules on the request served this short structured task better than prompt techniques, and explicit reasoning was slower and less accurate, consistent with~\cite{li2025when}.
 
-\textbf{Limitations.} All results come from simulation in one house, with synthetic English instructions and a patrol along a predefined route. The rules, the inventory, the frame selection and the threshold were chosen on the same 60 instructions used to measure them, so the results are exploratory and likely optimistic. Two runs separate only large effects, and trials at one location are correlated. Verification was evaluated offline, in two rounds, and only on C6; its latency on the chair's computer is untested. Differences between simulation and the real chair (lighting, sensor noise, people) remain untested.
+\textbf{Limitations.} All results come from simulation in one house, with synthetic English instructions and a patrol along a predefined route. The rules, the inventory, the frame selection and the threshold were chosen on the same 60 instructions used to measure them, so the results are exploratory and likely optimistic. Two runs separate only large effects, and trials at one location are correlated. Verification was evaluated offline, and the second round only on C6; its latency on the chair's computer is untested. Differences between simulation and the real chair (lighting, sensor noise, people) remain untested.
 
 % =====================================================================
 \section{Conclusion}\label{sec:conclusion}
-We extended a memory-augmented LLM agent from dialogue to observations and connected it to the Nav2 stack of an autonomous wheelchair. In simulation, 3D grounding and a footprint-aware approach pose were necessary for any success; with them, and on the forward-only profile of the physical chair, the chair reached the requested object in about half of the trials, against four in five for an oracle with a recovery tree. Better selection among grounded frames added a few correct goals but no measurable success, because the memory often holds no frame of the target. Asking the VLM to confirm the target on arrival made failures visible to the user. Future work: new worlds, seven days and new instructions for a confirmatory test; exploration when the memory lacks the target; online verification on the chair's computer; and tests on recorded data of the real chair, followed by trials with risk analysis, emergency stop and an isolated area.
+We extended a memory-augmented LLM agent from dialogue to observations and connected it to the Nav2 stack of an autonomous wheelchair. In simulation, 3D grounding and a footprint-aware approach pose were necessary for any success; with them, and on the forward-only profile of the physical chair, the chair reached the requested object in about half of the trials, against four in five for an oracle with a recovery tree. Better selection among grounded frames added a few correct goals but no measurable success, because the memory often holds no frame of the target. Asking the VLM to confirm the target on arrival made most failures visible to the user, at the cost of false alarms. Future work: new worlds, seven days and new instructions for a confirmatory test; exploration when the memory lacks the target; online verification on the chair's computer; and tests on recorded data of the real chair, followed by trials with risk analysis, emergency stop and an isolated area.
 
 \section*{Code Availability}
 Code, worlds, frozen instructions, raw outputs and analysis scripts: \repo.

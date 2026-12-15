@@ -1,0 +1,236 @@
+{"k": "verif|d3_000_C6_r2.webp|spice box", "s": 3.359, "conf": null, "masks": []}
+{"k": "verif|d3_000_OR_r2.webp|spice box", "s": 1.293, "conf": null, "masks": []}
+{"k": "verif|d3_001_C6_r2.webp|yellow bottle", "s": 1.237, "conf": null, "masks": []}
+{"k": "verif|d3_001_OR_r2.webp|yellow bottle", "s": 1.564, "conf": 0.9752757754176855, "masks": [{"size": [480, 640], "counts": "f[f4f0Y>1O2N2O1N1000000000O1O2N10]R_4"}]}
+{"k": "verif|d3_002_C6_r2.webp|dish rack", "s": 1.418, "conf": null, "masks": []}
+{"k": "verif|d3_002_OR_r2.webp|dish rack", "s": 1.428, "conf": null, "masks": []}
+{"k": "verif|d3_003_C6_r2.webp|clean plate", "s": 1.275, "conf": null, "masks": []}
+{"k": "verif|d3_003_OR_r2.webp|clean plate", "s": 1.471, "conf": null, "masks": []}
+{"k": "verif|d3_004_C6_r2.webp|tablet", "s": 1.237, "conf": null, "masks": []}
+{"k": "verif|d3_004_OR_r2.webp|tablet", "s": 1.207, "conf": null, "masks": []}
+{"k": "verif|d3_005_C6_r2.webp|blue box", "s": 1.377, "conf": 0.9999600828341499, "masks": [{"size": [480, 640], "counts": "_Qk4l0S>2N2N1O2O1N1O00010O1O1O1000000000000001O1O1O00000000000000001O1O1O000000001O1O001O1O1O0O2N`\\k3"}]}
+{"k": "verif|d3_005_OR_r2.webp|blue box", "s": 1.375, "conf": 0.9999687030976929, "masks": [{"size": [480, 640], "counts": "dTd33l>2O001N2O001N2N2O00001O00000000101O0O001O9G10O0001O01N2O00000000000000001O1O001N2NXUT5"}]}
+{"k": "verif|d3_006_C6_r2.webp|orange basket", "s": 1.381, "conf": 0.888886459171772, "masks": [{"size": [480, 640], "counts": "m]T52_>k0C2O1N1O100O1O1O1000000000000000000000000000000000000000000001O1O1O00000000000001OO2O1O1O001O1O1O1O001N7J1O001NVk\\3"}]}
+{"k": "verif|d3_006_OR_r2.webp|orange basket", "s": 1.422, "conf": null, "masks": []}
+{"k": "verif|d3_007_C6_r2.webp|white basket", "s": 1.638, "conf": 0.6048604249954224, "masks": [{"size": [480, 640], "counts": "afj39f>2N2N3M2O1N2N<E0O2N1O10000000000O100O10000O2O001O0000000000000000000000000001O001O1O001O1O001O1N2N1O2Obmh4"}]}
+{"k": "verif|d3_007_OR_r2.webp|white basket", "s": 1.433, "conf": null, "masks": []}
+{"k": "verif|d3_008_C6_r2.webp|red box", "s": 1.498, "conf": 0.9999134273894015, "masks": [{"size": [480, 640], "counts": "fi_4f0Y>101M2K5O100O1O1000000O100M3O10000000000O1001O1O1O00000000000000001O1O1O0Of\\Z4"}]}
+{"k": "verif|d3_008_OR_r2.webp|red box", "s": 1.266, "conf": null, "masks": []}
+{"k": "verif|d3_009_C6_r2.webp|blue box", "s": 1.251, "conf": null, "masks": []}
+{"k": "verif|d3_009_OR_r2.webp|blue box", "s": 1.264, "conf": null, "masks": []}
+{"k": "verif|d3_010_C6_r2.webp|dish rack", "s": 1.282, "conf": null, "masks": []}
+{"k": "verif|d3_010_OR_r2.webp|dish rack", "s": 1.278, "conf": null, "masks": []}
+{"k": "verif|d3_011_C6_r2.webp|red box", "s": 1.375, "conf": 0.9999104570088093, "masks": [{"size": [480, 640], "counts": "UWP52n>1N1D`0J201M2L400O1O1O100O1O1000000000000000000000000000000001O1O0000000O2Oboi3"}]}
+{"k": "verif|d3_011_OR_r2.webp|red box", "s": 1.259, "conf": null, "masks": []}
+{"k": "verif|d3_012_C6_r2.webp|utensil holder", "s": 1.713, "conf": 0.7307731211185455, "masks": [{"size": [480, 640], "counts": "_Sa44k>7I2O009F20O1N2N1O2O`ge4"}]}
+{"k": "verif|d3_012_OR_r2.webp|utensil holder", "s": 1.553, "conf": null, "masks": []}
+{"k": "verif|d3_013_C6_r2.webp|hand sanitizer", "s": 1.443, "conf": null, "masks": []}
+{"k": "verif|d3_013_OR_r2.webp|hand sanitizer", "s": 1.383, "conf": 0.5186667740345001, "masks": [{"size": [480, 640], "counts": "aUX5>4JQ>d0O1O002N0O1O10000001O1N1O`0VO\\il3"}]}
+{"k": "verif|d3_014_C6_r2.webp|barbell", "s": 1.418, "conf": 0.9997614267776953, "masks": [{"size": [480, 640], "counts": "aTd37h>3M1O100O1O1O100000001N101N1O2O002N2N1O1O9G01O1O010O002N00001O001O00000000M_OSB5l=KVB4i=LYB2h=J]B4b=Kk00O0O2O000001O01O0000001O0000001N0101L_AI`>6500001G:J5001O1O004M0O01O0000000000O1O100000000O1O2O5Jk[2K[dM000000000Q]11mbN1100N101OPW40PiK1O011N0001O0000`kk3"}]}
+{"k": "verif|d3_014_OR_r2.webp|barbell", "s": 1.375, "conf": 0.999273109191563, "masks": [{"size": [480, 640], "counts": "R\\g36k00m<1RC1CKj<4bC2CKj<4cC0BNj<2dC0BOj<1dC0A0k<1bC0CNl<2`C0A1P=OUCIK710P=0^COA2P=0`CM_O3R=OaCL]O5S=O`CL]O5S=O`CL\\O2LKY=7SC9EF\\=1oB9DG]=OoBd0R=\\OmBd0T=\\OkBd0W=[OhBf0X=ZOgBg0Z=YOcBi0^=WO`Bj0_=WOaBi0^=XObBi0]=WObBk0]=UOcBl0\\=SOeBm0\\=QOeBo0\\=POdBP1\\=POdBP1\\=QOcBo0\\=SObBn0^=:1O000000000lN`Bh0`=XOaBg0_=YOaBg0^=ZObBf0^=YOdBf0\\=ZOeBd0\\=\\OgB>]=AeB<=\\OV<8]C;>]OU<8_C8=@T<8jDHV;8jDHV;8jDHW;5kDKV;3kDMV;1kDOS=001O01O0OS?0n@1O0000001O1O01MTj20mUM101N100001O0000001Nih[4"}]}
+{"k": "verif|d3_015_C6_r2.webp|orange basket", "s": 1.387, "conf": 0.684070885181427, "masks": [{"size": [480, 640], "counts": "PjU82n>0000001O1O6WAG_>:_AH_>=O1O1001O00001O001O000L4O1O100O1O1O1O100O2MQTh0"}]}
+{"k": "verif|d3_015_OR_r2.webp|orange basket", "s": 1.275, "conf": null, "masks": []}
+{"k": "verif|d3_016_C6_r2.webp|white basket", "s": 1.28, "conf": null, "masks": []}
+{"k": "verif|d3_016_OR_r2.webp|white basket", "s": 1.385, "conf": 0.8009417653083801, "masks": [{"size": [480, 640], "counts": "`QZ5l0T>1O0000001N1O1O10O1000000000000001O00001O000000000000000001O001O00001O00000000001O3M1O002N1O000O1O10004L1O0OTUX3"}]}
+{"k": "verif|d3_017_OR_r2.webp|yellow bottle", "s": 1.42, "conf": null, "masks": []}
+{"k": "verif|d3_018_C6_r2.webp|pilates mat", "s": 1.579, "conf": null, "masks": []}
+{"k": "verif|d3_018_OR_r2.webp|pilates mat", "s": 1.611, "conf": null, "masks": []}
+{"k": "verif|d3_019_C6_r2.webp|spice box", "s": 1.354, "conf": null, "masks": []}
+{"k": "verif|d3_019_OR_r2.webp|spice box", "s": 1.333, "conf": null, "masks": []}
+{"k": "verif|d3_020_C6_r2.webp|green bottle", "s": 1.449, "conf": 0.9890305995941162, "masks": [{"size": [480, 640], "counts": "^S[4n0Q>2O0N3O1O0000000001N2N2N1OcZj4"}]}
+{"k": "verif|d3_020_OR_r2.webp|green bottle", "s": 1.47, "conf": 0.7510368824005127, "masks": [{"size": [480, 640], "counts": "ccU34l>1N1O2N2O0000001N1000000001N10002L201N^Pm5"}]}
+{"k": "verif|d3_021_C6_r2.webp|blue box", "s": 1.419, "conf": 0.9999544984566455, "masks": [{"size": [480, 640], "counts": "`aT444NO5X>OhAL06V>0hAL05V>g0H1O2O0N200O1O100O1O1O10000000000000000002N001O1O1O00000000001O001O1O1O1O0O1O2N101Nb[b4"}]}
+{"k": "verif|d3_021_OR_r2.webp|blue box", "s": 1.43, "conf": 0.9999459585778823, "masks": [{"size": [480, 640], "counts": "hab11d>>M0O1O1O100O1O100O100O1O10O1O01O100O100O1O1O100O1O100O001O1000O1O10000000000000000O1O1O1000000000000000000000000000000O101N4[OeA?a>DaA1`>LbA3g>OcQj6"}]}
+{"k": "verif|d3_022_C6_r2.webp|chair", "s": 1.588, "conf": 0.9797423221170902, "masks": [{"size": [480, 640], "counts": "^kj19f>3M102M4L2O00000SB\\O^=d0aB]O^=d0cB[O\\=f0dBZO\\=f0?1SBZO^=h0ZB^Of=n001O000001O1O000O2O<C1O101O1O000O2FcAKa>5_AKb>3`AKb>36O2OSZo6"}, {"size": [480, 640], "counts": "Paf21l>6M001N?B1O001O1O001O00001N1O2N1N1L410O1OA[BDe=;^BDb=<^BDa=<aBC^=>cBA]=?dB@\\=`0dB@\\=>gB_O[=a0gB\\OZ=c0gB]OY=b0hB^OX=a0iB_OW=a0iB@V=?kB@W=8m0N2N1NbVS6"}]}
+{"k": "verif|d3_022_OR_r2.webp|chair", "s": 2.139, "conf": 0.9990668924874626, "masks": [{"size": [480, 640], "counts": "mgh33m>1N2N1O2]AMW>3iAMW>3jALV>4:100O0I8O10OK500010O1O2N106D7N1O2NaaW5"}, {"size": [480, 640], "counts": "hPP2<c>101Mj0XO1N101M6L5KO10000O1J6O1O2O1M201N2N9G2O1O4L0O2O1N1O2N0010O10O00100O1O1OhBGk;9UDGk;8VDHj;7`1O101Nlkf6"}]}
+{"k": "verif|d3_023_C6_r2.webp|blue box", "s": 1.619, "conf": 0.9999308947299141, "masks": [{"size": [480, 640], "counts": "UWb081Jc>;O0O2N2N2O0O1O100O1O1O10OO20O01O00100O00010O001O100O000010O100O1O01O100O1O00010000O10000O100O1000000O1O100O100O1O10O1O10000O100000000000O1O1O100000000001O0000O101O0Oi]b7"}]}
+{"k": "verif|d3_023_OR_r2.webp|blue box", "s": 1.419, "conf": 0.9999651388934581, "masks": [{"size": [480, 640], "counts": "hgb34l>1N1J6O100000000O1O1O2O00000001O10O010O2N2N2O1O3L1O00000000000001O01O1O01N2N101N2@fA40Ib>38NQdT5"}]}
+{"k": "verif|d3_024_C6_r2.webp|exercise ball", "s": 1.432, "conf": 0.9990536488476209, "masks": [{"size": [480, 640], "counts": "k`\\4a0^>101L3J6O1O1O2N100O0M400O1O1O100O1O100O1O1O10000000000000000000000000000000000000000001O1O1O000000001O1O1O1O1O1O1O1O2N100O101N001N5K2O0O3MWen3"}]}
+{"k": "verif|d3_024_OR_r2.webp|exercise ball", "s": 1.423, "conf": 0.9999232296686387, "masks": [{"size": [480, 640], "counts": "SSc49f>101L3N200O1L400O1O1O2N1O2M2O1O1O100O0100O1000O1O100000001O0000000000000000000000001O0001O1O000000001N2O1N101O1O001O1O1O001O2OO10O3M1O001N5K1O2Omef3"}]}
+{"k": "verif|d3_025_C6_r2.webp|chair", "s": 1.506, "conf": 0.7643767297267914, "masks": [{"size": [480, 640], "counts": "Pma51o>1N2KNZA6_>8O00O3M1O100O1O2N10Uac3"}, {"size": [480, 640], "counts": "n^h54k>2O1N1O2N100O1O1000O1O1O2NXo\\3"}]}
+{"k": "verif|d3_025_OR_r2.webp|chair", "s": 1.373, "conf": 0.9959430391900241, "masks": [{"size": [480, 640], "counts": "dg82n>0`SV49VliK2O003M4L1N2N7J1N103L5K1O2N5K101H7O100O1O10000000000002N00000000001O1UOkBIV=5nBHR=8oBGQ=9PCFP=:kBUO3>R==kBUO4=Q=?SCAm<?SCAm<?SCAm<?SCAn<?QCAP=?oBAQ=?oBAQ=>PCBP==QCCo<=QCCo<=QCCo<=QCCo<<RCDn<<RCDl<>TCBZ<o0gCQOX<o0iCQOW<o0iCQOS<P1PDPOo;P1RDPOn;o0SDQOl;o0UDQOh;P1ZDPOe;Q1[DoNd;Q1]DoNb;l0eDSO[;l0fDTOZ;l0fDTOZ;k0hDUOW;b0SE^Oo:>REBP;:REEU=O101O2N2N0O2Ohef3"}]}
+{"k": "verif|d3_026_C6_r2.webp|green bottle", "s": 1.319, "conf": null, "masks": []}
+{"k": "verif|d3_026_OR_r2.webp|green bottle", "s": 1.338, "conf": null, "masks": []}
+{"k": "verif|d3_027_C6_r2.webp|exercise ball", "s": 1.612, "conf": 0.9996898151002824, "masks": [{"size": [480, 640], "counts": "neR4>a>101N1K6N1O2M2O1O1N101O010O1O1O100N200O1O100O1O1O1000000000000000000000000000000000000001O1O000000001O1O1O001O1O1O00102M1O1N3N1O1O4L1O001O9G1O0OlRW4"}]}
+{"k": "verif|d3_027_OR_r2.webp|exercise ball", "s": 1.686, "conf": 0.9996334111492615, "masks": [{"size": [480, 640], "counts": "Uei47i>0O2L3O1O100N3N1O2M2O100O1O1O100O100O1000O01000001O0O1O1000000000000000000000000001O1O000000001O0000001O1O001O1O1O001O1O1O001O1O1O1O1O003L2N2N10kS`3"}]}
+{"k": "verif|d3_028_C6_r2.webp|barbell", "s": 1.624, "conf": 0.9996040261175949, "masks": [{"size": [480, 640], "counts": "S[c2:e>3N0O1L400O1O100O1000000000O1O10N2N2O100L4O10000000O01O1O101O00000000O1000000AQBMo=3QBNn=2RBNo=a0001O001O00000O10001O10O01O4L1O001O1O0000ZOCjB;V=GiB9V=HjB8U=HlB8T=HlB8S=ImB7R=HPC8j<LXC4g<LZC4e<MZC4e<I_C7`<IaC7^<IcC7\\<IeC7[<GgC9Y<FhC:W<GiC9T<ImC7R<JnC6R<IoC7Q<IoC7Q<HPD8Q<GoC9o;IRD6m;MTD0k;2UDMk;3UDMa;F`C?P1H`;N\\C;R>:1O4L1O000O10O02N2]OhA8e>Lc]X5"}]}
+{"k": "verif|d3_028_OR_r2.webp|barbell", "s": 1.451, "conf": 0.9977351611014456, "masks": [{"size": [480, 640], "counts": "ccQ5>`>4M2N2J7M2N1L301VBoNe=P1\\BPOd=o0]BQOb=P1^BPOb=o0`BPO_=P1aBQO_=o0aBQO_=o0aBQO^=P1bBPO^=Q1`BoNa=R1^BlNd=T1[BmNf=Q15L4VOQB306o=ESB4O6o=ERB515m=FRB515m=FQB535l=ETB416U>FmA:\\>0001000O01O0000001000O10O1O1O1O10O10O01O1O1O001O1N100J6O2O0000000000FiALV>3kANU>1lANV>0kANZ>NgA0[>OeA0\\>OfA0ZPZ3"}]}
+{"k": "verif|d3_029_C6_r2.webp|chair", "s": 1.386, "conf": 0.8053264766931534, "masks": [{"size": [480, 640], "counts": "kUZ39g>1N1O1O100001O1O000O1O2N10UXk5"}]}
+{"k": "verif|d3_029_OR_r2.webp|chair", "s": 1.52, "conf": 0.9833905510604382, "masks": [{"size": [480, 640], "counts": "VQd3>a>1O2N2gAAo=`0oACn=>RBBn=?PBBP>h0O00000001O006J1O1N4I5L301N4L2N2N\\f\\5"}, {"size": [480, 640], "counts": "hoS42m>;F1O2N4L1O0O2N2N2O0J6O1O100O1O100O@\\BFc=:`BD`=;bBD^=<cBC]=<gBAY=>iBAW=?hBAZ=<gBC\\=;eBE[=;eBE\\=9[^j4"}]}
+{"k": "verif|d3_030_C6_r2.webp|barbell", "s": 1.434, "conf": 0.9987193533452228, "masks": [{"size": [480, 640], "counts": "Xhm52n>0SY:OnfE1O000000OSm10gQN0\\C3c<N[C3d<N[C3Q<K]C6a00R<K\\C5a00e<N[C4g=1N200N10O101OSONlB2T=1kBNV=2iBOU=4hBNV=:aBH`=8_BHa=:]BGb=j01O200O100O1OFmNiBR1W=SOeBm0[=UOcBk0^=TObBl0_=SOaBm0_=SOaBm0_=SO`Bo0^=POcBT1Z=kNgBV1W=lNhBT1X=;O1O1O02N2N00O10000000hNhBh0W=VOmBi0T=VOlBj0T=WOkBi0U=WOlBh0T=XOlBh0U=WOlBg0V=XOkBf0V=ZOjBe0X=ZOiBe0W=[OlBa0V=_OjB?W=AjB=V=DkB;T=FoB3U=MkB2V=NkB1V=No0O1O0000000000000M4O1O1NZZi1"}]}
+{"k": "verif|d3_030_OR_r2.webp|barbell", "s": 1.447, "conf": 0.9990123836323619, "masks": [{"size": [480, 640], "counts": "k`k43m>00O10000O1000e_7e0f_H1N2M3M4M2J5N200O100O101O0001N100K6N1O2N3]OoAO\\>IfA5[>JgA5c>O001O01O0000010000O001O1O00000001000O01O002N00001O00001O1KFbA:b>02N10O10O1O1O010O1O0000001O001N2O001OeoR3"}]}
+{"k": "verif|d3_031_C6_r2.webp|yellow bottle", "s": 1.339, "conf": null, "masks": []}
+{"k": "verif|d3_031_OR_r2.webp|yellow bottle", "s": 1.618, "conf": 0.9498460069298744, "masks": [{"size": [480, 640], "counts": "TUo58g>101N2O1O00000001O1O001O00000O1OlkT3"}]}
+{"k": "verif|d3_032_C6_r2.webp|vase", "s": 1.491, "conf": null, "masks": []}
+{"k": "verif|d3_032_OR_r2.webp|vase", "s": 1.616, "conf": 0.9995690341747832, "masks": [{"size": [480, 640], "counts": "cdS36i>2O0O2N>B20O1O1OO2N101N20N5YOhA0f>O7O[\\P6"}]}
+{"k": "verif|d3_033_C6_r2.webp|water bottle", "s": 1.347, "conf": null, "masks": []}
+{"k": "verif|d3_033_OR_r2.webp|water bottle", "s": 1.45, "conf": 0.964769821614027, "masks": [{"size": [480, 640], "counts": "hh`39f>100O000100O\\ng5"}]}
+{"k": "verif|d3_034_C6_r2.webp|white basket", "s": 1.462, "conf": 0.6806061565876007, "masks": [{"size": [480, 640], "counts": "n\\o651Mc>=M0O1GBkAb0U>4100O1O1O10000O1000000001N2N2O01O10O00O100L5JcAFnmo1"}]}
+{"k": "verif|d3_034_OR_r2.webp|white basket", "s": 1.472, "conf": 0.8021918088197708, "masks": [{"size": [480, 640], "counts": "`jT5e0Z>2N101N2N2O00000000000001N2E:N3O1Nagn3"}]}
+{"k": "verif|d3_035_C6_r2.webp|blue trash can", "s": 1.433, "conf": null, "masks": []}
+{"k": "verif|d3_035_OR_r2.webp|blue trash can", "s": 1.391, "conf": null, "masks": []}
+{"k": "verif|d3_036_C6_r2.webp|blue box", "s": 1.453, "conf": 0.999944468778267, "masks": [{"size": [480, 640], "counts": "^di4735V>MhA5W>:J7N4L101O00001N2N101O0000000000000000000001O1O000000000000001O001O1O001O1O0O3M2L3O2ObXm3"}]}
+{"k": "verif|d3_036_OR_r2.webp|blue box", "s": 1.618, "conf": 0.9999162705862545, "masks": [{"size": [480, 640], "counts": "hom3d0\\>1O001O1O00O100O110O1O000000000O1000001O1O1O0001O1O01O1O0000000O2O1N2O0O2OmUl4"}]}
+{"k": "verif|d3_037_C6_r2.webp|spice box", "s": 1.568, "conf": null, "masks": []}
+{"k": "verif|d3_037_OR_r2.webp|spice box", "s": 1.644, "conf": null, "masks": []}
+{"k": "verif|d3_038_C6_r2.webp|chair", "s": 1.403, "conf": 0.9964254873339087, "masks": [{"size": [480, 640], "counts": "PZ_44T>V1UBgNK1O0m<Y1XChNJ1O1l<X1YCgNL0O1l<c1TC\\N1Mm<l1301I7D<O001O1O2N11O100N1F;N1gB^NT=b1lB^NS=c14010O100000001O0000000000000000001O001O1O1Of0nBaMW<`2hC`MX<`2gCaMX<l1VDYNj;g1XDWNi;h1YDWNf;h1]DVNY;S2j0010I51M4L300nNlDPO]:P1cERO]:m0dEQO^:5d2N1O2MRhn3"}]}
+{"k": "verif|d3_038_OR_r2.webp|chair", "s": 2.003, "conf": 0.9963184203952551, "masks": [{"size": [480, 640], "counts": "oj[52m>2N101O1ONha64U^I101N2Ni0WO1000000100O1O0010=C0O001O1O01O005K1O1O2N1O002N2N010O3N1YBiNb=V1]BkNc=T15O100O1N2N201M5_OkAJ]>5dAI^>5cAJQTR3"}, {"size": [480, 640], "counts": "ci_7>a>101N2N2N2O001O1O010O1O01O0O2N101N9^O_Yc1"}]}
+{"k": "verif|d3_039_C6_r2.webp|white basket", "s": 1.364, "conf": null, "masks": []}
+{"k": "verif|d3_039_OR_r2.webp|white basket", "s": 1.367, "conf": null, "masks": []}
+{"k": "verif|d3_040_C6_r2.webp|white basket", "s": 1.466, "conf": 0.6278951466083527, "masks": [{"size": [480, 640], "counts": "lg_4d0\\>0O2N4L8I000000000000000O1O1000O2O1O001M3@`0N10TPa4"}]}
+{"k": "verif|d3_040_OR_r2.webp|white basket", "s": 1.489, "conf": 0.9009641781449318, "masks": [{"size": [480, 640], "counts": "olo6l0S>2O1O2N1O1O1O001O000001O1O001O000000000000001N2CRB^OV>a06Ol]o1"}]}
+{"k": "verif|d3_041_C6_r2.webp|orange basket", "s": 1.532, "conf": null, "masks": []}
+{"k": "verif|d3_041_OR_r2.webp|orange basket", "s": 1.677, "conf": 0.5584772527217865, "masks": [{"size": [480, 640], "counts": "cgb34k>2O0L6M1O2M2O1O1000000eA^OX>b021O1O101O1O000O2N2O1O1O;E001O0000000000000000000000000000000001O1O000000001N1O5[Ob0KaAG`>7i_o4"}]}
+{"k": "verif|d3_042_C6_r2.webp|barbell", "s": 1.69, "conf": 0.9992224883753806, "masks": [{"size": [480, 640], "counts": "f]R6c0\\>2O0O2N2N2O0N2000000000000000000000000001O1O0000001O0001O10O1O00001O2N1O1O00000000000001O1O00BhA4W>MkA0T>1SBHm=9TBFl=:TBEl=;=O1O000010O01O1O10O0N02010\\OKmA472j=5TBLk=6TBJj=g0O100O0001O1000000000000000001O100O04L1O00CUBFi=8[BHe=5^BJb=7]BIe=5\\BJd=3VBC79c=8\\BHd=>VBBj=`0VB^Ok=a0UB_Ol=j0001O002N1N2N2N2N2N2O5G5N2N2Miec1"}]}
+{"k": "verif|d3_042_OR_r2.webp|barbell", "s": 1.517, "conf": 0.9814259838312864, "masks": [{"size": [480, 640], "counts": "jRd09g>1N2J9J3O0N5L2O1M2N3N2O0O1L400O1O0001000000O01O01O100O00100O01O10O1O100O1000000O010O10O1000O100O100O2O1O1O00O01O10001O000O2O001N2O1N101O1O2N1O1N3J5O4KbYd7"}]}
+{"k": "verif|d3_043_C6_r2.webp|flowers", "s": 1.323, "conf": null, "masks": []}
+{"k": "verif|d3_043_OR_r2.webp|flowers", "s": 1.455, "conf": 0.9429744258522987, "masks": [{"size": [480, 640], "counts": "n[S5<c>11O1O001O1N4L2O0OlmS4"}]}
+{"k": "verif|d3_044_C6_r2.webp|blue box", "s": 1.493, "conf": 0.9999622185678163, "masks": [{"size": [480, 640], "counts": "`bl32n>1N1Lm0WO0O10001O0N2N2O100O1O10000000000000000000000002N00000000000000001O00001N2O1N2N2O2MjX3ZOmgL01Njde4"}]}
+{"k": "verif|d3_044_OR_r2.webp|blue box", "s": 1.506, "conf": 0.9999469804351975, "masks": [{"size": [480, 640], "counts": "hSl36h>3N2N1O=C101N1O100000000000000001O1O000000001O001O001O0000000000001O1O1O0O2N7B]A2e>L\\A3e>L]A1edl4"}]}
+{"k": "verif|d3_045_C6_r2.webp|yellow bottle", "s": 1.514, "conf": 0.9434730112552643, "masks": [{"size": [480, 640], "counts": "Zfn52i>7N1O0000000000000000000001N2N101NikT3"}]}
+{"k": "verif|d3_045_OR_r2.webp|yellow bottle", "s": 1.634, "conf": 0.9656175971031189, "masks": [{"size": [480, 640], "counts": "ilT5c0\\>2O1O001O0000000001N2N101NVaP4"}]}
+{"k": "verif|d3_046_C6_r2.webp|red box", "s": 1.738, "conf": 0.9999160153311095, "masks": [{"size": [480, 640], "counts": "f`\\4f0X>2M4N1O1O1O1N2O1O1N2O1O100000000000000000000000000000000001O001O0O2O0GUBXOP>g06Oge]4"}]}
+{"k": "verif|d3_046_OR_r2.webp|red box", "s": 1.517, "conf": null, "masks": []}
+{"k": "verif|d3_047_C6_r2.webp|red box", "s": 1.554, "conf": 0.9999365752955782, "masks": [{"size": [480, 640], "counts": "_ea4m0R>2O0O1000000O1O1O1L400O1000000000000000000000000001O00001O001O000O3N0L5N2Ne`X4"}]}
+{"k": "verif|d3_047_OR_r2.webp|red box", "s": 1.396, "conf": null, "masks": []}
+{"k": "verif|d3_048_C6_r2.webp|ladle", "s": 1.387, "conf": null, "masks": []}
+{"k": "verif|d3_048_OR_r2.webp|ladle", "s": 1.406, "conf": null, "masks": []}
+{"k": "verif|d3_049_C6_r2.webp|red box", "s": 1.535, "conf": 0.9998993123008404, "masks": [{"size": [480, 640], "counts": "PRk49c>6M2N1F:01N1O1K5O1000000O100O1000000O11O0000000000001O001O000000001O1O001N2Neen3"}]}
+{"k": "verif|d3_049_OR_r2.webp|red box", "s": 1.535, "conf": 0.999940169374895, "masks": [{"size": [480, 640], "counts": "nhg464KY>c0N1L\\OkAf0S>5N101M2N200O1O1O100N200O10000001O00001O00001O000000000000001O1O001N2OdnQ4"}]}
+{"k": "verif|d3_050_C6_r2.webp|vase", "s": 1.509, "conf": 0.535522848367691, "masks": [{"size": [480, 640], "counts": "nZj2230e>2YAOg>6F=K2O0O5L1N101O1O1O1O1O0O100O0010O1000001O1N10100O1O001N2K5N107]ObAOf>O6OSZP6"}]}
+{"k": "verif|d3_050_OR_r2.webp|vase", "s": 1.734, "conf": 0.9994080006727017, "masks": [{"size": [480, 640], "counts": "RiX329?k=BoAN0b0Q>_OnA10a0S>=J1O02M8H2N2O1F:N1O2N^dl5"}]}
+{"k": "verif|d3_051_C6_r2.webp|green bottle", "s": 1.728, "conf": 0.98059918358922, "masks": [{"size": [480, 640], "counts": "[hV5Q1o=1O001O1O0000000001M3O0O2Ncen3"}]}
+{"k": "verif|d3_051_OR_r2.webp|green bottle", "s": 1.766, "conf": 0.9660720750689507, "masks": [{"size": [480, 640], "counts": "^fj3<c>101N4L2O1O1O;E1O00000001O1UObBLA0n=4fBL[=2\\[Y5"}]}
+{"k": "verif|d3_052_OR_r2.webp|tablet", "s": 1.324, "conf": null, "masks": []}
+{"k": "verif|d3_053_C6_r2.webp|dirty clothes", "s": 1.377, "conf": null, "masks": []}
+{"k": "verif|d3_053_OR_r2.webp|dirty clothes", "s": 1.387, "conf": null, "masks": []}
+{"k": "verif|d3_054_C6_r2.webp|vase", "s": 1.472, "conf": 0.7437609732151031, "masks": [{"size": [480, 640], "counts": "^Wb3=a>4M2O0L8K2O002N2N1N00100O1000O20O01O1O1O1O001N2O2N1N2O2F:M2N2N]hZ5"}]}
+{"k": "verif|d3_054_OR_r2.webp|vase", "s": 1.493, "conf": 0.9998687374318251, "masks": [{"size": [480, 640], "counts": "S_]3191J8T>HQB1J7U>GRB2H9U>ESB`0V>;E01O1O0O2N2C=N101N^ng5"}]}
+{"k": "verif|d3_055_C6_r2.webp|kitchen utensils", "s": 1.478, "conf": null, "masks": []}
+{"k": "verif|d3_055_OR_r2.webp|kitchen utensils", "s": 1.65, "conf": null, "masks": []}
+{"k": "verif|d3_056_C6_r2.webp|white basket", "s": 1.672, "conf": 0.75413678586483, "masks": [{"size": [480, 640], "counts": "R[c2<b>3N100N3O000O2O0O100O0100O10000000000000000000000000O10000001N100O1000000001O00000O001000000000000001O10O001O00000000000000000O11O001O00000000O10000000000001O0O10001O10O00O2N2O1N10PP^5"}]}
+{"k": "verif|d3_056_OR_r2.webp|white basket", "s": 1.505, "conf": null, "masks": []}
+{"k": "verif|d3_057_C6_r2.webp|orange basket", "s": 1.496, "conf": 0.7859542369842529, "masks": [{"size": [480, 640], "counts": "^]g3<c>100N2N2O2O0O2O1N101O1N2O00<D001O00000O1O1000000000000000000000000000000001O1O000000001O1O1O0O2Nhcm4"}]}
+{"k": "verif|d3_057_OR_r2.webp|orange basket", "s": 1.37, "conf": null, "masks": []}
+{"k": "verif|d3_058_C6_r2.webp|clean towels", "s": 1.381, "conf": null, "masks": []}
+{"k": "verif|d3_058_OR_r2.webp|clean towels", "s": 1.355, "conf": null, "masks": []}
+{"k": "verif|d3_059_C6_r2.webp|green bottle", "s": 1.495, "conf": 0.9881713818758726, "masks": [{"size": [480, 640], "counts": "cYV55j>g0YO20O0000000000001O1M3O0O2N[en3"}]}
+{"k": "verif|d3_059_OR_r2.webp|green bottle", "s": 1.474, "conf": 0.6493828892707825, "masks": [{"size": [480, 640], "counts": "hb]32l>3N2N1L5O0000000000000000O100O1O5J^oe5"}]}
+{"k": "verif|d3_000_C7_r1.webp|spice box", "s": 3.385, "conf": null, "masks": []}
+{"k": "verif|d3_000_C7_r2.webp|spice box", "s": 1.276, "conf": null, "masks": []}
+{"k": "verif|d3_001_C7_r1.webp|yellow bottle", "s": 1.237, "conf": null, "masks": []}
+{"k": "verif|d3_001_C7_r2.webp|yellow bottle", "s": 1.248, "conf": null, "masks": []}
+{"k": "verif|d3_002_C7_r1.webp|dish rack", "s": 1.35, "conf": null, "masks": []}
+{"k": "verif|d3_002_C7_r2.webp|dish rack", "s": 1.372, "conf": null, "masks": []}
+{"k": "verif|d3_003_C7_r1.webp|clean plate", "s": 1.597, "conf": null, "masks": []}
+{"k": "verif|d3_003_C7_r2.webp|clean plate", "s": 1.25, "conf": null, "masks": []}
+{"k": "verif|d3_004_C7_r1.webp|tablet", "s": 1.224, "conf": null, "masks": []}
+{"k": "verif|d3_004_C7_r2.webp|tablet", "s": 1.195, "conf": null, "masks": []}
+{"k": "verif|d3_005_C7_r1.webp|blue box", "s": 1.397, "conf": 0.9999397548381239, "masks": [{"size": [480, 640], "counts": "^Rc4n0Q>101O0000000N200O1O1O100O1O1O10000001O001O1O001O1O1O001O1O000000000002N01O1N2N1O2O3^O`0KYANi>0^jS4"}]}
+{"k": "verif|d3_005_C7_r2.webp|blue box", "s": 1.358, "conf": 0.9999473631251021, "masks": [{"size": [480, 640], "counts": "eaT4g0X>2N1N2O100O1O1O100O1O100O10000O100O1000000001O1O001O1O1O00000000000000001O1000O00O2N2N2O][b4"}]}
+{"k": "verif|d3_006_C7_r1.webp|orange basket", "s": 1.356, "conf": 0.7693066149950027, "masks": [{"size": [480, 640], "counts": "W^c54]>`0N2N1O1O100O2O1N100O1O10000000000000000000000000O1O1001O0010N2N10000000001O0000001O1O00001000O01O001O1O1O1O001O00001O4K1O2NnPk2"}]}
+{"k": "verif|d3_006_C7_r2.webp|orange basket", "s": 1.379, "conf": 0.7500284314155579, "masks": [{"size": [480, 640], "counts": "XUo51o>1N1_Ob0N2O1N1O1O100O1O2O1O0000000000000000000000O10001O1O000001O0000000001O1O001O0000001000O10O0000001O1O001O1O01000O1O001O1O3M001O4J3O0O6JbP\\2"}]}
+{"k": "verif|d3_007_C7_r1.webp|white basket", "s": 1.522, "conf": 0.6889964044094086, "masks": [{"size": [480, 640], "counts": "^Rc4n0Q>101N1O1O100L400O2O001O00O100O10O1O10000000000000000000000000000001O1O01O01N10001O001O002N001N2Oc0SO_A1f>M\\A1j>0k`P4"}]}
+{"k": "verif|d3_007_C7_r2.webp|white basket", "s": 1.524, "conf": 0.8645006567239761, "masks": [{"size": [480, 640], "counts": "mUg5<c>2O1I7N101O1O1O0O1O01O02O001O0000000000000000000000000001O001O1O000000000000001O1O001O0000001O1O00001O1O1O002N010O1O1O1O1N4L2N102Mgke2"}]}
+{"k": "verif|d3_008_C7_r1.webp|red box", "s": 1.503, "conf": 0.9999106634277268, "masks": [{"size": [480, 640], "counts": "hXQ4d0\\>1N1J6O2O0O1J50100O100O10000O100000000000000000000000000001O000O2O2LiZj4"}]}
+{"k": "verif|d3_008_C7_r2.webp|red box", "s": 1.371, "conf": 0.9998685497848783, "masks": [{"size": [480, 640], "counts": "kdi414;[>EeA;Z>GdA:X>:N100O1L400O1J6O10000000000000000001O1OO10000001O001O000000001O1O001NcaP4"}]}
+{"k": "verif|d3_009_C7_r1.webp|blue box", "s": 1.25, "conf": null, "masks": []}
+{"k": "verif|d3_009_C7_r2.webp|blue box", "s": 1.274, "conf": null, "masks": []}
+{"k": "verif|d3_010_C7_r1.webp|dish rack", "s": 1.264, "conf": null, "masks": []}
+{"k": "verif|d3_010_C7_r2.webp|dish rack", "s": 1.258, "conf": null, "masks": []}
+{"k": "verif|d3_011_C7_r1.webp|red box", "s": 1.373, "conf": 0.9999511529786105, "masks": [{"size": [480, 640], "counts": "gcQ5d0[>2N2N1O1O100M3O1O1O1O10000O1000000O100O10000001O1O1O00001O1O000000001O001N3BmAJcah3"}]}
+{"k": "verif|d3_011_C7_r2.webp|red box", "s": 1.527, "conf": 0.9999160345323617, "masks": [{"size": [480, 640], "counts": "n^[5>a>101N1L400O1N2O1O1N2O100O100O100000000001O1O000000001O1O0000001O00001O1O0O3K;F201NQk\\3"}]}
+{"k": "verif|d3_012_C7_r1.webp|utensil holder", "s": 1.644, "conf": 0.9278625994920731, "masks": [{"size": [480, 640], "counts": "QkU4559R>IlA9S>GmA9T>FlA;[>5K21M3N1O001NcoP5"}]}
+{"k": "verif|d3_012_C7_r2.webp|utensil holder", "s": 1.476, "conf": 0.9491178840398788, "masks": [{"size": [480, 640], "counts": "PY^497HW>:gAHX>9gAHX>c0N0O001O0iA[OS>i00KnA\\OV>8>K5Nkcg4"}]}
+{"k": "verif|d3_013_C7_r1.webp|hand sanitizer", "s": 1.271, "conf": null, "masks": []}
+{"k": "verif|d3_013_C7_r2.webp|hand sanitizer", "s": 1.283, "conf": null, "masks": []}
+{"k": "verif|d3_014_C7_r1.webp|barbell", "s": 1.365, "conf": 0.9996129706851207, "masks": [{"size": [480, 640], "counts": "Xa`21o>00001N11Na]g02]bXO1M2N3O10OBISB8m=JQB7o=IQB6P>IPB8P>HoA8R>HnA7S>IlA7U>IjA7X>GhA9Y>GgA9^>0O12O01OO110OC<002OO2M201O1N3BSOfBn0Z=ROfBo0e=001O1O01O001O000000000O101N2O1O0O100O1O\\BYOR=e0nB]OQ=b0PC_OX>1O0000O100O10000001O0iNNgBO<4l<MaC3f=00000000000001NS[2NndM3O00000O1001O1OYQg4"}]}
+{"k": "verif|d3_014_C7_r2.webp|barbell", "s": 1.395, "conf": 0.9983465399127454, "masks": [{"size": [480, 640], "counts": "lk_32n>000O1O100O1bAN>1a<2PCM>2b<1PCM>2b<1QCK<5c<1kCLkNNZ=6jCLY<6fCJZ<7cCJ]<7cCI]<7V10dA4JEc=7bB<^=CbB>^=A`Bb0a=]O^Bd0b=[O^Bf0b=ZO^Bf0b=ZO]Bg0c=ZO[Bg0e=XO\\Bh0d=XO\\Bh0d=XO\\Bh0d=XO\\Bh0d=YOZBh0f=9O11O00000000001OO100000QO[Bb0f=^O[B?g=AZB<h=DYB;g=EZB9g=FdBL`=4\\CIk;7TDJl;6UDIk;7_100O101N101O01O10O4L02OO0O100O`k20`TM1O1O20Ne`g4"}]}
+{"k": "verif|d3_015_C7_r1.webp|orange basket", "s": 1.305, "conf": null, "masks": []}
+{"k": "verif|d3_015_C7_r2.webp|orange basket", "s": 1.42, "conf": null, "masks": []}
+{"k": "verif|d3_016_C7_r1.webp|white basket", "s": 1.469, "conf": 0.5600123703479767, "masks": [{"size": [480, 640], "counts": "kZn4`0[>AhAa0V>5O1E<N100N200O100000000O1O1000000000000000000000000000000000000001O1O000000010O1N2O001O1O1O0O5L1O002Kajd3"}]}
+{"k": "verif|d3_016_C7_r2.webp|white basket", "s": 1.399, "conf": 0.5482490658760071, "masks": [{"size": [480, 640], "counts": "a[f437<j=CRB33;j=CQB34<f=c0O1O2O0N200O100O1O100000000000000000000000000000000000000001O001O1O000000001O1O001O1O1O0O2mNVBm0bSo3"}]}
+{"k": "verif|d3_017_C7_r1.webp|yellow bottle", "s": 1.275, "conf": null, "masks": []}
+{"k": "verif|d3_017_C7_r2.webp|yellow bottle", "s": 1.402, "conf": 0.9905050313100219, "masks": [{"size": [480, 640], "counts": "PVX5<d>0O2O1O1O0000000000O1O2N10PXm3"}]}
+{"k": "verif|d3_018_C7_r1.webp|pilates mat", "s": 1.413, "conf": null, "masks": []}
+{"k": "verif|d3_018_C7_r2.webp|pilates mat", "s": 1.376, "conf": null, "masks": []}
+{"k": "verif|d3_019_C7_r1.webp|spice box", "s": 1.332, "conf": null, "masks": []}
+{"k": "verif|d3_019_C7_r2.webp|spice box", "s": 1.44, "conf": null, "masks": []}
+{"k": "verif|d3_020_C7_r1.webp|green bottle", "s": 1.464, "conf": null, "masks": []}
+{"k": "verif|d3_020_C7_r2.webp|green bottle", "s": 1.562, "conf": 0.9913191786035895, "masks": [{"size": [480, 640], "counts": "^`\\4m0R>2O1N2N2O0000000001N2N101Ncmh4"}]}
+{"k": "verif|d3_021_C7_r1.webp|blue box", "s": 1.41, "conf": 0.9999627103352395, "masks": [{"size": [480, 640], "counts": "d\\o312b0W>6M1O1N2O2O0O101O0O00100000000O100N2000000001O1O001O000000001O1O00000000000000001O1O1O0O2N;WOdbf4"}]}
+{"k": "verif|d3_021_C7_r2.webp|blue box", "s": 1.411, "conf": 0.9998645454907091, "masks": [{"size": [480, 640], "counts": "VXn1168Y>9N100O1O1O1O1N2O10000O1O1M300000O1O1O01O1O100O1O1O10000000O1O1000000000000000000000000O1B>O100O1O100O100000000N3O0O^Sb6"}]}
+{"k": "verif|d3_022_C7_r1.webp|chair", "s": 1.687, "conf": 0.9977559596300125, "masks": [{"size": [480, 640], "counts": "blm35k>2M2Nk0VO2M10000010O001O100O;F0O00100O010O01O1O1SBVOb=T101O001O2NK[BPOd=o0^BnNd=Q16L4O1N2E;00N4G8O1Nkkj4"}, {"size": [480, 640], "counts": "Tna52l>3O002M4M0O2O3L2O01000O1N2N4M1O0001O00O10001OO000O1100D;0011N1O2O00O10000O2EWB\\Ok=`0YB^Oh=`0ZB_Oh=9UBC62VjV3"}]}
+{"k": "verif|d3_022_C7_r2.webp|chair", "s": 1.464, "conf": 0.9966646011453122, "masks": [{"size": [480, 640], "counts": "\\9b1g0PO^;P1bDPO^;P1bDPO^;P1bDPO^;P1bDPO^;P1bDPO];Q1cDoN];Q1cDoN\\;R1dDnN\\;R1cDoN];S1[DSOd;n0\\DROd;o0ZDROf;o0XDQOi;R210000000O10O00100O100000000TOoChNR<X1nChNR<W1oChNR<W1oCiNQ<V1PDjNP<V1PDiNQ<V1QDiNo;W1QDgNQ<X1PDhNP<X1PDgNQ<Y1PDeNQ<Z1QDdNP<\\1PDdNP<\\1PDdNP<\\1PDdNP<\\1PDdNP<\\1PDdNP<[1QDdNP<\\1PDcNQ<]1oCcNQ<\\1QDcNo;]1QDcNo;\\1SDcNm;]1TDaNQ<Z1PDeNR<Z1oCdNR<[1PDdNQ<[1X1B1O005WOkA<W>BkA<W>CiA=]>O2B`A:d>O00bg\\8"}, {"size": [480, 640], "counts": "[eQ11dm?0[a@0c>4XA5L1N5L2M2O1O8H1O1O7I1O0O2N2N2O00O1000O1O2O00O1000000O1O10O10000O100O100000000O00010O010H8O1O1O1B>O100N2O100O1O100O00010O100O1O100000WOdCmN]<R1eCmNZ<R1oC^NY<b1b010O1O100O0000100O1N2O001N1010O01O100O1M3O1O1O1]OWBDT>:oAER>8PBGZdl0L_jSO0m^^5"}]}
+{"k": "verif|d3_023_C7_r1.webp|blue box", "s": 1.404, "conf": 0.9995421865896787, "masks": [{"size": [480, 640], "counts": "b=d0\\>000O01O1O10O1O100N2M300O0O110O01O1O10O1N2O1000O1O0010000000O00010000O100O100O1000000O100O10O010O000100000000000000O1O100O1000000O0001000O1O1O10O10000000O1O10001O0OWfT8"}]}
+{"k": "verif|d3_023_C7_r2.webp|blue box", "s": 1.424, "conf": 0.9999766959390399, "masks": [{"size": [480, 640], "counts": "^S[4n0Q>100N201N1O1O10000O1O10000O100000000000000001O1O1O000000001O1O1O00000000002OO10O1N2N1O2O_i[4"}]}
+{"k": "verif|d3_024_C7_r1.webp|exercise ball", "s": 1.413, "conf": 0.9915200248360634, "masks": [{"size": [480, 640], "counts": "ida4<d>1N3Ga0D201M3M5M0N3M6K2O0N3M3N2O0O2O1N101N2O1O0N4N000000001O001O1O00000000000000O100O2N101O00001O001N2N3L201N2N2N1O2N2N2O0O8F3O2N2O3G7N1O[Pj3"}]}
+{"k": "verif|d3_024_C7_r2.webp|exercise ball", "s": 1.546, "conf": 0.7955652922391891, "masks": [{"size": [480, 640], "counts": "PnU4:c>5M2M3H>I0O2K:I2N1N3N2N2O0N3N2N101N4M1N1O10001N2N2N10001O001O00000000001O000000O10000O100O10001O1O1O0O2N2N2O0O2L4O1N2N1O2N2O3I5O0O5H5N101N]XU4"}]}
+{"k": "verif|d3_025_C7_r1.webp|chair", "s": 2.043, "conf": 0.9961646674200892, "masks": [{"size": [480, 640], "counts": "ccU6b0;H]=:\\B]O0;c=9[B^O0:e=l001O001O1O001O1O1O01O1O1O00>B1O001N2N2N100O1O1O2O1N1O1O2N10\\BEc<:^CFc<9S1O000O1O10000O001O2N^m1NdRN11NXn]2"}, {"size": [480, 640], "counts": "bmc86i>2O1O1O001O0000000O2N1O2OOM30100E<N2N1O1O10000000000000000000000000N2N2O^BROU=m0`0K4O2O1NS]4"}]}
+{"k": "verif|d3_025_C7_r2.webp|chair", "s": 1.471, "conf": 0.9899308141320944, "masks": [{"size": [480, 640], "counts": "ea3a0_>1YB_Ol<b0TC^Ok<d0TC\\Ok<f0g01O001O1O0ZBYOS=g0mBZOR=f0nB[OQ=e0oB[OP=f0oB[OP=f0oB[OP=f0oB[OQ=e0oB[OQ=f0lB\\OT=e0jB\\OV=e0iB[OW=f0fB\\OZ=U10000000000000O10000O1O2O004L001O8H1O1O0000001N2N2O1N2O0N201N2D<N1O2OhU^8"}, {"size": [480, 640], "counts": "lkT11Zk11ccN1O2N2O00001O000000001O>B010O5L1O0O002N000000000000000O1O1O100N2F:O100O1O100O01O1^OaBC_=<cBB]==iB_OV=b0kB]OU=b0lB^OT=a0mB_OS=`0nB_OS=a0nB]OS=c0mB]OS=c0nB\\OR=d0oB[OQ=e0nB\\OR=c0oB]OQ=b0oB_OQ=`0PC_OR=?PC@Q==RC@P=?QCAP==k0N[fX7"}]}
+{"k": "verif|d3_026_C7_r1.webp|green bottle", "s": 1.32, "conf": null, "masks": []}
+{"k": "verif|d3_026_C7_r2.webp|green bottle", "s": 1.306, "conf": null, "masks": []}
+{"k": "verif|d3_027_C7_r1.webp|exercise ball", "s": 1.327, "conf": null, "masks": []}
+{"k": "verif|d3_027_C7_r2.webp|exercise ball", "s": 1.435, "conf": 0.9997921497415518, "masks": [{"size": [480, 640], "counts": "olT5<b>3O1N1L5N100L40O01O1O100O1O1O100O1O100O1O1O10000000000000000000001O00000000O10001O1O001O000000001O100O0O2O1O100O001O1O1N101O1O1O01000O1O004L1O006I2N2N10hoR3"}]}
+{"k": "verif|d3_028_C7_r1.webp|barbell", "s": 1.59, "conf": 0.9987427545711398, "masks": [{"size": [480, 640], "counts": "Q_W31n>2O000001O[O6hAL7M95R=9TCIj<7WCIi<6VCKj<6TCLl<3TCMm<3SCLo<1RCLR=3mBNU=0hBIB2MOn=1_B4k=JVB6j=JUB7g=NXB2e=8RBJm=e000N2O100O00N3O1002M100000000000000000000001O0O2N2O1N2K5O0O6G6MoAJZ=6fBJ[=4fBLWZ2OQTN000PX;0ogD20Ncij4"}]}
+{"k": "verif|d3_028_C7_r2.webp|barbell", "s": 1.574, "conf": 0.9902942720800638, "masks": [{"size": [480, 640], "counts": "fjo32n>0mg3:ZWLEXB=T>2M4M5iAYOl=i0RBXOm=j0RBUOo=m00011N100O1O100O1000000O10000001O4L000O1O1O101N2N2N101L?_OUBOP>2O00O2OO1N20O10001NfN1RC2^=NbB0ml03XA01NUS_4"}]}
+{"k": "verif|d3_029_C7_r1.webp|chair", "s": 2.025, "conf": 0.9958516829647124, "masks": [{"size": [480, 640], "counts": "^Xf4`0_>2O00>B2N1O1O000013M2NO0107KN000O1O1oATOl=l0SBUOm=o00N20000GPBCo=<UBAk=>VBBj=>WB@j=<?00O1L400O2N2K5On[T4"}, {"size": [480, 640], "counts": "UV\\6>a>2O004L1O0O2N5L0UBUOa=k0;O1O000O1O1O1O100O1000000O10000001N1M3O1O1E;O100O1O1O1000O101N2O1O0O2O3QOm0O1NYZY2"}]}
+{"k": "verif|d3_029_C7_r2.webp|chair", "s": 1.726, "conf": 0.9950244924984872, "masks": [{"size": [480, 640], "counts": "cPW6c0<^Oc=c0UB^OO4NNg=a0ZB^O0:e=9ZBMe=i0N001O1O001O00000002N001N2Na0@1N101N2N1O100O1O1000001N2N2O0O100O1OkBJb;6^DIb;8b11001N1L5O0Oek_2"}, {"size": [480, 640], "counts": "Pa`5<f0g0T<ZOkCh05lNS;>fDg0T<f1]O1N01N2A?O101L3O0100O101O1N1001O3N0O0010b0_OO0O10O10O010O0010O03N1jBXNP=h1oBZNP=l1Oa0_O1O1OUOTDbNl;]1XD\\N\\O0\\<d1]D[Nd;c1^D\\Nc;b1o0N100N2N20002N001N:G1O002O14K0O02GQB[O0:2C\\=c0bB_O101?\\=0dB_O11O`0]=NoBLDE`=7W1M3NXRk2"}]}
+{"k": "verif|d3_030_C7_r1.webp|barbell", "s": 1.555, "conf": 0.9985208454309031, "masks": [{"size": [480, 640], "counts": "l\\n32m>2O0O2N1O1O0dA1i=OVB3i=MXB0j=1a010000000O2O0OfA1e=OXB5g=KYB6f=JXB9g=GVB?h=@WBa0i=_OWBb0h=^OWBd0i=[OVBj0e=WO[Bi0e=XOYBi0g=800O1000000000000000000000O1O1TOXB`0h=_OYB`0h=@ZB>f=B[B=e=C[B=f=B[B8j=H]BMh=2XBMi=3XBKh=7`01O01O00eBGo;9QDGo;:PDFo;=X13N01I7N101N1LhP8O]oG0bfU4"}, {"size": [480, 640], "counts": "k_W31o>000Rn01lQO101OOPU51ojJ2N1O10O1O0010YAKc>5]ALb>4^ALb>5\\AL7NT>:hAKW>5hALX>4hALW>6hAJW>7iAIX>?1O0IgAGZ>8fAG[>8fAG[>8eAH\\>7dAI]>8bAI]>?N1O1O01O1OO1M3O100O1L_OTB6l=JTB6k=KVB4g=N^BNa=2`BN_=3bBL^=2eBLV=8i00000N201O1O1N3O0Odm0M_RO3M8I00O1H8O_bn4"}]}
+{"k": "verif|d3_030_C7_r2.webp|barbell", "s": 1.45, "conf": 0.9984791129827499, "masks": [{"size": [480, 640], "counts": "jne33l>20N10jB0U=2OOXNNbD4^;L]D8d;H[D7g;HYD7T=22001YO1[BOg=3VBM[=GlB>HK\\=HjB?HI^=IgBm0[=SOdBl0]=UOcBj0^=VO`Bk0`=VO_Bj0b=WO]Bi0d=WO[Bi0f=VOZBj0f=8001O000lNXBP1i=nNXBR1j=1001O0000002M2N2N2O3L2N1O2N4J4N10P1GXO2O000000O11O000001NQU50PkJ000O2O0O1EMhA4X>LgA5Y>KhA4b>0001O1N2Obc^4"}]}
+{"k": "verif|d3_031_C7_r1.webp|yellow bottle", "s": 1.314, "conf": null, "masks": []}
+{"k": "verif|d3_031_C7_r2.webp|yellow bottle", "s": 1.346, "conf": null, "masks": []}
+{"k": "verif|d3_032_C7_r1.webp|vase", "s": 1.63, "conf": 0.9998486812110059, "masks": [{"size": [480, 640], "counts": "^h`3>6DS>=lAFR>;mAES>d001O01N2N2O1N1G:M201M_ed5"}]}
+{"k": "verif|d3_032_C7_r2.webp|vase", "s": 1.594, "conf": 0.999527588050114, "masks": [{"size": [480, 640], "counts": "SVZ3i0V>10100lA\\Oj=KVBP1l=10O4ROoAe0R>YOPBe0V>00O1G901N^Wk5"}]}
+{"k": "verif|d3_033_C7_r1.webp|water bottle", "s": 1.595, "conf": 0.9724529758095741, "masks": [{"size": [480, 640], "counts": "acQ55j>2O1N2Ki0[O1O00000000O1O100O2\\Od0K4N3NcnQ4"}]}
+{"k": "verif|d3_033_C7_r2.webp|water bottle", "s": 1.466, "conf": 0.6282764077186584, "masks": [{"size": [480, 640], "counts": "Rod4:f>1N1J7N2O0000000000O101N2J6L301NSR_4"}]}
+{"k": "verif|d3_034_C7_r1.webp|white basket", "s": 1.459, "conf": 0.8381156325340271, "masks": [{"size": [480, 640], "counts": "Xea4T1l=1N1M3O100000000O1O1O1000000000000000000000000000000000000000000000000001O1O1O001O1O1N2O6I1O2ObjS4"}]}
+{"k": "verif|d3_034_C7_r2.webp|white basket", "s": 1.451, "conf": 0.6651721298694611, "masks": [{"size": [480, 640], "counts": "_VP5k0T>1O2N2M201N1N2O101O0O100000O1000000000000000000000000000000000001O001000O000000O2O1N2O000000001O3M1N2O;YO=N2ORPb3"}]}
+{"k": "verif|d3_035_C7_r1.webp|blue trash can", "s": 1.389, "conf": null, "masks": []}
+{"k": "verif|d3_035_C7_r2.webp|blue trash can", "s": 1.394, "conf": null, "masks": []}
+{"k": "verif|d3_036_C7_r1.webp|blue box", "s": 1.616, "conf": 0.9999717962946306, "masks": [{"size": [480, 640], "counts": "b\\o33282GT>h0N0O2N2N2O0O2N2O0O00001O1O100O10000001O1O1O000000000000001O1O001O000000001O1O000000001N1OcQg4"}]}
+{"k": "verif|d3_036_C7_r2.webp|blue box", "s": 1.642, "conf": 0.9999658380584151, "masks": [{"size": [480, 640], "counts": "hbl32m>2O2Jc0@101N1O100O1O1O100O1O100000000O1O1O1001O1O1O000000001O1O000000000000001O001000O01N2N2N10cZ2YOnic4"}]}
+{"k": "verif|d3_037_C7_r1.webp|spice box", "s": 1.559, "conf": null, "masks": []}
+{"k": "verif|d3_037_C7_r2.webp|spice box", "s": 1.394, "conf": null, "masks": []}
+{"k": "verif|d3_038_C7_r1.webp|chair", "s": 1.5, "conf": 0.9847576934844255, "masks": [{"size": [480, 640], "counts": "ki_7>a>4M2N2XB\\OP=_1K0000000O100O1O1100000O01O3M1000=B1O011N2N10O11OO001O2N2N1O1O4L1O000001O001L4N1O1O1O1O100O1O100OSC_O];a0VDVO]O?]<:VDNj;0bDG^;6fDKW;5jD\\OhN;^<8oDGQ;8l1000000N200O1O100O1O3M101N3Jn1OWN0U_h0"}, {"size": [480, 640], "counts": "ZQf62m>101Kf0YAYO9]11fN[;i0cDh0JbNb;g0bDT1^;mN`DT1`;V1000O1]Oc0N11O010000001O1O0000000013L10O0>D0OO03iMXCQ2n<ORCQNi<n1UCSNk<m1VCRNj<m1500000000010000O01O001O10O10O010N2N2N20002VCmMa<[2O0O10000OO1J6O1O1N2O2N101N2N1O101N1O2O0O1O2O00000O1101O2M2O2N@SCWOc<f0_CZOa<d0`C\\Ob<D^C7e0Do;2_C8d0Eo;0_C9e0E^<9fkY1"}]}
+{"k": "verif|d3_038_C7_r2.webp|chair", "s": 1.383, "conf": 0.9924615207128227, "masks": [{"size": [480, 640], "counts": "`f13l>2O0000000000000000O10ZA6V>HkA9U>GkA:R>HmA:Q>GoA:P>FoA;Q>EoA<P>DPBh0d=XO\\Bh0d=XO\\Bh0d=:0lNYBo0g=QOYBo0h=POWBQ1k=1001O1O000000000000000000O1J6O100D<00O1O1O100000O1O10000VOkBIU=6lBJS=7nBHQ=9XC^Og<c0ZC\\Of<d0ZC[Og<d0ZC\\Of<c0[C\\Of<d0ZC[Og<e0YC[Og<e0YC[Og<e0YC[Og<e0YC[Og<e0YCZOh<f0XCYOi<g0WCXOi<h0WCYOh<g0XCZOh<e0YC[Og<e0XC\\Oi<b0XC^Oi<`0XC@h<?ZC@g<?YCAT>M3O0OkhT8"}]}
+{"k": "verif|d3_039_C7_r1.webp|white basket", "s": 1.444, "conf": 0.6858605444431305, "masks": [{"size": [480, 640], "counts": "]`U32n>1OO10VA0d>0[A2d>N\\A3d>L[A6e>3O01O1N2O0001O001O0000000000O101N^Wk5"}]}
+{"k": "verif|d3_039_C7_r2.webp|white basket", "s": 1.446, "conf": 0.8233466744422913, "masks": [{"size": [480, 640], "counts": "mlQ21o>0c>;QA101O00001O001O00O1O1O2O1N5K2O1O0O2OXio6"}]}
+{"k": "verif|d3_040_C7_r1.webp|white basket", "s": 1.507, "conf": null, "masks": []}
+{"k": "verif|d3_040_C7_r2.webp|white basket", "s": 1.56, "conf": 0.9375272430479527, "masks": [{"size": [480, 640], "counts": "cZn444:S>=N1N1J6O2O0N200O1000001O001O00000O1O01000001O1N1000000000000000000000001O01000O1O3M1O0O1O100O2O1N3M103L]jd3"}]}
+{"k": "verif|d3_041_C7_r1.webp|orange basket", "s": 1.325, "conf": null, "masks": []}
+{"k": "verif|d3_041_C7_r2.webp|orange basket", "s": 1.325, "conf": null, "masks": []}
+{"k": "verif|d3_042_C7_r1.webp|barbell", "s": 1.424, "conf": 0.9998792817277717, "masks": [{"size": [480, 640], "counts": "`kk5e0Z>2N2M3N5L0000001N1000000O100O11O1O001O00000O10100O001O1O1O001O1O1O1O1O001O1O000000O_OiA;V>ElA:S>FoA:o=FYB3e=O\\B1b=0_BOa=1aBKa=5e00O0000010O1O100000O1O010OO02N11M3BHSB8m=JRB6k=MTB4i=0UB1k=0SB1l=OUB1k=OTB2l=MTB3m=MSB2n=OQB1P>EnA516Y>GgA9`>O10O010CETB=JCk=0[Bd0c=]O\\Be0c=\\O[Be0e=<O0000001O01O001N10001YORB:n=FRB:n=FRB:T>61O1O4K1O102M6I3O1NhUl0K^jSO0R?1m@10NQTm0"}]}
+{"k": "verif|d3_042_C7_r2.webp|barbell", "s": 1.439, "conf": 0.9997464021143969, "masks": [{"size": [480, 640], "counts": "fQZ51n>2N1Hb0E2N2O1M4N0O2N5L0O2O0O100O1000O1000001O1O00001O1O10O0001O001O001O1OO10000O1OWOUB?i=@[B?e=A\\B>c=B`B<`=CfB8Z=GgB9Y=GhB7X=Jo000OO1O100100O100O1OK114O010N2000OLFdA9\\>IcA6\\>9N2eA^OV>h0N0O10LmA[OS>d0oA[OQ>f0mA[OT><lALT>4mAKS>5mAKS>5mAKP>`0oAYOP>g0QBYOP>NPBe01\\OS>c0501O1N2M2O2I_ALSed0Oim^1"}]}
+{"k": "verif|d3_043_C7_r1.webp|flowers", "s": 1.271, "conf": null, "masks": []}
+{"k": "verif|d3_043_C7_r2.webp|flowers", "s": 1.279, "conf": null, "masks": []}
+{"k": "verif|d3_044_C7_r1.webp|blue box", "s": 1.556, "conf": 0.9999758674566692, "masks": [{"size": [480, 640], "counts": "ajh33l>3N1N2N5K2O00001O0O3M=D0O2N1O100O1O100001O1O000000001O1O001O000000000000001O1O000O10001O0CSBCcQn4"}]}
+{"k": "verif|d3_044_C7_r2.webp|blue box", "s": 1.672, "conf": 0.9998889769631205, "masks": [{"size": [480, 640], "counts": "fSl38g>2O1N1O=C101O000000000000000000000000000000000000000000000000000001O1O1O0O2N4L2N2NVVl4"}]}
+{"k": "verif|d3_045_C7_r1.webp|yellow bottle", "s": 1.591, "conf": 0.9773573577404022, "masks": [{"size": [480, 640], "counts": "XQb51j>1XA1f>6N3H8M1000000000000001N2N2O0O2NSaa3"}]}
+{"k": "verif|d3_045_C7_r2.webp|yellow bottle", "s": 1.429, "conf": 0.9979083898942918, "masks": [{"size": [480, 640], "counts": "_Qk4l0S>2N2O001O1O01O000O2N2O000Oa\\Z4"}]}
+{"k": "verif|d3_046_C7_r1.webp|red box", "s": 1.444, "conf": 0.9999381859815912, "masks": [{"size": [480, 640], "counts": "c\\^422c0T>_OkAb0S>6O100O1M3K5O10000O2O00O10000000000000000000000000001O000000001N2O0O1O2N7YOPBLW>3jALV>3lAKejZ4"}]}
+{"k": "verif|d3_046_C7_r2.webp|red box", "s": 1.448, "conf": 0.9999088291297085, "masks": [{"size": [480, 640], "counts": "fi_4f0Y>101N1L4N200O1000000O100N2O1O10000000000000000000000000000002N001O001O1O1Nc\\Z4"}]}
+{"k": "verif|d3_047_C7_r1.webp|red box", "s": 1.46, "conf": 0.9999435657664435, "masks": [{"size": [480, 640], "counts": "hea423003]>NcA0N3_>NaA8W>`0K1O2O00000O1K5N20000000000O1001O00001O00001O00000000000000002N001N2Od`X4"}]}
+{"k": "verif|d3_047_C7_r2.webp|red box", "s": 1.446, "conf": 0.9999092197249411, "masks": [{"size": [480, 640], "counts": "hdi4c0]>1N1J6O101N1L400O1O1N2O10000O1000000000000001O001O1O000000000000001O1O001NfaP4"}]}
+{"k": "verif|d3_048_C7_r1.webp|ladle", "s": 1.343, "conf": null, "masks": []}
+{"k": "verif|d3_048_C7_r2.webp|ladle", "s": 1.341, "conf": null, "masks": []}
+{"k": "verif|d3_049_C7_r1.webp|red box", "s": 1.589, "conf": 0.999858596464037, "masks": [{"size": [480, 640], "counts": "kbl31o>000Rn01kQO?B100O1O2O0O1M3O2N1O0M4O1O101O1O0000O100001O000O100000O2O0O1001O1O00O1O2O1N2NcZj4"}]}
+{"k": "verif|d3_049_C7_r2.webp|red box", "s": 1.605, "conf": 0.9999031745974207, "masks": [{"size": [480, 640], "counts": "k[f4<c>6K0O1O101N1M3O1O1L400O1O1O10000000000000000001O1O00000000000000001O1O1O0OajS4"}]}
+{"k": "verif|d3_050_C7_r1.webp|vase", "s": 1.446, "conf": 0.977504501119256, "masks": [{"size": [480, 640], "counts": "gTm28g>2O1N1M:H101O3M1N2N3M5L1N0N3O10O1O1O1O1O1O1O1oNUBm0l=QOVBn0P>N0001O1O10O1IRBYOR>a09N1O[^n5"}]}
+{"k": "verif|d3_050_C7_r2.webp|vase", "s": 1.464, "conf": 0.7946672886610031, "masks": [{"size": [480, 640], "counts": "gih3>a>3N1N2K5O1N1O5K2O000000000000000000000001O001O1O2N001N2N2N101N2N1O2NXiR5"}]}
+{"k": "verif|d3_051_C7_r1.webp|green bottle", "s": 1.445, "conf": 0.998232334968634, "masks": [{"size": [480, 640], "counts": "^VP5n0Q>101N2N2O0000000001N2N1O2ObWU4"}]}
+{"k": "verif|d3_051_C7_r2.webp|green bottle", "s": 1.457, "conf": 0.9992008011904545, "masks": [{"size": [480, 640], "counts": "dcQ51n>6J1O2Ne0\\O000000000000000000O1O1O2JnA\\Oa\\R4"}]}
+{"k": "verif|d3_053_C7_r1.webp|dirty clothes", "s": 1.318, "conf": null, "masks": []}
+{"k": "verif|d3_053_C7_r2.webp|dirty clothes", "s": 1.344, "conf": null, "masks": []}
+{"k": "verif|d3_054_C7_r1.webp|vase", "s": 1.68, "conf": 0.9311850145459175, "masks": [{"size": [480, 640], "counts": "dPo2:e>2O1M6L1N2N1O3N0O2L4SBTOc=n0[BSOd=U100O1O10O1M3O101N101N10001O0O100O1O100L4O1O9H_bl5"}]}
+{"k": "verif|d3_054_C7_r2.webp|vase", "s": 1.607, "conf": 0.8399131596088409, "masks": [{"size": [480, 640], "counts": "\\R]31n>b0^O2N2M3N5L0O2N2O1N100001N101N2N101O1O1O002N001O1I7N1O2OaZa5"}]}
+{"k": "verif|d3_055_C7_r1.webp|kitchen utensils", "s": 1.818, "conf": 0.9674375541508198, "masks": [{"size": [480, 640], "counts": "bW\\6=b>2N2@`0GRO[BR1d=nN\\BR1l=M5ROSB?n=_OSBa0W>O4K3M2O1MPk1LVUN0Y]f2"}, {"size": [480, 640], "counts": "gUd61o>1N1000001OO10001O00000001O1N20O0000000001O1N2O1O3M10O03M10O1M2O100O1K]ALd>351XAKc>9000001O<D1O00GnACS><9O2N2N101N2KWon1"}]}
+{"k": "verif|d3_055_C7_r2.webp|kitchen utensils", "s": 1.44, "conf": null, "masks": []}
+{"k": "verif|d3_056_C7_r1.webp|white basket", "s": 1.445, "conf": 0.9340595602989197, "masks": [{"size": [480, 640], "counts": "klc5a0^>2O0N200O1O1O2O1O000000000000000000000O10000001O0000000000000000000000001O1O1O000000001O10O01O1N2O001O1O001O1O1O001O1O1O00kPk2"}]}
+{"k": "verif|d3_056_C7_r2.webp|white basket", "s": 1.475, "conf": 0.9916780097410083, "masks": [{"size": [480, 640], "counts": "hhV5d0\\>1N1L400O1O1O10000000001O1O0000000000000000000000000000000000000000000001O1O001O0000002N2N1O000O1O1O2O1O0O2NV^[3"}]}
+{"k": "verif|d3_057_C7_r1.webp|orange basket", "s": 1.45, "conf": 0.7132247686386108, "masks": [{"size": [480, 640], "counts": "`^_3:f>0O1J6O101N1O2N101O00000O1O10O11O001N00O110001O1O00002N2N3M2N6J001O000000000000001O0001O1N2O0O4M1O1[OVB2k=LWBC45^cT5"}]}
+{"k": "verif|d3_057_C7_r2.webp|orange basket", "s": 1.321, "conf": null, "masks": []}
+{"k": "verif|d3_058_C7_r1.webp|clean towels", "s": 1.463, "conf": null, "masks": []}
+{"k": "verif|d3_058_C7_r2.webp|clean towels", "s": 1.536, "conf": null, "masks": []}
+{"k": "verif|d3_059_C7_r1.webp|green bottle", "s": 1.754, "conf": 0.9858016381040215, "masks": [{"size": [480, 640], "counts": "b_U43g>o0VO2O0000000000000001NelP5"}]}
+{"k": "verif|d3_059_C7_r2.webp|green bottle", "s": 1.457, "conf": 0.9939287817105651, "masks": [{"size": [480, 640], "counts": "^\\^4P1o=2O0N200000000001N2N1[OQB9P>FQBJO9R>JXBJH5b_g4"}]}

@@ -43,7 +43,7 @@ def mcnemar(b, c):
 
 out = {}
 rows = {'single': load(S), 'bt': load(B)}
-for cond in ('OR', 'C6', 'C7', 'C8', 'C6S', 'C8S'):
+for cond in ('OR', 'C6', 'C7', 'C8', 'C6S', 'C8S', 'C8US'):
     for var in ('single', 'bt'):
         R = [r for r in rows[var] if r['cond'] == cond]
         if not R:
@@ -70,7 +70,7 @@ pairs = [k[1:] for k in bt if k[0] == 'C7' and ('C6',) + k[1:] in bt]
 if pairs:   # C7 contra C6, ambos com a árvore, pareados por instrução e repetição
     bb = sum(bt[('C7',) + x] and not bt[('C6',) + x] for x in pairs); cc = sum(bt[('C6',) + x] and not bt[('C7',) + x] for x in pairs)
     out['C7_vs_C6|bt'] = dict(pares=len(pairs), c7_melhor=bb, c7_pior=cc, p_mcnemar=round(mcnemar(bb, cc), 4))
-for A, Bc in (('C8', 'C6'), ('C8', 'C7'), ('C8S', 'C6S'), ('C8S', 'C7'), ('C6S', 'C6')):
+for A, Bc in (('C8', 'C6'), ('C8', 'C7'), ('C8S', 'C6S'), ('C8S', 'C7'), ('C6S', 'C6'), ('C8US', 'C6S'), ('C8US', 'C7'), ('C8US', 'C8S')):
     pr = [k[1:] for k in bt if k[0] == A and (Bc,) + k[1:] in bt]
     if pr:
         bb = sum(bt[(A,) + x] and not bt[(Bc,) + x] for x in pr); cc = sum(bt[(Bc,) + x] and not bt[(A,) + x] for x in pr)

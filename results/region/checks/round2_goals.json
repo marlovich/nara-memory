@@ -1,0 +1,29 @@
+{
+ "r10_C8U": 34,
+ "r10_C8U_vs_C5": {
+  "melhores": 4,
+  "piores": 5,
+  "p": 1
+ },
+ "r10_C8U_vs_C8": {
+  "melhores": 2,
+  "piores": 10,
+  "p": 0.039
+ },
+ "metas_C8U": 35,
+ "metas_vs_C6": {
+  "melhores": 5,
+  "piores": 2,
+  "p": 0.453
+ },
+ "metas_vs_C7": {
+  "melhores": 2,
+  "piores": 2,
+  "p": 1
+ },
+ "metas_vs_C8": {
+  "melhores": 0,
+  "piores": 2,
+  "p": 0.5
+ }
+}

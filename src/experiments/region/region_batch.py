@@ -9,26 +9,36 @@ Etapas:
   3. Molmo3 (mesma revisão do piloto) nos 10 melhores quadros de cada lista reordenada:
      segc|<quadro>|<q>|<região>: segmentação no recorte ampliado, com a máscara devolvida ao quadro inteiro (480x640);
      seg|<quadro>|<q>: segmentação no quadro inteiro, quando o piloto ainda não a tem.
-Uso: python region_batch.py <pacote> <saida> --etapa 1|2|3
+Com --filtro (segunda rodada): recortes quase uniformes (teto, parede lisa; desvio-padrão de cinza < 3 no quadro original,
+lista em region.json/uniforme) não entram na nota do quadro. As chaves ganham o sufixo u (rvlu, rrru), as respostas vão para
+respostas_u.jsonl, e as segmentações já feitas na primeira rodada (respostas.jsonl) são reaproveitadas.
+Etapa 4 (controle): OpenCLIP ViT-B/32 em todas as regiões, para refazer o teste em CPU; grava clip_scores.npz.
+Uso: python region_batch.py <pacote> <saida> --etapa 1|2|3|4 [--filtro]
 """
 import os, sys, json, time, gc
 import numpy as np
 from PIL import Image
 
-PKG, OUT = sys.argv[1], sys.argv[2]; os.makedirs(OUT, exist_ok=True); F = f'{OUT}/respostas.jsonl'
+PKG, OUT = sys.argv[1], sys.argv[2]; os.makedirs(OUT, exist_ok=True)
+FILT = '--filtro' in sys.argv; SUF = 'u' if FILT else ''
+F = f'{OUT}/respostas_u.jsonl' if FILT else f'{OUT}/respostas.jsonl'
 ETAPA = int(sys.argv[sys.argv.index('--etapa') + 1]) if '--etapa' in sys.argv else 0
 H = json.load(open(f'{PKG}/region.json')); FR = H['quadros']; NQ = len(FR)
 VLEMB, VLRR = 'Qwen/Qwen3-VL-Embedding-2B', 'Qwen/Qwen3-VL-Reranker-2B'
 MOLMO, MOLMO_REV = 'allenai/Molmo3-4B', '652d8f8166420a34bab1cde0a841290eb1c43f4d'
 K_RR, K_RR_DIA, K_SEG = 50, 30, 10
 DONE = {}
-if os.path.exists(F):
-    for l in open(F):
+for fn in ([f'{OUT}/respostas.jsonl'] if FILT else []) + [F]:
+    if not os.path.exists(fn):
+        continue
+    for l in open(fn):
         try:
             r = json.loads(l); DONE[r['k']] = r
         except json.JSONDecodeError:
             pass
 OLDSEG = set(H['seg_existentes'])
+UNI = np.array(H['uniforme'], bool) if FILT else np.zeros((NQ, 14), bool)
+assert UNI.shape == (NQ, 14) and not UNI[:, 0].any()
 
 
 def save(k, **v):
@@ -82,11 +92,11 @@ if ETAPA in (0, 1):
     V = np.concatenate([np.load(f'{OUT}/regemb_{a:04d}.npy') for a in range(0, NQ, CH)]).astype(np.float32).reshape(NQ, 14, -1)
     st = st or SentenceTransformer(VLEMB, device='cuda', trust_remote_code=True)
     for q in Q:
-        if f'rvl|{q}' in DONE:
+        if f'rvl{SUF}|{q}' in DONE:
             continue
         e = st.encode([f'a photo of a {q}'], prompt=PROMPT, normalize_embeddings=True)[0]
-        S = V @ e
-        save(f'rvl|{q}', inteiro=S[:, 0].round(5).tolist(), nota=S.max(1).round(5).tolist(), regiao=S.argmax(1).tolist())
+        S = V @ e; S[UNI] = -9.0
+        save(f'rvl{SUF}|{q}', inteiro=S[:, 0].round(5).tolist(), nota=S.max(1).round(5).tolist(), regiao=S.argmax(1).tolist())
     del st, V; free()
     print('1. embeddings ok', round((time.time() - t0) / 60, 1), 'min', flush=True)
 
@@ -99,7 +109,7 @@ def listas():
             continue
         dsets = [[d] for d in i['dias']] if i['habitual'] else [i['dias']]
         for days in dsets:
-            out.append((f'rrr|{i["id"]}|{"-".join(map(str, days)) or "todos"}', i['alvo'], days, K_RR_DIA if i['habitual'] else K_RR))
+            out.append((f'rrr{SUF}|{i["id"]}|{"-".join(map(str, days)) or "todos"}', i['alvo'], days, K_RR_DIA if i['habitual'] else K_RR))
     return out
 
 
@@ -110,7 +120,7 @@ if ETAPA in (0, 2):
     for k, q, days, kk in listas():
         if k in DONE:
             continue
-        r = DONE[f'rvl|{q}']; s = np.array(r['nota'])
+        r = DONE[f'rvl{SUF}|{q}']; s = np.array(r['nota'])
         ix = [int(j) for j in np.argsort(-s) if not days or FR[int(j)]['day'] in days][:kk]
         ce = ce or CrossEncoder(VLRR, device='cuda', trust_remote_code=True)
         sc = ce.predict([(f'a photo of a {q}', region(FR[j]['id'], r['regiao'][j])) for j in ix], batch_size=8, show_progress_bar=False)
@@ -172,4 +182,19 @@ if ETAPA in (0, 3):
             save(k, erro=repr(e)[:300])
         if n % 50 == 0:
             print(f'   {n}/{len(need)}  {(time.time() - t0) / 60:.0f} min', flush=True)
+# 4. controle: OpenCLIP ViT-B/32 (o modelo do teste em CPU) em todas as regiões ---------------------------------------
+if ETAPA == 4:
+    import open_clip
+    fn = f'{OUT}/clip_scores.npz'
+    if not os.path.exists(fn):
+        model, _, pre = open_clip.create_model_and_transforms('ViT-B-32', pretrained='openai'); tok = open_clip.get_tokenizer('ViT-B-32')
+        model = model.cuda().eval(); E = []
+        with torch.no_grad():
+            for a in range(NQ):
+                x = torch.stack([pre(region(FR[a]['id'], r)) for r in range(14)]).cuda()
+                e = model.encode_image(x); E.append((e / e.norm(dim=-1, keepdim=True)).float().cpu().numpy())
+            E = np.stack(E)
+            T = model.encode_text(tok([f'a photo of a {q}' for q in Q]).cuda()); T = (T / T.norm(dim=-1, keepdim=True)).float().cpu().numpy()
+        np.savez_compressed(fn, consultas=np.array(Q), S=np.einsum('frd,qd->qfr', E, T).astype(np.float16))
+    print('4. OpenCLIP ok', flush=True)
 print('FIM', round((time.time() - t0) / 60, 1), 'min', flush=True)

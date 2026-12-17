@@ -18,15 +18,27 @@ for i in T['instrucoes']:
                     dias=D['days_filter'](d['time'], i['query_day']) if d else [], comodo=d['room'] if d else None,
                     habitual=bool(d) and d['time']['kind'] == 'usual'))
 seg = sorted({json.loads(l)['k'] for f in (RESP, HYB) for l in open(f) if l.startswith('{"k": "seg|')})
-H = dict(quadros=[dict(id=f['id'], day=f['day'], room=f['room']) for f in FR], instrucoes=ins, seg_existentes=seg)
+def boxes(w, h):
+    B = [(0, 0, w, h)]
+    for n in (2, 3):
+        sw, sh = w / n, h / n
+        for i in range(n):
+            for j in range(n):
+                B.append((int(i * sw), int(j * sh), int((i + 1) * sw), int((j + 1) * sh)))
+    return B
+uni = []   # recortes quase uniformes (teto, parede lisa): desvio-padrão de cinza < 3 no quadro original
+for f in FR:
+    g = cv2.imread(f"{MEM}/{f['id']:04d}.png", 0); h, w = g.shape
+    uni.append([bool(r > 0 and g[y0:y1, x0:x1].std() < 3) for r, (x0, y0, x1, y1) in enumerate(boxes(w, h))])
+H = dict(quadros=[dict(id=f['id'], day=f['day'], room=f['room']) for f in FR], instrucoes=ins, seg_existentes=seg, uniforme=uni)
 H['hash'] = hashlib.sha256(json.dumps(H, sort_keys=True).encode()).hexdigest()
 tmp = tempfile.mkdtemp(); P = f'{tmp}/pacote_regioes'; os.makedirs(f'{P}/img')
 for f in FR:
     cv2.imwrite(f"{P}/img/{f['id']:04d}.webp", cv2.imread(f"{MEM}/{f['id']:04d}.png"), [cv2.IMWRITE_WEBP_QUALITY, 92])
 json.dump(H, open(f'{P}/region.json', 'w'))
-shutil.copy(os.path.join(here, 'region_batch.py'), P); shutil.copy(os.path.join(here, 'region_colab.ipynb'), P)
+shutil.copy(os.path.join(here, 'region_batch.py'), P); shutil.copy(os.path.join(here, 'region2_colab.ipynb'), P)
 with zipfile.ZipFile(OUT, 'w', zipfile.ZIP_DEFLATED) as z:
     for root, _, fs in os.walk(P):
         for f in fs:
             z.write(os.path.join(root, f), os.path.relpath(os.path.join(root, f), tmp))
-print(len(FR), 'quadros,', len(ins), 'instruções,', len(seg), 'segmentações existentes | hash', H['hash'][:16], '->', OUT)
+print(sum(map(sum, uni)), 'recortes uniformes |', len(FR), 'quadros,', len(ins), 'instruções,', len(seg), 'segmentações existentes | hash', H['hash'][:16], '->', OUT)

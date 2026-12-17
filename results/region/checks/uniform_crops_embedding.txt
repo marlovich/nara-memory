@@ -1,0 +1,7 @@
+regiões quase uniformes: 365 de 11368 | por índice: [0, 0, 0, 0, 0, 73, 14, 0, 186, 3, 0, 79, 10, 0]
+instruções sem lista rvl: 0
+inteiro                  alvo nos 10: 25  nos 50: 48  mediana 16  (n=60)
+regioes                  alvo nos 10: 28  nos 50: 51  mediana 10  (n=60)
+regioes_sem_uniformes    alvo nos 10: 31  nos 50: 51  mediana 8  (n=60)
+top50, sem uniformes vs inteiro: melhores 5 piores 2
+top10 sem uniformes vs inteiro: 9 3 p= 0.146

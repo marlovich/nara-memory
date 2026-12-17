@@ -53,6 +53,7 @@ World W1: AWS small house, 5 rooms, 15 target objects on 21 locations; memory of
 
 - Goals at the camera pose never meet the criterion; grounding turns most correct retrievals into correct goals.
 - The bottleneck is retrieval: of the 28 wrong C6 goals, 21 had no top-10 frame showing the target.
+- The memory is not the limit: the patrol saw the target on the reference day in all 60 instructions. Region-level retrieval (whole frame plus 2×2 and 3×3 crops) doubled R@10 with OpenCLIP (20 → 41 of 60) but changed little with Qwen3-VL-Embedding (25 → 31). In the full pipeline without uniform crops (C8U), correct goals were 35 and success 57/120 against 52/120 for C6 with the same approach rule (p = 0.40). A first run (C8) was inflated by uniform ceiling and wall crops that scored high for any query. Code and data: `src/experiments/region/`, `results/region/`.
 - Interpretation study (200 test instructions): with the rules, no prompt technique beat the baseline prompt (P0 154, P2 159, reasoning model 110 and 135× slower).
 
 Details: [`results/pilot/relatorio_piloto_w1.md`](results/pilot/relatorio_piloto_w1.md) and [`results/interpretation/relatorio_testes_interp.md`](results/interpretation/relatorio_testes_interp.md) (in Portuguese).
@@ -212,6 +213,6 @@ Claude (Anthropic) was used to write and debug the simulation, experiment and an
 | **R4** avaliação quantitativa | Sucesso, meta correta e recuperação@10 contra a linha de base C1 e o oráculo; Tabelas II e III do artigo |
 | **R5** contribuição própria | Seção 8 deste README |
 
-**Resultado principal (simulação):** o sistema completo (C6) levou a cadeira ao objeto em 31 de 60 pedidos, contra 55 do oráculo; metas na pose da câmera (C1 a C5) não atenderam ao critério. O gargalo é a busca na memória. No perfil da cadeira real (sem ré, duas execuções), a árvore de recuperação (py_trees) levou o oráculo de 87 para 98 de 120; a C6 ficou em 58 e a C7 (seleção por consenso entre vistas) em 62 de 120. A verificação ao chegar com o Molmo3 reduziu as falhas silenciosas da C6 de 21 para 0 de 60, ao custo de 9 alarmes falsos.
+**Resultado principal (simulação):** o sistema completo (C6) levou a cadeira ao objeto em 31 de 60 pedidos, contra 55 do oráculo; metas na pose da câmera (C1 a C5) não atenderam ao critério. O gargalo é a busca na memória, não a cobertura: a patrulha viu o alvo nas 60 instruções. A busca por regiões dobrou a recuperação com o OpenCLIP, mas no encadeamento completo não mudou significativamente metas nem sucesso. No perfil da cadeira real (sem ré, duas execuções), a árvore de recuperação (py_trees) levou o oráculo de 87 para 98 de 120; a C6 ficou em 58 e a C7 (seleção por consenso entre vistas) em 62 de 120. A verificação ao chegar com o Molmo3 reduziu as falhas silenciosas da C6 de 21 para 0 de 60, ao custo de 9 alarmes falsos.
 
 Documentos da pesquisa em `docs/`; artigo em `paper/cros2027/`.

@@ -55,7 +55,7 @@ for i in T['instrucoes']:
     hit = any(sees(FR[fi], xy_t) for tp in tops for fi, _, _ in tp if FR[fi]['day'] == int(t['goal_day']))
     r10 += hit
     usual = bool(d) and d['time']['kind'] == 'usual'
-    goal, hyps, L_all = None, None, []
+    goal, hyps, L_all, cc = None, None, [], []
     if o and tops:
         per_list = []
         for tp in tops:
@@ -69,13 +69,20 @@ for i in T['instrucoes']:
             if p is not None:
                 goal = FREE.approach(np.asarray(p), np.asarray(p) + 1e-3, STANDOFF)
                 hyps = [dict(xy=list(map(float, p)), conf=1.0, label=o, poses=FREE.approach(np.asarray(p), np.asarray(p) + 1e-3, STANDOFF, k=2))]
+                cc = FREE.approach(np.asarray(p), np.asarray(p) + 1e-3, STANDOFF, k=NC)
         elif L_all:
             c, xy, sf = cluster_pick(L_all) if SEL == 'cluster' else max(L_all, key=lambda x: x[0])[:3]
             goal = FREE.approach(xy, sf[:2], STANDOFF)
             others = [x[:3] for x in L_all if np.linalg.norm(x[1] - xy) >= 1.0]
             hyps = hyps_from([(9.9, xy, sf)] + others, o)
+            # candidatas como na C6: até NC-2 poses da hipótese principal e a melhor de cada outra hipótese (>= 1 m)
+            cc = FREE.approach(xy, sf[:2], STANDOFF, k=max(1, NC - 2)); seenh = [xy]
+            for c2, xy2, sf2 in sorted(others, key=lambda x: -x[0]):
+                if len(cc) >= NC: break
+                if all(np.linalg.norm(xy2 - h) >= 1.0 for h in seenh):
+                    seenh.append(xy2); cc += FREE.approach(xy2, sf2[:2], STANDOFF, k=1)
     ok = judge(goal, t['target'], int(t['goal_day']))[2] if goal else False
-    cands = [p for h in (hyps or []) for p in h['poses']][:NC]
+    cands = cc[:NC]
     b = base[iid]
     row = dict(b); row.update(dict(id=iid, cond='C8', family=t['family'], target=t['target'], llm_target=o, start=b['start'], goal_day=int(t['goal_day']),
                      query_day=b['query_day'], metas=[goal] if goal else [], meta_ok=bool(ok), r10=bool(hit), cands=cands,
